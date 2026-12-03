@@ -123,7 +123,7 @@ How the stack holds it: `Enforced`. `SpoofingTest::testForwardedForIsTheGateways
 The web server and the OpenID Connect module must be maintained and patched.
 Why: the gateway is the single point that protects every app, so a flaw there reaches all of them.
 Sources: [HAProxy branch status (1.5 listed as unmaintained, end of life 2020-01-10)](https://www.haproxy.org/).
-How the stack holds it: `Checked`. The image build fails when Debian serves apache2 below 2.4.69-1~deb13u1 or mod_auth_openidc below 2.4.17-1+deb13u1 (Debian's fix for CVE-2026-54789, raised when the advisory watch in D37 found it), and `DockerfileFloorTest::testTheDockerfileEnforcesAModuleFloor` and `DockerfileFloorTest::testTheFloorCheckFailsTheBuild` keep that check in the Dockerfile.
+How the stack holds it: `Checked`. The image build fails when Debian serves apache2 below 2.4.71-1~deb13u1 or mod_auth_openidc below 2.4.17-1+deb13u1 (Debian's fix for CVE-2026-54789, raised when the advisory watch in D37 found it), and `DockerfileFloorTest::testTheDockerfileEnforcesAModuleFloor` and `DockerfileFloorTest::testTheFloorCheckFailsTheBuild` keep that check in the Dockerfile.
 
 ### D38. Treat a missing forwarded header as a reason to refuse, and drop `Connection` tricks
 Never let a missing header turn into a weaker check. Drop `Connection` tokens that name headers the gateway adds.

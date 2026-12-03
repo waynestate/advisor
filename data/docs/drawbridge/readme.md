@@ -11,7 +11,7 @@ Checks: `composer ci` (the same command runs in the GitLab pipeline and in the G
 Drawbridge is the sign-in gateway for the apps on Citadel, Wayne State's container platform. It is Apache with
 mod_auth_openidc, set up as one OpenID Connect client for Microsoft Entra ID. It is not live yet: its home will be
 `auth.apps.wayne.edu`, in front of every app on the platform, once the Citadel routing for it exists.
-The latest release, 0.7.0, is tagged. It builds the gateway image, which will run as a service on Citadel. As a reverse proxy it
+The latest release, 0.7.1, is tagged. It builds the gateway image, which will run as a service on Citadel. As a reverse proxy it
 checks that the visitor has a session, drops any identity header the visitor sent, and passes the app a
 short-lived signed assertion that SESAME's `gateway` driver verifies. Which paths need a login, and which need an
 Entra authentication context on top, is declared per app in a config file. Nothing else decides it.
@@ -335,19 +335,19 @@ each open question E-1 to E-8.
 
 ## Getting the image
 
-The pipeline builds the gateway image on every merge request and on the default branch, and publishes it to the stack's image registry (the group's `images` project) when a tag is pushed. The image is at `<registry>/enterprise-apps/images/drawbridge-gateway:<tag>` (for example `<registry>/enterprise-apps/images/drawbridge-gateway:0.7.0`).
+The pipeline builds the gateway image on every merge request and on the default branch, and publishes it to the stack's image registry (the group's `images` project) when a tag is pushed. The image is at `<registry>/enterprise-apps/images/drawbridge-gateway:<tag>` (for example `<registry>/enterprise-apps/images/drawbridge-gateway:0.7.1`).
 `<registry>` is the stack's container registry; Enterprise Applications has its address. There is no `latest` tag: pin a release.
 For a first run on a pre-production host (a throwaway app, the health and smoke checks, logs and a rollback), see
-[First deployment](docs/deploying/first-deployment.md) and the kit in `trial/`. The 0.6.2 and 0.7.0 images are not published yet, so pulling those tags fails until they are; [Getting the image](docs/deploying/getting-the-image.md) carries the known issue and the local build command.
+[First deployment](docs/deploying/first-deployment.md) and the kit in `trial/`. The 0.6.2 and 0.7.0 images were never published, so pulling those tags fails; use 0.7.1 or later. [Getting the image](docs/deploying/getting-the-image.md) has the details.
 
 ```sh
-docker pull <registry>/enterprise-apps/images/drawbridge-gateway:0.7.0
+docker pull <registry>/enterprise-apps/images/drawbridge-gateway:0.7.1
 ```
 
 The publish job prints the digest it pushed. Verify the image you pulled against it:
 
 ```sh
-docker inspect --format='{{index .RepoDigests 0}}' <registry>/enterprise-apps/images/drawbridge-gateway:0.7.0
+docker inspect --format='{{index .RepoDigests 0}}' <registry>/enterprise-apps/images/drawbridge-gateway:0.7.1
 ```
 
 The image carries OCI labels (`org.opencontainers.image.source`, `.revision`, `.version`, `.licenses`) set from the
@@ -355,8 +355,8 @@ pipeline's commit; a local `docker build` leaves them empty.
 
 The image also refuses to build if Debian serves apache2 or mod_auth_openidc below the versions the rig tested:
 the Dockerfile checks the installed versions with `dpkg --compare-versions` right after the install (apt-get has
-no `>=` syntax) and stops the build with a clear message when one is lower. The floor is apache2 2.4.69-1~deb13u1
-(checked 2026-11-03) and mod_auth_openidc 2.4.17-1+deb13u1 (raised 2026-11-08 for CVE-2026-54789, a bug in the
+no `>=` syntax) and stops the build with a clear message when one is lower. The floor is apache2 2.4.71-1~deb13u1
+(raised 2026-11-28 for DSA-6620-1) and mod_auth_openidc 2.4.17-1+deb13u1 (raised 2026-11-08 for CVE-2026-54789, a bug in the
 state-cookie parser), both against debian:trixie-slim. To raise it, bump the two versions in the Dockerfile's
 install step and in `tests/Unit/DockerfileFloorTest.php`, which pins them.
 
@@ -565,7 +565,7 @@ In Docker, with no local PHP:
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 ```
 
-The accessibility gate runs Preflight's own checker (vendored from 0.12.0 and pinned by a test) against the front page and every docs page in a real Chromium browser inside Docker, so no host browser is needed: axe-core 4.14.0, light and dark at 320 and 1280 px, with the WCAG 1.4.10 reflow check, exactly what the a11y CI job checks. `sh scripts/a11y.sh` on Linux and macOS, `scripts\a11y.ps1` on Windows.
+The accessibility gate runs Preflight's own checker (vendored from 0.13.1 and pinned by a test) against the front page and every docs page in a real Chromium browser inside Docker, so no host browser is needed: axe-core 4.14.1, light and dark at 320 and 1280 px, with the WCAG 1.4.10 reflow check, exactly what the a11y CI job checks. `sh scripts/a11y.sh` on Linux and macOS, `scripts\a11y.ps1` on Windows.
 
 The unit suite checks the assertion against a mirror of SESAME's `gateway` driver rules
 (`tests/Support/SesameContract.php`). To check it against the real driver instead, point `SESAME_PATH`

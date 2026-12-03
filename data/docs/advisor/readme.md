@@ -76,7 +76,7 @@ composer require --dev waynestate/advisor
 The command is then `php vendor/bin/advisor`. This works the same on Windows, macOS and Linux, because it is one PHP
 command and not a shell script.
 
-ADVISOR is on Packagist: `composer require --dev waynestate/advisor:^0.4`. No extra repository needed.
+ADVISOR is on Packagist: `composer require --dev waynestate/advisor:^1.0`. No extra repository needed.
 
 ### Update notice
 
@@ -368,14 +368,14 @@ php bin/proof.php --units=FILE --corpus=DIR --work=DIR --out=FILE --proctor-bin=
 
 ## Accessibility check
 
-The `a11y` job in GitLab CI is Preflight's `a11y` component: axe-core 4.14.0 over `site/index.html` and
+The `a11y` job in GitLab CI is Preflight's `a11y` component: axe-core 4.14.1 over `site/index.html` and
 `site/docs/**/*.html`, WCAG tags only, in light and dark color schemes at 320 and 1280 px widths, plus the
 reflow check for WCAG 1.4.10.
 
 ADVISOR's own checker, `scripts/a11y/check.mjs`, runs too, as the `a11y-extra` job. It loads the same pages in light and dark themes at phone (390 px) and desktop (1440 px) width, plus one reduced-motion pass, and also requires one `<h1>`, a `lang` attribute, a non-empty title, and no horizontal scroll at phone width. Run it from the repo root (works in PowerShell):
 
 ```
-docker run --rm -v "${PWD}:/app" -e npm_config_cache=/npm-cache -v stack-npm-cache:/npm-cache -w /app/scripts/a11y mcr.microsoft.com/playwright:v1.65.0-noble sh -c "npm install --no-audit --no-fund && node check.mjs"
+docker run --rm -v "${PWD}:/app" -e npm_config_cache=/npm-cache -v stack-npm-cache:/npm-cache -w /app/scripts/a11y mcr.microsoft.com/playwright:v1.65.1-noble sh -c "npm install --no-audit --no-fund && node check.mjs"
 ```
 
 It also runs as the `a11y-extra` job in GitLab CI.

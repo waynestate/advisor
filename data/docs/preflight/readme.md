@@ -68,7 +68,7 @@ older PHP or needing an extension the image lacks still gets its report.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       proctor_command: vendor/bin/proctor check --format=codequality
 ```
@@ -107,7 +107,7 @@ Runs the test command on each supported PHP version through `parallel:matrix`. P
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       test_command: vendor/bin/phpunit
 ```
@@ -124,6 +124,7 @@ include:
 | `test_command` | string | `vendor/bin/phpunit` | The test command to run. |
 | `working_dir` | string | `.` | Directory to run the command in, relative to the project root. |
 | `tag_pipeline` | string | `full` | What this job does on a tag pipeline. `full` (default): it runs, as on any pipeline. `release-only`: it is skipped on tag pipelines, for a repo whose tag points at a commit that main already tested. Pair it with the release-gate component, which fails the tag pipeline unless that commit passed on the default branch. |
+| `tier` | string | `always` | When this job runs. `always` (default): on every pipeline, as before. `full`: only when the pipeline sets `PREFLIGHT_TIER` to `full` (nightly schedules, tags and manual runs in a repo that follows the recommended pipeline shape). Set `full` only when the repo's workflow rules set `PREFLIGHT_TIER`, or the job never runs. |
 
 #### Caching
 
@@ -161,7 +162,7 @@ Runs `composer audit --locked` and fails on advisories.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       working_dir: .
 ```
@@ -186,8 +187,9 @@ fails the job instead of passing it. Preflight's own `must-fail-composer-audit` 
 New advisories are published after code is merged, so a green pipeline today
 can be stale tomorrow. Create a weekly pipeline schedule on the default
 branch: project settings, Build, Pipeline schedules. The component needs
-nothing extra; it carries no `rules:` block, so it runs in scheduled
-pipelines like any other. Creating the schedule is a project setting, not a
+nothing extra; it carries only the `tag_pipeline` rule, which is off by
+default, so it runs in scheduled pipelines like any other. Creating the
+schedule is a project setting, not a
 file in the app's repo, and someone with Maintainer rights on the app must
 do it. It is the one preflight check that books its own flight time.
 
@@ -199,7 +201,7 @@ repos that hand-write this job can replace their copies with one include.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-ci@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-ci@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       working_dir: .
 ```
@@ -229,7 +231,7 @@ New in 0.5.0; 0.4.0 does not include it.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/npm-audit@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/npm-audit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       audit_level: high
 ```
@@ -257,7 +259,7 @@ Generates a CycloneDX SBOM with `cyclonedx/cyclonedx-php-composer`, validates it
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       output: sbom.cdx.json
 ```
@@ -280,7 +282,7 @@ Runs the app's own [Laravel Pint](https://laravel.com/docs/12.x/pint) in test mo
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       config: pint.json
 ```
@@ -303,7 +305,7 @@ Runs the app's own [PHPStan](https://phpstan.org/) and fails the pipeline on sta
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       config: phpstan.neon
       memory_limit: 1G
@@ -328,7 +330,7 @@ Runs the app's own [ESLint](https://eslint.org/) (and [Prettier](https://prettie
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       eslint_args: .
 ```
@@ -343,6 +345,7 @@ include:
 | `eslint_args` | string | `.` | Arguments passed to eslint. |
 | `prettier` | boolean | `true` | Whether to also run `prettier --check`. |
 | `tag_pipeline` | string | `full` | What the job does on a tag pipeline: `full` (default) runs it as on any pipeline; `release-only` skips it, for a repo whose tag points at a commit main already tested. Pair it with the `release-gate` component. |
+| `tier` | string | `always` | When this job runs. `always` (default): on every pipeline, as before. `full`: only when the pipeline sets `PREFLIGHT_TIER` to `full` (nightly schedules, tags and manual runs in a repo that follows the recommended pipeline shape). Set `full` only when the repo's workflow rules set `PREFLIGHT_TIER`, or the job never runs. |
 
 ### secret-detection
 
@@ -352,7 +355,7 @@ Runs [Gitleaks](https://github.com/gitleaks/gitleaks) over the checked-out tree 
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/secret-detection@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/secret-detection@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
 ```
 
 | Input | Type | Default | What it does |
@@ -378,7 +381,7 @@ curl and PHP, which the job uses for the registry round trip.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/package-publish@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/package-publish@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       group_id: "<your group id>"
 ```
@@ -407,11 +410,12 @@ the job token only, and falls back to git when the API cannot be read; the
 fallback proves the commit is on the default branch, not that it passed
 there, so in fallback mode the green-ness rests on the release procedure,
 which says to tag only after main is green. A repo with no release jobs
-still gets a tag pipeline of just the gate.
+gets no tag pipeline at all: GitLab does not run a pipeline whose only
+jobs sit in `.pre`, so the gate matters only where release jobs exist.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/release-gate@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/release-gate@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
 ```
 
 | Input | Type | Default | What it does |
@@ -434,7 +438,7 @@ auto-merges and what waits.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/renovate@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/renovate@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       git_author: "Preflight Bot <preflight-bot@example.com>"
 ```
@@ -442,7 +446,7 @@ include:
 | Input | Type | Default | What it does |
 |-------|------|---------|--------------|
 | `job_name` | string | `renovate` | Name of the job. Set it when you include this component more than once. |
-| `image` | string | `renovate/renovate:44.251.0@sha256:64adaabe8ee3e34820c2b044b5f87e281aa278bf53e5d76df2ce800f9cc9407a` | Docker image for the job. |
+| `image` | string | `renovate/renovate:44.261.0@sha256:c906ab3da4b0dcf3a278822a578a4850e35c1173677515654b3d2a40d81d00d1` | Docker image for the job. |
 | `image_prefix` | string | `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}` | Registry path in front of `image`: the job pulls `image_prefix/image`. The default is the group's GitLab Dependency Proxy, so Docker Hub is asked once and GitLab serves the cached copy. Outside a group with the proxy, set `docker.io`. No trailing slash. |
 | `autodiscover_filter` | string | `$CI_PROJECT_NAMESPACE/*` | Glob limiting which projects Renovate discovers, relative to the runner project's namespace. |
 | `dry_run` | string | `"null"` | Dry run mode: `null` (disabled), `lookup` or `full`. |
@@ -477,7 +481,7 @@ No takeoff without a clean pre-flight.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/portability@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/portability@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       env: ["APP_KEY=${PORTABILITY_APP_KEY}", "APP_URL=https://myapp.example.edu"]
       session_login_path: /_portability/login
@@ -520,6 +524,7 @@ sign-in route for `session-hop` and what each failure usually means.
 | `require_healthcheck` | boolean | `false` | Fail when the image declares no HEALTHCHECK. Docker and Coolify use it; OpenShift and Kubernetes use their own probes. |
 | `checks` | array | `["health", "env-only", "forwarded-headers", "logs", "session-hop", "sigterm", "healthcheck"]` | The checks to run. Leave one out only on purpose; the strict boot always runs. |
 | `tag_pipeline` | string | `full` | What the job does on a tag pipeline: `full` (default) runs it as on any pipeline; `release-only` skips it, for a repo whose tag points at a commit main already tested. Pair it with the `release-gate` component. |
+| `tier` | string | `always` | When this job runs. `always` (default): on every pipeline, as before. `full`: only when the pipeline sets `PREFLIGHT_TIER` to `full` (nightly schedules, tags and manual runs in a repo that follows the recommended pipeline shape). Set `full` only when the repo's workflow rules set `PREFLIGHT_TIER`, or the job never runs. |
 
 The `image` default is an immutable tag (`-immutable`) pinned by digest, because the plain version tag can be re-pushed and its old digest removed.
 
@@ -538,7 +543,7 @@ person to review. Every page gets a walk-round, in daylight and at night.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/a11y@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/a11y@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       pages: ["index.html", "docs/**/*.html"]
       wcag_tags: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
@@ -551,18 +556,20 @@ a11y ships in 0.2.0 (0.1.4 does not include it). While a site fixes its first fi
 |-------|------|---------|--------------|
 | `stage` | string | `test` | Pipeline stage for the job. |
 | `job_name` | string | `a11y` | Name of the job. Set it when you include this component more than once. |
-| `image` | string | `mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe` | Playwright image the job runs in (amd64 and arm64). Its `vX.Y.Z` tag sets the playwright npm version. |
+| `image` | string | `mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579` | Playwright image the job runs in (amd64 and arm64). Its `vX.Y.Z` tag sets the playwright npm version. |
 | `allow_failure` | boolean | `false` | Whether the job can fail without failing the pipeline, for a site fixing its first findings. |
 | `site_dir` | string | `site` | Static folder to serve, relative to the project root. Page globs expand in it. |
 | `pages` | array | `["**/*.html"]` | Pages to check, relative to the site root: paths (`index.html`, `docs/`) or globs (`docs/**/*.html`). A glob must match at least one file. |
+| `required_routes_file` | string | `""` | Optional file of routes the page list must cover, one path per line (a leading `/` is allowed; blank lines and lines starting with `#` are ignored). The job fails when a listed route is not one of the checked pages. Generate it from the app's router so a new route cannot go unchecked. |
 | `base_url` | string | `""` | Check a running site at this URL instead of serving `site_dir`, for example `$CI_ENVIRONMENT_URL`. |
 | `wcag_tags` | array | `["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]` | axe-core tags to run. Add `wcag22aa` for WCAG 2.2 AA. |
 | `color_schemes` | array | `["light", "dark"]` | Color schemes each page is checked in: `light`, `dark` or `no-preference`. |
 | `widths` | array | `[320, 1280]` | Viewport widths in CSS pixels. At 320 or less the job also checks reflow. |
 | `playwright_version` | string | `""` | playwright npm version. Empty reads it from the image tag. |
-| `axe_core_version` | string | `4.14.0` | axe-core version, the rules engine. The job fails if a different axe-core ran. |
-| `axe_playwright_version` | string | `4.14.0` | @axe-core/playwright version. Its axe-core range must include `axe_core_version`. |
+| `axe_core_version` | string | `4.14.1` | axe-core version, the rules engine. The job fails if a different axe-core ran. |
+| `axe_playwright_version` | string | `4.14.1` | @axe-core/playwright version. Its axe-core range must include `axe_core_version`. |
 | `tag_pipeline` | string | `full` | What the job does on a tag pipeline. `full` (the default) runs it as on any pipeline; `release-only` skips it on tag pipelines, for a repo whose tag points at a commit that main already tested. Pair it with the release-gate component. |
+| `tier` | string | `always` | When this job runs. `always` (default): on every pipeline, as before. `full`: only when the pipeline sets `PREFLIGHT_TIER` to `full` (nightly schedules, tags and manual runs in a repo that follows the recommended pipeline shape). Set `full` only when the repo's workflow rules set `PREFLIGHT_TIER`, or the job never runs. |
 
 The job installs the three npm packages at exact versions with `--ignore-scripts` into a temporary folder, never into
 the app. The checker is `templates/a11y/check.mjs`, inlined in the template because a component ships only its
@@ -580,7 +587,7 @@ recorded version, so a new Squire never turns main red by itself: Renovate's Squ
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/squire-kit@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/squire-kit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
     inputs:
       working_dir: deploy
 ```
@@ -612,7 +619,7 @@ database rule asks for exactly this. Old airframes still fly; you just check the
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/mysql56-migrate@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/mysql56-migrate@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
 ```
 
 A raw PHP app sets `migrate_command` to its own script (`php database/migrate.php`), which reads the same `DB_*`
@@ -670,7 +677,7 @@ on:
 
 jobs:
   ci:
-    uses: waynestate/preflight/.github/workflows/php-package.yml@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+    uses: waynestate/preflight/.github/workflows/php-package.yml@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
 ```
 
 This workflow ships in the `0.1.1` tag, so pin the full commit SHA of the
@@ -719,6 +726,15 @@ version, and a bump of the recorded Squire kit version, never auto-merge (see
 What waits for review). One image gets a narrower rule: `quay.io/buildah/stable`
 only ever matches `-immutable` tags, because Red Hat re-pushed a mutable tag
 and garbage-collected the old digest, which broke an image job.
+
+Security updates ride a separate stream: the preset turns on
+`osvVulnerabilityAlerts`, so Renovate checks direct dependencies
+against osv.dev and opens one security merge request per vulnerable
+package, any day of the week, outside the weekly schedule and the
+update groups. A patch or minor security update auto-merges when the
+pipeline is green, a major one waits for a person, and a security
+update inside the templates, the contract or `.gitlab-ci.yml` still
+needs review. The switch is experimental in Renovate.
 
 ### What waits
 
@@ -817,28 +833,42 @@ access. This is a project setting, not a file Preflight can create or check.
 ## When the components run
 
 The components are ordinary jobs, so they run whenever the app's pipeline
-runs. To run them on every merge request and on pushes to the default
-branch, put a `workflow:rules` block in the app's own `.gitlab-ci.yml`:
+runs. Put the recommended `workflow:rules` block in the app's own
+`.gitlab-ci.yml`:
 
 ```yaml
 workflow:
+  auto_cancel:
+    on_new_commit: interruptible
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_COMMIT_TAG
+      variables: { PREFLIGHT_TIER: full }
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $PREFLIGHT_TIER == "full"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      variables: { PREFLIGHT_TIER: fast }
+    - if: $CI_PIPELINE_SOURCE == "web"
+      variables: { PREFLIGHT_TIER: full }
+    - if: $CI_COMMIT_BRANCH
+      variables: { PREFLIGHT_TIER: fast }
+default:
+  interruptible: true
 
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@b1fa3809495794e98475e9d2c20877a331cd6975 # 0.12.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
 ```
 
 The `workflow:rules` block must live in the app's own file. A component
 cannot set the pipeline's `workflow:rules` for the project that includes it,
-so the `merge_request_event` rule goes in the app's `.gitlab-ci.yml`.
+so the `merge_request_event` rule goes in the app's `.gitlab-ci.yml`. What
+each pipeline runs is on the [Recommended pipeline shape](docs/guides/recommended-pipeline-shape.md) page.
 
 ## Which release ran
 

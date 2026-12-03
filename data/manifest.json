@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "generated_on": "2026-11-24",
+    "generated_on": "2026-12-03",
     "files": {
         "docs/advisor/best-practices.md": {
             "sha256": "3cfc8726ab58a98e91f7910c98a6c61c5d8330eb0b4d78552f883c6b25c0c087",
@@ -8,7 +8,7 @@
             "source_commit": null
         },
         "docs/advisor/readme.md": {
-            "sha256": "5d9b082148e2d51fdbf2bce725bb951e45a68eb4bd3020fb278f8810033b6a6f",
+            "sha256": "e848bfa822decc5b6e9079f28c48ce260c447fc62661f506ad4b6baf34390087",
             "source": "advisor/README.md",
             "source_commit": null
         },
@@ -18,42 +18,42 @@
             "source_commit": null
         },
         "docs/booster/readme.md": {
-            "sha256": "0ccce7fe4def88823650e5b22499d6e5b7d323ddf93781b988153954c7a4ba33",
+            "sha256": "c0d451daf9db250e683ceac59ed0a0f61e8826fe6d91c93f18b0a0042b2ae73f",
             "source": "booster/README.md",
             "source_commit": null
         },
         "docs/creed/best-practices.md": {
-            "sha256": "000185c944d08df31426dd8ea2092cb305fa429e6c466e68c95059e56b367cfc",
+            "sha256": "57d9056d78b582d449c9ea02ac087767372415447bb2266e6107eb06c2d3b7f8",
             "source": "creed/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/creed/readme.md": {
-            "sha256": "e594e7695b1d5100591f8b5556fa154de35ff70c9f6020dc51fa588b8635f739",
+            "sha256": "100842673b254480f6df596ef29c505ae607b94ab1a00c4dade06c4340a61462",
             "source": "creed/README.md",
             "source_commit": null
         },
         "docs/drawbridge/best-practices.md": {
-            "sha256": "a1ca4f5b95df883304dfa6d1dc4975e19c7c85b1c0bdad75d58f5c907a0989ef",
+            "sha256": "0d8518d0f52192535e65aeb05a08f981748a949d04ddf62c8400493561c52ff6",
             "source": "drawbridge/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/drawbridge/readme.md": {
-            "sha256": "03c1bab838ab61e5d1405a909671e07ab9b3fb8e9c412739ae06d191ea4b07fe",
+            "sha256": "f273f9790a7c5682fbd371dcadba249fba535e8f53fc34f2593d431bfdddc358",
             "source": "drawbridge/README.md",
             "source_commit": null
         },
         "docs/helmet/best-practices.md": {
-            "sha256": "db606b87193ea1282d98c9856eba59d0a38593554722db457f0fd48ba6669553",
+            "sha256": "58074f2ec6f244f0937bc17b934ddf86a955c047f76da00953adff150ca18f1f",
             "source": "helmet/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/helmet/readme.md": {
-            "sha256": "15284c6950e31191bf83ca98bf9c2fde01a93efe0bff87239638473f8bf10e3c",
+            "sha256": "e8d1e1d151ced431d36c6b311863ae5b082676e33de952347a308eeeac9ba74d",
             "source": "helmet/README.md",
             "source_commit": null
         },
         "docs/parity/readme.md": {
-            "sha256": "6703d1426fb8f8ff98376b1201e987ae95bfbdf71b417a54b6c906f9d6812151",
+            "sha256": "770335b136b1f69c99711525656e560f1b00fb0ec839bd008eb7abe36448eb87",
             "source": "parity/README.md",
             "source_commit": null
         },
@@ -68,22 +68,22 @@
             "source_commit": null
         },
         "docs/preflight/best-practices.md": {
-            "sha256": "1178fedda8334d80093799463631581364f35c982e4a6131c792f2082677c915",
+            "sha256": "81b244a0fcfe83f40d09422e227831fe964c55b90629798b496ced1ca699d2ac",
             "source": "preflight/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/preflight/readme.md": {
-            "sha256": "0c8f94c7e0e325a0bec7ebfc835c1cec2856eb28f1bc959a2cc95200f4424151",
+            "sha256": "2b129a231a1488fbe702c75600708557e0303a7ed7c24c9f14bb5ee07be686a3",
             "source": "preflight/README.md",
             "source_commit": null
         },
         "docs/proctor/best-practices.md": {
-            "sha256": "b372749e51bbd52a0e7b6e22271a685cf631af569ff351dbfdb5e6a5c9c85009",
+            "sha256": "53377293f1886d9e5a63312a0ebc2c800dfddfa2c93dabc682fab4e41c488b04",
             "source": "proctor/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/proctor/readme.md": {
-            "sha256": "8d0f75f62fcb7c8b04a1c9d0de7e9c634b2523259ca1d073fb5a1d4fd2f425db",
+            "sha256": "1ffd70cb6797072dfabd3fd410141292087b08f6e15cb861858455097e275021",
             "source": "proctor/README.md",
             "source_commit": null
         },
@@ -98,7 +98,7 @@
             "source_commit": null
         },
         "docs/sesame/best-practices.md": {
-            "sha256": "7406675b2d69eabaca249f2d68d67dfa5cae60bb45a59ee09464f336cf670881",
+            "sha256": "b44460227367fca44e1654b6a22fdd4e7276afc74bea11cf045f680a027edd09",
             "source": "sesame/BEST_PRACTICES.md",
             "source_commit": null
         },
@@ -108,12 +108,12 @@
             "source_commit": null
         },
         "docs/sourdough/best-practices.md": {
-            "sha256": "b465744447bd5b5b7899fc92ba1cef7ed8ef26f3e354a2a0e284b28aa9f79686",
+            "sha256": "b6c7ed62ee02511a7ca224ab508fad6a5d9b28052aed0c1928e914eb068c5855",
             "source": "sourdough/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/sourdough/readme.md": {
-            "sha256": "5a0827a2cc9d9fd36c7d49c26da803d71b4932b4a482989b718f3c5b1c1db207",
+            "sha256": "3eab764baaa1be30170ebe6cbc00fbb8c524f442b6a55a6a500af0608e0af6bf",
             "source": "sourdough/README.md",
             "source_commit": null
         },
@@ -123,7 +123,7 @@
             "source_commit": null
         },
         "docs/squire/readme.md": {
-            "sha256": "7f2d4b41a66246021b16171a3cabe20be3588dccf8725fcca7467395112655a0",
+            "sha256": "185efe0c7edb109ced284f378235f185247c952ef033801d650ce1c2abc83d96",
             "source": "squire/README.md",
             "source_commit": null
         },
@@ -143,12 +143,12 @@
             "source_commit": null
         },
         "docs/weld/best-practices.md": {
-            "sha256": "1babc5d88cb2b72d31280247f1e80519faa0819d4f3b06f0476166941f507418",
+            "sha256": "12a54e14ce08112456ade98a7c9bc15fd5bfab0ec29f223b93844f24e998ff0e",
             "source": "weld/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/weld/readme.md": {
-            "sha256": "7f8ae3b333af7e37060c1e36b8e73e4572efbb41c951374cde86a181cb4deeb0",
+            "sha256": "e3c95d5e31b60512914b782bc2d24bb14912dbf44529f87edc11b86e8674aebb",
             "source": "weld/README.md",
             "source_commit": null
         },
@@ -163,7 +163,7 @@
             "source_commit": null
         },
         "handbook/accessibility.md": {
-            "sha256": "a86e3af5d697693104ca2d9c7481e552b08d5b3253346d997116a190d88bf6e6",
+            "sha256": "362d2ba35c9298727cb920412457ce07b14116c80cf3a199fd44ae4e5c298f1c",
             "source": "creed/handbook/accessibility.md",
             "source_commit": null
         },
@@ -188,12 +188,12 @@
             "source_commit": null
         },
         "handbook/databases.md": {
-            "sha256": "6ff9960f5d7dea7fdf0d5b6f61117c09b8e559887e6b44ae5a07dff68eed8fe6",
+            "sha256": "daaf00a958b5c218c08b7879f8d811d00b5cd053d4cd2a69438d3824adb073c2",
             "source": "creed/handbook/databases.md",
             "source_commit": null
         },
         "handbook/dependencies.md": {
-            "sha256": "409d93c2641f4fd31f617b8c228143aef03223da94b0210c9bb3d80b5b5b3719",
+            "sha256": "d36394f40f7563902ac287035eea49a4d4decc9c22ffab81c65d76312ff8c2f4",
             "source": "creed/handbook/dependencies.md",
             "source_commit": null
         },
@@ -233,7 +233,7 @@
             "source_commit": null
         },
         "handbook/versions.md": {
-            "sha256": "f53d6cb8a10e1dfc2482af446b450236ba7a1c4875b68a9d5bde83c90eb408e7",
+            "sha256": "0fa07a1a7789bd0cfa425ab317ca23fb2285917e7042905d4d89d589f7db1a9a",
             "source": "creed/handbook/versions.md",
             "source_commit": null
         },
@@ -243,17 +243,17 @@
             "source_commit": null
         },
         "policy.json": {
-            "sha256": "ff1c00b662eb9cac12febd8707427ecfff92fd0c936b92651eec8653abeef4cd",
+            "sha256": "79067dc13eaac266a963c6b80267806f12db3a6eb1802f10b6f22fd61dc365e1",
             "source": "creed/policy/policy.json",
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "9e68cc3b7f326bc7551c02c7205afa1db3b7cf66ce3a746997f7c9f7dc2bca9a",
+            "sha256": "5707182693291c5e716df171aeb4f04831e5c7e75269627011534a645567e3a1",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },
         "rules.json": {
-            "sha256": "21e382bfcc76b214e774722e9ba0fc3a71023ef89aeb48cf9bbef0304e525cc3",
+            "sha256": "3ced1d0e632512b0f4a53d26fa66022fb7d8656ed961b03f412517c635661704",
             "source": "creed/handbook, creed/policy/policy.json",
             "source_commit": null
         }

@@ -88,7 +88,7 @@
             "id": "accessibility-7",
             "chapter": "accessibility",
             "heading": "Checks",
-            "text": "Preflight's `a11y` component (since 0.2.0; the pin is 0.12.0) is the stack's CI check: it opens the app's pages in Chromium, runs axe-core in light and dark at 320 and 1280 px, and fails the pipeline on any violation. An app SHOULD add `wcag22aa` to its tags for the WCAG 2.2 AA target above. Held by: Preflight's a11y component (templates/a11y/template.yml).",
+            "text": "Preflight's `a11y` component (since 0.2.0; the pin is 0.13.1) is the stack's CI check: it opens the app's pages in Chromium, runs axe-core in light and dark at 320 and 1280 px, and fails the pipeline on any violation. An app SHOULD add `wcag22aa` to its tags for the WCAG 2.2 AA target above. Held by: Preflight's a11y component (templates/a11y/template.yml).",
             "applies_to": [
                 "raw-php",
                 "raw-php-vue",
@@ -1518,7 +1518,7 @@
             "id": "databases-1",
             "chapter": "databases",
             "heading": "Grace period",
-            "text": "For MySQL and MariaDB the check warns and does not fail yet. While Citadel's shared server runs 5.6, an app has no supported MySQL to move to there, so a security-only, `Eol` or `EolGraceExpired` version warns, and still says to move to 8.4 or later. It starts failing past the window when Citadel offers a supported MySQL (the stack's MySQL gate decision). PROCTOR check: `mysql-eol` (since PROCTOR 0.8.0).",
+            "text": "For MySQL and MariaDB the check warns and does not fail yet. While Citadel's shared server runs an older MySQL line, an app has no supported MySQL to move to there, so a security-only, `Eol` or `EolGraceExpired` version warns, and still says to move to 8.4 or later. It starts failing past the window when Citadel offers a supported MySQL (the stack's MySQL gate decision). PROCTOR check: `mysql-eol` (since PROCTOR 0.8.0).",
             "applies_to": [
                 "raw-php",
                 "raw-php-vue",
@@ -1526,7 +1526,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:37"
+            "source": "handbook/databases.md:38"
         },
         {
             "id": "databases-2",
@@ -1538,7 +1538,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:46"
+            "source": "handbook/databases.md:48"
         },
         {
             "id": "databases-3",
@@ -1552,7 +1552,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:47"
+            "source": "handbook/databases.md:49"
         },
         {
             "id": "databases-4",
@@ -1566,7 +1566,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:54"
+            "source": "handbook/databases.md:56"
         },
         {
             "id": "databases-5",
@@ -1580,7 +1580,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:59"
+            "source": "handbook/databases.md:61"
         },
         {
             "id": "databases-6",
@@ -1592,7 +1592,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:63"
+            "source": "handbook/databases.md:65"
         },
         {
             "id": "databases-7",
@@ -1606,7 +1606,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:67"
+            "source": "handbook/databases.md:69"
         },
         {
             "id": "databases-8",
@@ -1618,7 +1618,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:70"
+            "source": "handbook/databases.md:72"
         },
         {
             "id": "databases-9",
@@ -1630,7 +1630,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:78"
+            "source": "handbook/databases.md:80"
         },
         {
             "id": "databases-10",
@@ -1644,7 +1644,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:84"
+            "source": "handbook/databases.md:86"
         },
         {
             "id": "databases-11",
@@ -1658,7 +1658,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:85"
+            "source": "handbook/databases.md:87"
         },
         {
             "id": "databases-12",
@@ -1670,7 +1670,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:88"
+            "source": "handbook/databases.md:90"
         },
         {
             "id": "databases-13",
@@ -1684,7 +1684,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:94"
+            "source": "handbook/databases.md:96"
         },
         {
             "id": "databases-14",
@@ -1698,7 +1698,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:104"
+            "source": "handbook/databases.md:106"
         },
         {
             "id": "databases-15",
@@ -1712,7 +1712,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:105"
+            "source": "handbook/databases.md:107"
         },
         {
             "id": "databases-16",
@@ -1726,7 +1726,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:106"
+            "source": "handbook/databases.md:108"
         },
         {
             "id": "databases-17",
@@ -1740,7 +1740,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:108"
+            "source": "handbook/databases.md:110"
         },
         {
             "id": "databases-18",
@@ -1754,7 +1754,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:109"
+            "source": "handbook/databases.md:111"
         },
         {
             "id": "databases-19",
@@ -1768,7 +1768,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:111"
+            "source": "handbook/databases.md:113"
         },
         {
             "id": "databases-20",
@@ -1782,7 +1782,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:112"
+            "source": "handbook/databases.md:114"
         },
         {
             "id": "databases-21",
@@ -1796,7 +1796,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:119"
+            "source": "handbook/databases.md:121"
         },
         {
             "id": "databases-22",
@@ -1810,7 +1810,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:120"
+            "source": "handbook/databases.md:122"
         },
         {
             "id": "databases-23",
@@ -1824,7 +1824,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:121"
+            "source": "handbook/databases.md:123"
         },
         {
             "id": "databases-24",
@@ -1838,7 +1838,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:122"
+            "source": "handbook/databases.md:124"
         },
         {
             "id": "databases-25",
@@ -1852,7 +1852,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:123"
+            "source": "handbook/databases.md:125"
         },
         {
             "id": "databases-26",
@@ -1866,7 +1866,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:129"
+            "source": "handbook/databases.md:131"
         },
         {
             "id": "databases-27",
@@ -1880,7 +1880,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:130"
+            "source": "handbook/databases.md:132"
         },
         {
             "id": "databases-28",
@@ -1894,7 +1894,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:139"
+            "source": "handbook/databases.md:141"
         },
         {
             "id": "databases-29",
@@ -1908,7 +1908,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:144"
+            "source": "handbook/databases.md:146"
         },
         {
             "id": "databases-30",
@@ -1920,7 +1920,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:149"
+            "source": "handbook/databases.md:151"
         },
         {
             "id": "databases-31",
@@ -1934,7 +1934,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:154"
+            "source": "handbook/databases.md:156"
         },
         {
             "id": "databases-32",
@@ -1946,7 +1946,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:214"
+            "source": "handbook/databases.md:216"
         },
         {
             "id": "databases-33",
@@ -1958,7 +1958,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:215"
+            "source": "handbook/databases.md:217"
         },
         {
             "id": "databases-34",
@@ -1970,7 +1970,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:217"
+            "source": "handbook/databases.md:219"
         },
         {
             "id": "databases-35",
@@ -1982,7 +1982,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:218"
+            "source": "handbook/databases.md:220"
         },
         {
             "id": "databases-36",
@@ -1994,7 +1994,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:220"
+            "source": "handbook/databases.md:222"
         },
         {
             "id": "databases-37",
@@ -2006,7 +2006,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:222"
+            "source": "handbook/databases.md:224"
         },
         {
             "id": "databases-38",
@@ -2020,7 +2020,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:224"
+            "source": "handbook/databases.md:226"
         },
         {
             "id": "databases-39",
@@ -2034,7 +2034,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:226"
+            "source": "handbook/databases.md:228"
         },
         {
             "id": "databases-40",
@@ -2048,7 +2048,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:228"
+            "source": "handbook/databases.md:230"
         },
         {
             "id": "databases-41",
@@ -2062,7 +2062,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:230"
+            "source": "handbook/databases.md:232"
         },
         {
             "id": "databases-42",
@@ -2076,7 +2076,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:232"
+            "source": "handbook/databases.md:234"
         },
         {
             "id": "databases-43",
@@ -2090,7 +2090,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:233"
+            "source": "handbook/databases.md:235"
         },
         {
             "id": "databases-44",
@@ -2104,7 +2104,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:235"
+            "source": "handbook/databases.md:237"
         },
         {
             "id": "databases-45",
@@ -2118,7 +2118,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:237"
+            "source": "handbook/databases.md:239"
         },
         {
             "id": "databases-46",
@@ -2132,7 +2132,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:238"
+            "source": "handbook/databases.md:240"
         },
         {
             "id": "databases-47",
@@ -2146,7 +2146,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:240"
+            "source": "handbook/databases.md:242"
         },
         {
             "id": "databases-48",
@@ -2158,7 +2158,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:241"
+            "source": "handbook/databases.md:243"
         },
         {
             "id": "databases-49",
@@ -2172,7 +2172,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:243"
+            "source": "handbook/databases.md:245"
         },
         {
             "id": "databases-50",
@@ -2186,7 +2186,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:245"
+            "source": "handbook/databases.md:247"
         },
         {
             "id": "databases-51",
@@ -2200,7 +2200,7 @@
                 "laravel-blade-vue",
                 "laravel-inertia-vue"
             ],
-            "source": "handbook/databases.md:247"
+            "source": "handbook/databases.md:249"
         },
         {
             "id": "dependencies-1",
@@ -2423,6 +2423,48 @@
                 "laravel-inertia-vue"
             ],
             "source": "handbook/dependencies.md:67"
+        },
+        {
+            "id": "dependencies-17",
+            "chapter": "dependencies",
+            "heading": "Deprecations",
+            "text": "A stack package MUST record a deprecation in CREED's policy `deprecations` before or with the release that announces it (decision an open stack question). No check exists yet.",
+            "applies_to": [
+                "raw-php",
+                "raw-php-vue",
+                "laravel-blade",
+                "laravel-blade-vue",
+                "laravel-inertia-vue"
+            ],
+            "source": "handbook/dependencies.md:87"
+        },
+        {
+            "id": "dependencies-18",
+            "chapter": "dependencies",
+            "heading": "Deprecations",
+            "text": "A stack package MUST NOT remove the deprecated API before `removal_not_before`: the announcement date plus `rules.deprecation_window_days` (28 days) for a package below 1.0, or the next major for 1.0 and later (decision an open stack question). No check exists yet.",
+            "applies_to": [
+                "raw-php",
+                "raw-php-vue",
+                "laravel-blade",
+                "laravel-blade-vue",
+                "laravel-inertia-vue"
+            ],
+            "source": "handbook/dependencies.md:90"
+        },
+        {
+            "id": "dependencies-19",
+            "chapter": "dependencies",
+            "heading": "Deprecations",
+            "text": "An app that still uses a deprecated package SHOULD move to the replacement named in the entry before that date (decision an open stack question). PROCTOR check: `deprecations` (a warning, added in a later PROCTOR release).",
+            "applies_to": [
+                "raw-php",
+                "raw-php-vue",
+                "laravel-blade",
+                "laravel-blade-vue",
+                "laravel-inertia-vue"
+            ],
+            "source": "handbook/dependencies.md:94"
         },
         {
             "id": "deploy-gate-1",
@@ -3607,6 +3649,20 @@
             "source": "policy.json"
         },
         {
+            "id": "policy-deprecation_window_days",
+            "chapter": "policy",
+            "heading": "rules",
+            "text": "policy.json sets rules.deprecation_window_days to 28.",
+            "applies_to": [
+                "raw-php",
+                "raw-php-vue",
+                "laravel-blade",
+                "laravel-blade-vue",
+                "laravel-inertia-vue"
+            ],
+            "source": "policy.json"
+        },
+        {
             "id": "policy-eol_grace_days",
             "chapter": "policy",
             "heading": "rules",
@@ -3652,7 +3708,7 @@
             "id": "policy-tool-composer",
             "chapter": "policy",
             "heading": "tools",
-            "text": "policy.json sets the minimum composer version to 2.8.0.",
+            "text": "policy.json sets the minimum composer version to 2.11.0.",
             "applies_to": [
                 "raw-php",
                 "raw-php-vue",

@@ -14,6 +14,8 @@ With PHP 8.3 or newer on the machine, from the folder of the app you want to upg
 
 ```
 curl -L -o ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+curl -L -o ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(cd .. && sha256sum -c booster.phar.sha256)   # macOS: shasum -a 256 -c
 php ../booster.phar detect
 php ../booster.phar plan
 php ../booster.phar run --dry-run
@@ -88,6 +90,8 @@ Booster needs PHP 8.3 or newer on the machine; the app it upgrades does not, bec
 ```
 mkdir -p ~/bin
 curl -L -o ~/bin/booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+curl -L -o ~/bin/booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(cd ~/bin && sha256sum -c booster.phar.sha256)   # macOS: shasum -a 256 -c
 alias booster='php ~/bin/booster.phar'    # put this line in ~/.bashrc or ~/.zshrc to keep it
 cd /path/to/your-app
 booster detect
@@ -100,11 +104,15 @@ booster run
 and changes nothing. `run` edits files and makes no commit. A real `run` also needs git, a clean git folder (commit
 or stash first) and a Docker daemon for its test gate.
 
+The `latest` URL always serves the newest tag; in CI, prefer a pinned tag URL (`https://github.com/waynestate/booster/releases/download/<tag>/booster.phar`, with its `booster.phar.sha256` beside it), so a new release cannot change what your pipeline downloads.
+
 On Windows PowerShell, the same single file (`curl.exe` ships with Windows 10 and 11):
 
 ```
 New-Item -ItemType Directory -Force "$HOME\bin" | Out-Null
 curl.exe -L -o "$HOME\bin\booster.phar" https://github.com/waynestate/booster/releases/latest/download/booster.phar
+curl.exe -L -o "$HOME\bin\booster.phar.sha256" https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(Get-FileHash "$HOME\bin\booster.phar" -Algorithm SHA256).Hash.ToLower()   # compare with the line in booster.phar.sha256
 function booster { php "$HOME\bin\booster.phar" @args }   # put this line in $PROFILE to keep it
 cd C:\path\to\your-app
 booster detect
@@ -1114,8 +1122,8 @@ agent-ready check, the Real output page check (`bin/build-proof.php --check`) an
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 ```
 
-The site's accessibility gate is Preflight's own checker, vendored into `tools/a11y/check.mjs` from Preflight 0.12.0
-and pinned by `tests/A11yCheckerPinTest.php`, so a local run checks exactly what CI checks: axe-core 4.14.0 in a
+The site's accessibility gate is Preflight's own checker, vendored into `tools/a11y/check.mjs` from Preflight 0.13.1
+and pinned by `tests/A11yCheckerPinTest.php`, so a local run checks exactly what CI checks: axe-core 4.14.1 in a
 real Chromium, every page under `site/` in light and dark at 320 and 1280 px, plus the WCAG 1.4.10 reflow check,
 all at WCAG 2.2 AA. It runs in Docker, with no host browser: `sh scripts/a11y.sh` on Linux, macOS and Git Bash, or
 `scripts\a11y.ps1` on Windows PowerShell.
