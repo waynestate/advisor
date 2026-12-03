@@ -131,6 +131,6 @@ final class PolicyReaderTest extends TestCase
         $r = PolicyReader::fromArray($data);
 
         $this->assertContains('php', $r->components());
-        $this->assertSame('2.8.0', $r->toolMinimum('composer'));
+        $this->assertSame('2.11.0', $r->toolMinimum('composer'));
     }
 }
