@@ -108,12 +108,12 @@
             "source_commit": null
         },
         "docs/sourdough/best-practices.md": {
-            "sha256": "b6c7ed62ee02511a7ca224ab508fad6a5d9b28052aed0c1928e914eb068c5855",
+            "sha256": "40848696e6be137a2273952ffa27650e0e0c04786bb424fef2e122c747ba347c",
             "source": "sourdough/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/sourdough/readme.md": {
-            "sha256": "3eab764baaa1be30170ebe6cbc00fbb8c524f442b6a55a6a500af0608e0af6bf",
+            "sha256": "76e879375b649ddb6046df9a00f846858133169d877d2934283f1f765a9ed763",
             "source": "sourdough/README.md",
             "source_commit": null
         },
@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "5707182693291c5e716df171aeb4f04831e5c7e75269627011534a645567e3a1",
+            "sha256": "cc09616c3661eee9105843157f8f19441ac43af6669fc15f7fc617439992ad5f",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },
