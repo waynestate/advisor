@@ -11,6 +11,8 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-04
+
 - Changed: bundled content resynced from the stack's main branches (the HELMET, SESAME, Parity, WELD, Sourdough 1.1.2 and Booster README and guide changes). The Squire and Parity entries in the ownership map and the projects list say Squire's parity kit left in 0.12.0 instead of calling it deprecated, and Parity's next step names the latest release, `parity image get`, and no `parity init` when the app commits `parity.json`.
 
 ## [1.0.1] - 2026-12-04
