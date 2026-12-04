@@ -341,7 +341,7 @@ a page took about 10 seconds, and `php artisan --version` 9 seconds against a qu
 container's own disk. Slow, but it holds.
 
 No Citadel image on this computer yet? `parity image get` downloads it with your own git.wayne.edu access and checks
-it byte for byte, and `parity up --fallback` builds a labeled stand-in from the official PHP image meanwhile.
+it byte for byte. Parity runs Citadel's own images only, so there is no stand-in.
 [Parity's docs](https://parity.apps.wayne.edu/docs/) have the rest. Same app, same folder, now in Citadel's own image:
 the bead looks identical under the hood, because it is the same hood.
 
@@ -407,7 +407,7 @@ bound to `127.0.0.1`. It fails closed when `WELD_ORACLE_IMAGE` is unset.
 `scripts/oracle-image-build.sh --flavour parity --php 8.3` (the name is a placeholder until a registry is chosen).
 
 Or skip the overlay: Citadel's own PHP image carries `oci8`, so [Run it like Citadel](#run-it-like-citadel) with
-Parity reaches Oracle the way the deployed app will (Parity's `--fallback` stand-in leaves `oci8` out).
+Parity reaches Oracle the way the deployed app will.
 
 ## Check your setup
 
@@ -434,7 +434,7 @@ Several stack commands sound alike (`weld:doctor`, `squire doctor`, `proctor che
 |---|---|---|---|
 | `composer ci` | **Will my pipeline pass?** The repo's own CI contract, the same command the pipeline runs: validation, the tests, Pint, PHPStan, `composer audit` and whatever checks the repo adds. | Before every push. | App repo, CI |
 | `bin/weld.sh doctor` or `.\bin\weld.ps1 doctor` (both run `php artisan weld:doctor`) | **Does my WELD app hold together?** The app key, writable `storage` and `bootstrap/cache`, the database connection and pending migrations. One PASS, WARN or FAIL line each; exit 1 on a FAIL. Standards are PROCTOR's. | After `up`, when the app will not start, and after every deploy off Citadel. | App repo (in the app container), deploy host (in the app container) |
-| `vendor/bin/squire doctor` | **Is my Citadel release setup right?** `build.sh`, the release scripts, the health check, script hygiene, line endings and secrets kept out of git, against Squire's rules; for the deprecated parity kit it says one thing: local runs are [Parity](https://parity.apps.wayne.edu/)'s job now (`parity check`). Exit 1 on a failed rule. The lock file, audit and MySQL 5.6 checks are handed to PROCTOR. | After `squire init` or `squire update`, and before the first deploy. | App repo, CI |
+| `vendor/bin/squire doctor` | **Is my Citadel release setup right?** `build.sh`, the release scripts, the health check, script hygiene, line endings and secrets kept out of git, against Squire's rules; Squire's parity kit left in 0.12.0, and its S35 note names any kit file still in the app and points at [Parity](https://parity.apps.wayne.edu/), which runs the app locally (`parity check`). Exit 1 on a failed rule. The lock file, audit and MySQL 5.6 checks are handed to PROCTOR. | After `squire init` or `squire update`, and before the first deploy. | App repo, CI |
 | `vendor/bin/squire init --check` | **Have the files Squire wrote drifted from its templates?** Missing, outdated or edited copies. Writes nothing; exit 1 on drift. | After you upgrade Squire (then run `squire update`), and in CI. | App repo, CI |
 | `vendor/bin/squire doctor oracle`, or `php artisan oracle:check` in WELD and Sourdough's Laravel apps | **Can my app reach Oracle?** The `ORACLE_*` settings, the host, the port, the `oci8` driver and the login, in plain language, printing setting names and never values. Silent when the app has no Oracle settings. | After you fill in the `ORACLE_*` settings, or when a connection fails. Squire's `release.sh` runs the same check on every release, as a report. | App repo, deploy host |
 | `vendor/bin/proctor check` (`composer proctor` in WELD and Sourdough's apps) | **Does my app meet CREED's policy?** The PHP floor, Laravel, Node and MySQL end of life, the committed lock, `composer audit`, open-ended constraints, portability, MySQL 5.6 safety, overrides and the rest of its checks. Exit 1 on a FAIL. | Before you merge; the pipeline runs it too. | App repo, CI |

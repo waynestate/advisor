@@ -43,6 +43,9 @@
 <h1 id="changelog"><span class="docs-heading-tail"><span>Changelog</span><a class="docs-heading-link" aria-label="Link to this section" href="#changelog">#</a></span></h1>
 <p>All notable changes are listed here. The format follows Keep a Changelog; versions follow Semantic Versioning.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
+<ul>
+<li>Changed: bundled content resynced from the stack's main branches (the HELMET, SESAME, Parity, WELD, Sourdough 1.1.2 and Booster README and guide changes). The Squire and Parity entries in the ownership map and the projects list say Squire's parity kit left in 0.12.0 instead of calling it deprecated, and Parity's next step names the latest release, <code>parity image get</code>, and no <code>parity init</code> when the app commits <code>parity.json</code>.</li>
+</ul>
 <h2 id="1-0-1-2026-12-04">[1.0.1] - <span class="docs-heading-tail"><span>2026-12-04</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-0-1-2026-12-04">#</a></span></h2>
 <ul>
 <li>Fixed: <code>bin/advisor</code> crashed with <code>Class &quot;Symfony\Component\EventDispatcher\EventDispatcher&quot; not found</code> on a real install, because <code>symfony/event-dispatcher</code> was only a dev dependency. It is now required (0.4.2 carries the same fix for the 0.4 line).</li>

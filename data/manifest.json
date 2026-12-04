@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "generated_on": "2026-12-03",
+    "generated_on": "2026-12-04",
     "files": {
         "docs/advisor/best-practices.md": {
             "sha256": "3cfc8726ab58a98e91f7910c98a6c61c5d8330eb0b4d78552f883c6b25c0c087",
@@ -18,7 +18,7 @@
             "source_commit": null
         },
         "docs/booster/readme.md": {
-            "sha256": "c0d451daf9db250e683ceac59ed0a0f61e8826fe6d91c93f18b0a0042b2ae73f",
+            "sha256": "77ce6869b54feb09faa139ded31ace9b2959fe17f8452649253b17356f58bd53",
             "source": "booster/README.md",
             "source_commit": null
         },
@@ -48,12 +48,12 @@
             "source_commit": null
         },
         "docs/helmet/readme.md": {
-            "sha256": "e8d1e1d151ced431d36c6b311863ae5b082676e33de952347a308eeeac9ba74d",
+            "sha256": "e81e33b2053d763402be0f45690dd0359f8658af38c93a8ae28bbb760435302a",
             "source": "helmet/README.md",
             "source_commit": null
         },
         "docs/parity/readme.md": {
-            "sha256": "770335b136b1f69c99711525656e560f1b00fb0ec839bd008eb7abe36448eb87",
+            "sha256": "111f049c4c1bfe4b659951dbeb3bacdd8fb599a453f0f760d9a830c68e4642b2",
             "source": "parity/README.md",
             "source_commit": null
         },
@@ -103,17 +103,17 @@
             "source_commit": null
         },
         "docs/sesame/readme.md": {
-            "sha256": "e6d5c99b6d04144c5c72435fd1ac138012b1d1af555af21cdbd8f1bbb000c615",
+            "sha256": "adeae3f3fafe181182a9e07dfd685b71c370f53439f23a13dfbe30e80f923bbf",
             "source": "sesame/README.md",
             "source_commit": null
         },
         "docs/sourdough/best-practices.md": {
-            "sha256": "40848696e6be137a2273952ffa27650e0e0c04786bb424fef2e122c747ba347c",
+            "sha256": "0704907695b699f82918e631907362f191bc976d98cce5c66e86e1a5a23cf8c5",
             "source": "sourdough/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/sourdough/readme.md": {
-            "sha256": "76e879375b649ddb6046df9a00f846858133169d877d2934283f1f765a9ed763",
+            "sha256": "f36fdbe4fefe12d3efa665e6164c66c8882d9204aa441dc4473eb528abc3c0bf",
             "source": "sourdough/README.md",
             "source_commit": null
         },
@@ -143,12 +143,12 @@
             "source_commit": null
         },
         "docs/weld/best-practices.md": {
-            "sha256": "12a54e14ce08112456ade98a7c9bc15fd5bfab0ec29f223b93844f24e998ff0e",
+            "sha256": "eb580525445ba73d3ade4fd8c3eba73b682e1bc496d847780f504df92747ce54",
             "source": "weld/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/weld/readme.md": {
-            "sha256": "e3c95d5e31b60512914b782bc2d24bb14912dbf44529f87edc11b86e8674aebb",
+            "sha256": "c76a613c694d1a49fa32d8817782c8f975ebdd3f266f3bb1a08a45dcb8cbfa9d",
             "source": "weld/README.md",
             "source_commit": null
         },
@@ -238,7 +238,7 @@
             "source_commit": null
         },
         "ownership.json": {
-            "sha256": "fe599780a96ce02dc5b56c3391c01d7371194f8546fbd5d066a5b0ec5a5c966d",
+            "sha256": "9f446cb08df4110b6c2e57f04005522cfa1bc7773ebaffe0be9f21dfad879092",
             "source": "generator/ownership.json",
             "source_commit": null
         },
@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "cc09616c3661eee9105843157f8f19441ac43af6669fc15f7fc617439992ad5f",
+            "sha256": "9b620ea41f4aaf36e5b57ef3e97f4d23c53b62b5a633ffecfd50ad807195e7d1",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },
