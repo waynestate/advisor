@@ -18,7 +18,7 @@
             "source_commit": null
         },
         "docs/booster/readme.md": {
-            "sha256": "77ce6869b54feb09faa139ded31ace9b2959fe17f8452649253b17356f58bd53",
+            "sha256": "4c03ea5b3ac11a42c119090b5f5cdb74aad89cc11f24157086e1fb3ea653d05f",
             "source": "booster/README.md",
             "source_commit": null
         },
@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "9b620ea41f4aaf36e5b57ef3e97f4d23c53b62b5a633ffecfd50ad807195e7d1",
+            "sha256": "104af72cce9f1661debba3b3e53a614b7bf2060557e7800b905c243f7b61bb8d",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },
