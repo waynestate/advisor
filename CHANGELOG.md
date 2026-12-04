@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-04
+
+- Fixed: `bin/advisor` crashed with `Class "Symfony\Component\EventDispatcher\EventDispatcher" not found` on a real install, because `symfony/event-dispatcher` was only a dev dependency. It is now required.
+
 ## [0.4.1] - 2026-11-21
 
 - Changed: CI pins Preflight 0.12.0 (components and the a11y checker copy). The php-test component now also runs an advisory PHP 8.6 job that may fail and never gates the pipeline.
