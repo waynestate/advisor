@@ -31,6 +31,8 @@ look-alike and call it a twin; Citadel would never fall for that, and neither sh
 Rather click than type? The desktop app comes after 1.0. It is not released yet: it is one window over the same Go code
 these commands run, and the [front page](https://parity.apps.wayne.edu/#commands) shows its screens next to each
 command's printout ([the desktop app guide](https://parity.apps.wayne.edu/docs/guides/desktop-app.html) has more).
+When it ships it installs with the command in the same download: a Windows setup program and a macOS disk image,
+built today by `gui/scripts/` ([gui/README.md](gui/README.md), "Package it"), unsigned until then.
 
 ## Install
 
@@ -79,8 +81,8 @@ A version, a folder, or no PATH change (`-NoPath` on Windows; `PARITY_NO_PATH=1`
 drops the hint):
 
 ```text
-& ([scriptblock]::Create((irm https://parity.apps.wayne.edu/install.ps1))) -Version 1.0.0 -InstallDir C:\tools\parity -NoPath
-curl -fsSL https://parity.apps.wayne.edu/install.sh | sh -s -- --version 1.0.0 --dir ~/bin
+& ([scriptblock]::Create((irm https://parity.apps.wayne.edu/install.ps1))) -Version 1.0.1 -InstallDir C:\tools\parity -NoPath
+curl -fsSL https://parity.apps.wayne.edu/install.sh | sh -s -- --version 1.0.1 --dir ~/bin
 curl -fsSL https://parity.apps.wayne.edu/install.sh | PARITY_NO_PATH=1 sh
 ```
 
@@ -476,7 +478,7 @@ WELD is the Wayne State application stack. Parity is its "run Citadel locally" l
 | SESAME | Sign-in; its fake driver is how a local copy signs in without CAS |
 | HELMET | The baseline runtime |
 | Pinstripe | The coding standard |
-| Sourdough | The starters (each app's README tells you to run `parity init --from-squire`, which writes `parity.json`) |
+| Sourdough | The starters (each app's README tells you to run `parity init`, or `parity init --mysql` in the Laravel shapes, which writes `parity.json`) |
 | Booster | Moves apps forward; a PHP upgrade is exactly when Citadel's real image matters |
 | Squire | Gets the app onto Citadel (`build.sh`, `deployments/`, `release.sh`); Parity runs those files the way Citadel does |
 | Parity | This project: Citadel on your computer |

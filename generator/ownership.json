@@ -110,7 +110,7 @@
                 "Citadel deploy kit"
             ],
             "owner": "Squire",
-            "role": "the deploy kit: build.sh, deployments/, health.php, the raw up.php and the release scripts, recorded in .squire.json and updated by squire update (its old local parity group is deprecated in favor of Parity)",
+            "role": "the deploy kit: build.sh, deployments/, health.php, the raw up.php and the release scripts, recorded in .squire.json and updated by squire update (its old local parity kit left in Squire 0.12.0; Parity runs apps locally)",
             "also": [
                 {
                     "project": "Sourdough",
@@ -208,11 +208,11 @@
                 "Podman"
             ],
             "owner": "Parity",
-            "role": "the stack's local-development answer: runs Citadel on your own computer (Citadel's PHP image, Citadel's proxy and MySQL 5.6) for any app, with or without Squire, on Docker or Podman (Podman recommended); it replaces Squire's parity group, and `parity init --from-squire` carries the old kit's settings over",
+            "role": "the stack's local-development answer: runs Citadel on your own computer (Citadel's PHP image, Citadel's proxy and MySQL 5.6) for any app, with or without Squire, on Docker or Podman (Podman recommended); it replaced Squire's parity kit, which left Squire in 0.12.0; in an app that still holds the old kit's files, `parity init --from-squire` carries their settings over",
             "also": [
                 {
                     "project": "Squire",
-                    "role": "keeps what goes onto Citadel (build.sh, deployments/, the release scripts); its parity group is deprecated and points at Parity"
+                    "role": "keeps what goes onto Citadel (build.sh, deployments/, the release scripts); its parity kit left in 0.12.0, and squire doctor names any kit file still in the app and points at Parity"
                 },
                 {
                     "project": "SESAME",
