@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-04
+
+- Fixed: `bin/advisor` crashed with `Class "Symfony\Component\EventDispatcher\EventDispatcher" not found` on a real install, because `symfony/event-dispatcher` was only a dev dependency. It is now required (0.4.2 carries the same fix for the 0.4 line).
+- Added: `composer smoke:no-dev` (part of `composer ci`) installs ADVISOR with `--no-dev` in a temp folder and runs `--version`, `list` and `install --help`, so a dependency that only lives in `require-dev` fails CI instead of a consumer's install.
 - Changed: the a11y-extra job and the local a11y gate move to Playwright 1.65.1 and @axe-core/playwright 4.14.1 on mcr.microsoft.com/playwright:v1.65.1-noble (sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579), the image Preflight 0.13.1 pins; axe-core stays 4.14.1.
 - Security: symfony/routing 7.4.24, symfony/http-kernel and http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-45065, CVE-2026-123339, CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755); the nightly composer audit was red. Lock only; no code change.
 - Changed: CI follows D-176 and pins Preflight 0.13.1. A push runs the fast tier (the repo's checks, audits, PROCTOR, secret detection); the full tier (PHP matrix and advisory PHP, browser a11y and the other heavy jobs) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.

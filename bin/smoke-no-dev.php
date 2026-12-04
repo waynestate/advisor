@@ -41,7 +41,7 @@ function smoke_no_dev_copy(string $src, string $dest): void
         if ($entry === '.' || $entry === '..') {
             continue;
         }
-        smoke_no_dev_copy($src.'/'.$entry, $dest.'/'.$entry);
+        smoke_no_dev_copy($src . '/' . $entry, $dest . '/' . $entry);
     }
 }
 
@@ -66,7 +66,7 @@ function smoke_no_dev_delete(string $root, string $path): void
         if ($entry === '.' || $entry === '..') {
             continue;
         }
-        smoke_no_dev_delete($root, $path.'/'.$entry);
+        smoke_no_dev_delete($root, $path . '/' . $entry);
     }
     rmdir($path);
 }
@@ -83,7 +83,7 @@ function smoke_no_dev_run(array $command, string $cwd, ?array $env = null): arra
     $descriptors = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
     $process = proc_open($command, $descriptors, $pipes, $cwd, $env);
     if (!is_resource($process)) {
-        throw new SmokeNoDevError('Could not start '.implode(' ', $command).'.');
+        throw new SmokeNoDevError('Could not start ' . implode(' ', $command) . '.');
     }
     fclose($pipes[0]);
     $stdout = stream_get_contents($pipes[1]);
@@ -98,7 +98,7 @@ function smoke_no_dev_run(array $command, string $cwd, ?array $env = null): arra
 function smoke_no_dev_main(): int
 {
     $root = dirname(__DIR__);
-    $temp = sys_get_temp_dir().'/advisor-smoke-'.bin2hex(random_bytes(4));
+    $temp = sys_get_temp_dir() . '/advisor-smoke-' . bin2hex(random_bytes(4));
 
     try {
         if (!is_dir($temp) && !mkdir($temp, 0o775, true) && !is_dir($temp)) {
@@ -106,12 +106,12 @@ function smoke_no_dev_main(): int
         }
 
         foreach (['composer.json', 'composer.lock', 'bin/advisor', 'src'] as $part) {
-            if (!file_exists($root.'/'.$part)) {
+            if (!file_exists($root . '/' . $part)) {
                 throw new SmokeNoDevError("{$part} is missing from {$root}; nothing to smoke test.");
             }
         }
         foreach (['composer.json', 'composer.lock', 'bin/advisor', 'src', 'data', 'resources', 'config'] as $part) {
-            smoke_no_dev_copy($root.'/'.$part, $temp.'/'.$part);
+            smoke_no_dev_copy($root . '/' . $part, $temp . '/' . $part);
         }
 
         [$code, $out, $err] = smoke_no_dev_run(
@@ -119,7 +119,7 @@ function smoke_no_dev_main(): int
             $temp,
         );
         if ($code !== 0) {
-            throw new SmokeNoDevError("composer install --no-dev exited {$code}.\n".$out.$err);
+            throw new SmokeNoDevError("composer install --no-dev exited {$code}.\n" . $out . $err);
         }
 
         $commands = [
@@ -132,19 +132,19 @@ function smoke_no_dev_main(): int
             $env = getenv() ?: [];
             $env['WAYNE_NO_UPDATE_CHECK'] = '1';
             [$code, $out, $err] = smoke_no_dev_run(['php', 'bin/advisor', ...$args], $temp, $env);
-            $combined = $out.$err;
+            $combined = $out . $err;
             $problems = [];
             if ($code !== 0) {
                 $problems[] = "exit code {$code}, expected 0";
             }
             foreach (['Fatal error', 'PHP Fatal', 'Uncaught'] as $needle) {
                 if (str_contains($combined, $needle)) {
-                    $problems[] = 'output contains "'.$needle.'"';
+                    $problems[] = 'output contains "' . $needle . '"';
                 }
             }
             foreach (explode("\n", $combined) as $line) {
                 if (str_contains($line, 'Class') && str_contains($line, 'not found')) {
-                    $problems[] = 'output names a missing class: '.$line;
+                    $problems[] = 'output names a missing class: ' . $line;
 
                     break;
                 }
@@ -153,16 +153,16 @@ function smoke_no_dev_main(): int
                 $problems[] = '--version output does not contain ADVISOR';
             }
             if ($problems !== []) {
-                throw new SmokeNoDevError("bin/advisor {$label} failed: ".implode('; ', $problems)."\n".$combined);
+                throw new SmokeNoDevError("bin/advisor {$label} failed: " . implode('; ', $problems) . "\n" . $combined);
             }
             $ran++;
         }
 
-        fwrite(STDOUT, 'smoke-no-dev: OK ('.$ran.' commands ran against a --no-dev install)'."\n");
+        fwrite(STDOUT, 'smoke-no-dev: OK (' . $ran . ' commands ran against a --no-dev install)' . "\n");
 
         return 0;
     } catch (SmokeNoDevError $e) {
-        fwrite(STDERR, 'smoke-no-dev: '.$e->getMessage()."\n");
+        fwrite(STDERR, 'smoke-no-dev: ' . $e->getMessage() . "\n");
 
         return 1;
     } finally {

@@ -62,6 +62,7 @@
             "@php -r \"if(trim((string)getenv('ADVISOR_STACK_DIR'))===''){echo 'ADVISOR_STACK_DIR=<folder holding the stack repos> composer content:drift'.PHP_EOL;exit(1);}\"",
             "@php bin/advisor content:generate --check"
         ],
+        "smoke:no-dev": "php bin/smoke-no-dev.php",
         "site:agent-ready": "php bin/agent-ready.php",
         "site:agent-ready-check": "php bin/agent-ready.php --check",
         "docs": "php bin/docs-site.php",
@@ -71,6 +72,7 @@
             "@php bin/advisor content:verify",
             "@php bin/advisor stack-parts --check=README.md",
             "phpunit",
+            "@smoke:no-dev",
             "pint --test",
             "@site:agent-ready-check",
             "phpstan analyse --memory-limit=1G",
@@ -81,6 +83,7 @@
     "scripts-descriptions": {
         "ci": "Run every CI check: manifest, bundled content, tests, style, agent-ready files, the docs site, static analysis, audit",
         "docs": "Build the docs site into site/docs/ from docs/ (Squire's shared builder).",
+        "smoke:no-dev": "Install ADVISOR with --no-dev in a temp folder and run --version, list and install --help, so a dependency that only lives in require-dev fails here and not in a consumer's app.",
         "docs:check": "Fail when site/docs/ is stale or a docs page has a broken link, block or nav entry.",
         "content:drift": "Fail when data/ no longer matches the stack repos in ADVISOR_STACK_DIR; without the variable it prints how to run it and exits 1.",
         "site:agent-ready": "Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit).",
