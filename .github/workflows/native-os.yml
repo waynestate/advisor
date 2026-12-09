@@ -1,6 +1,6 @@
 # Native Windows and macOS: does `php vendor/bin/advisor mcp` really work over stdio there?
 #
-# git.wayne.edu is the home, and its pipeline runs the full `composer ci` on Linux (PHP 8.3, 8.4, 8.5). The SDK
+# git.wayne.edu is the home, and its pipeline runs the full `composer ci` on Linux (PHP 8.3, 8.4, 8.5 and 8.6). The SDK
 # has no Windows CI of its own, so this workflow, on the public GitHub mirror (filled by a git.wayne.edu push
 # mirror; nobody pushes here), answers ADVISOR's open question 1 on every push to main and every tag:
 #

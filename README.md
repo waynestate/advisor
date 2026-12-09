@@ -76,7 +76,7 @@ not replace Laravel Boost. Boost knows Laravel; ADVISOR knows WSU. Run both.
 
 ## Install
 
-PHP 8.3 or newer (8.3, 8.4 and 8.5 are tested). Add it to the app as a dev dependency:
+PHP 8.3 or newer (8.3, 8.4, 8.5 and 8.6 are tested). Add it to the app as a dev dependency:
 
 ```
 composer require --dev waynestate/advisor
