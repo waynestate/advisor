@@ -689,6 +689,7 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ### \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.
 - Changed: the dev install and lock move to Laravel 13 (orchestra/testbench ^11.0 in require-dev, laravel/framework v13.46.0 in the lock), clean on PHP 8.6; the package itself still installs on Laravel 12 apps.
 - Changed: CI pins Preflight 0.14.0 (every component) and adds the nodev-smoke component; its composer-audit lock check is on by default.
