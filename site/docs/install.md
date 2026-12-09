@@ -12,7 +12,7 @@ This page shows what ADVISOR needs and how to add it to a Wayne State PHP app.
 
 ## Requirements [#](https://advisor.apps.wayne.edu/docs/install.html#requirements)
 
-PHP 8.3 or newer (8.3, 8.4 and 8.5 are tested). The package requires:
+PHP 8.3 or newer (8.3, 8.4, 8.5 and 8.6 are tested). The package requires:
 
 - PHP `^8.3`
 - extensions `ext-fileinfo`, `ext-json` and `ext-mbstring`
