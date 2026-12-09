@@ -12,6 +12,7 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: CI pins Preflight 0.14.0 (every component) and adds the nodev-smoke component; its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 
 ## \[1.0.2\] - 2026-12-04 [#](https://advisor.apps.wayne.edu/docs/changelog.html#1-0-2-2026-12-04)
