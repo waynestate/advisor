@@ -226,6 +226,27 @@
                 ]
             }
         },
+        "owner_of topic: document publishing": {
+            "tool": "owner_of",
+            "arguments": {
+                "topic": "document publishing"
+            },
+            "sample": false,
+            "result": {
+                "source": "generator/ownership.json",
+                "generated_on": "2026-12-10",
+                "topic": "document publishing",
+                "matches": [
+                    {
+                        "topic": "document publishing",
+                        "owner": "PEREGRINE",
+                        "role": "turns Markdown into branded, accessible PDF; in development, not released",
+                        "also": [],
+                        "decision": "PEREGRINE is a stack project, private for now (stack decision, 2026-12-09)"
+                    }
+                ]
+            }
+        },
         "policy_lookup component: laravel": {
             "tool": "policy_lookup",
             "arguments": {

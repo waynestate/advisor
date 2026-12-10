@@ -481,6 +481,7 @@ ADVISOR has nine tools. These six are the ones you'll use most; the others are `
 - your app
 - a tool call
 - where the answer lives
+- in development, not out yet
 
 **Run it next to Laravel Boost.** Boost knows Laravel and ADVISOR knows Wayne State, so they don't overlap. In a Laravel app the same server also runs as `php artisan mcp:start advisor`.
 
@@ -663,6 +664,7 @@ ADVISOR answers from a bundled copy of what these projects publish. Here is who 
 - [Drawbridge](https://drawbridge.apps.wayne.edu/)the sign-in gateway
 - [Squire](https://squire.apps.wayne.edu/)the deploy kit
 - [Parity](https://parity.apps.wayne.edu/)Citadel on your computer
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://advisor.apps.wayne.edu/assets/marks/peregrine.png)PEREGRINEMarkdown to accessible PDFIn development
 
 Here be roadmaps
 
@@ -691,6 +693,8 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 ### \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
 - Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a `private` seed key, an ownership row for document publishing and sixteen parts in the tests. `list_projects` marks it `"private": true`, and `read_project_docs` says nothing is bundled because the project is private to the stack.
+- Added: the front page carries PEREGRINE. It is a place on the map (the University Press, on the east edge, with the dashed ring the legend now explains as "in development"), a card in the neighborhood marked In development with no link, and a "Markdown to PDF?" question whose route calls `owner_of` for document publishing. The neighborhood is four across (two on a phone) so sixteen cards leave no lone house, and the stack answer counts sixteen projects.
+- Changed: the content-drift CI job skips private projects when it clones the stack, since the generator reads nothing from them.
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.
 - Changed: the dev install and lock move to Laravel 13 (orchestra/testbench ^11.0 in require-dev, laravel/framework v13.46.0 in the lock), clean on PHP 8.6; the package itself still installs on Laravel 12 apps.

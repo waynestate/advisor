@@ -77,8 +77,12 @@
   /* ---------------------------------------------------- 3. the map's places */
 
   // Positions are in the map's own units (viewBox 1200 x 700). Every place is
-  // a stack project from ADVISOR's data/projects.json, and all fifteen are
-  // built (ADVISOR is the hub, not a place).
+  // a stack project from ADVISOR's data/projects.json, and all sixteen are
+  // built (ADVISOR is the hub, not a place). PEREGRINE is in development and
+  // private to the stack: its place has a name and an alias only, and the dashed
+  // ring the legend calls "in development". It lives at the University Press,
+  // out on the east edge of campus, where a falcon has a clear line of sight
+  // and every route to it arrives without crossing anyone else's lettering.
   var START = { x: 110, y: 612 };
   var HUB = { x: 560, y: 360 };
   var PLACES = {
@@ -95,8 +99,11 @@
     rollcall:    { name: "ROLLCALL",   alias: "The Registrar",    x: 290,  y: 388, label: "l", mark: "assets/marks/rollcall.png" },
     drawbridge:  { name: "DRAWBRIDGE", alias: "Castle Gate",      x: 120,  y: 470, label: "r", mark: "assets/marks/drawbridge.png" },
     squire:      { name: "SQUIRE",     alias: "The Stables",      x: 1120, y: 580, label: "b", mark: "assets/marks/squire.png" },
-    parity:      { name: "Parity",     alias: "Reflecting Pool",  x: 120,  y: 150, label: "r", mark: "assets/marks/parity.png" }
+    parity:      { name: "Parity",     alias: "Reflecting Pool",  x: 120,  y: 150, label: "r", mark: "assets/marks/parity.png" },
+    peregrine:   { name: "PEREGRINE",  alias: "University Press", x: 1120, y: 320, label: "b", mark: "assets/marks/peregrine.png", dev: true }
   };
+  // What the route card says after the name of a place that is not open yet.
+  function statusOf(p) { return p.planned ? "planned" : p.dev ? "in development" : ""; }
 
   var map = document.getElementById("map");
   var placesLayer = document.getElementById("map-places");
@@ -129,13 +136,14 @@
   if (map && placesLayer) {
     Object.keys(PLACES).forEach(function (id) {
       var p = PLACES[id];
-      var g = svgEl("g", { "class": "place" + (p.planned ? " place--planned" : ""), "data-place": id, transform: "translate(" + p.x + " " + p.y + ")" }, placesLayer);
+      var g = svgEl("g", { "class": "place" + (p.planned ? " place--planned" : "") + (p.dev ? " place--dev" : ""), "data-place": id, transform: "translate(" + p.x + " " + p.y + ")" }, placesLayer);
       svgEl("circle", { "class": "place__finish", r: 38 }, g);
       var bob = svgEl("g", { "class": "place__bob" }, g);
       svgEl("circle", { "class": "place__ring", r: 30 }, bob);
       if (p.tile) svgEl("rect", { x: -23, y: -23, width: 46, height: 46, rx: 11, fill: "#0c5449" }, bob);
       var size = p.tile ? 28 : 46;
       svgEl("image", { href: p.mark, x: -size / 2, y: -size / 2, width: size, height: size, "clip-path": p.tile ? "" : "url(#clip-mark)" }, bob);
+      // A planned place says so in its alias; one in development says it with its dashed ring.
       labelAt(g, p, p.name, p.alias + (p.planned ? " (planned)" : ""));
     });
 
@@ -249,6 +257,15 @@
       dest: "proctor", detail: "your app's own vendor/bin/proctor",
       answer: function () { return { text: "ADVISOR runs your app's own vendor/bin/proctor check against the bundled policy and hands back the findings, with secrets redacted. It explains them; PROCTOR in CI decides pass or fail.", src: "Source: PROCTOR, run inside your project root." }; }
     },
+    // PEREGRINE is private to the stack (border class C11): the route stops at the
+    // ownership table, which names it and its purpose, and nothing reads its docs.
+    // It sits before markup so a question about an accessible PDF or Typst lands here on a tie.
+    publish: {
+      keys: ["pdf", "markdown to pdf", "publish a document", "publish", "markdown", "typst", "peregrine", "accessible pdf", "pdf/ua", "printable"],
+      steps: function () { return [{ tool: "owner_of", args: "topic: document publishing" }]; },
+      dest: "peregrine", detail: "Markdown to accessible PDF",
+      answer: function () { return { text: "PEREGRINE owns document publishing: it turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst. It is in development and private to the stack, so ADVISOR names it and its purpose and has no docs or release to point you at yet.", src: "Source: ADVISOR's ownership table." }; }
+    },
     markup: {
       keys: ["markup", "button", "component", "components", "html", "css", "wayneui", "wayne ui", "accessib", "a11y", "contrast", "layout", "design", "form", "template"],
       steps: function () { return [{ tool: "read_project_docs", args: "project: wayne-ui, doc: contract" }]; },
@@ -307,7 +324,7 @@
       keys: ["projects", "stack", "parts", "list", "what's in", "what is in", "starter", "sourdough"],
       steps: function () { return [{ tool: "list_projects" }]; },
       dest: "wayne-ui", detail: "first on the list, always",
-      answer: function () { return { text: "Fifteen projects, WayneUI first, each with its role, its package and its state. All fifteen are built, Parity, the newest, included.", src: "Source: ADVISOR's data/projects.json." }; }
+      answer: function () { return { text: "Sixteen projects, WayneUI first, each with its role, its package and its state. All sixteen are built. The newest, PEREGRINE, is in development and private to the stack, so the list carries its name and purpose only.", src: "Source: ADVISOR's data/projects.json." }; }
     },
     start: {
       keys: ["new", "start", "begin", "orient", "where", "help", "first", "onboard", "onboarding", "hello"],
@@ -620,7 +637,7 @@
       });
     });
     leg("leg__sym--finish", "", function (t) {
-      strong(t, "Finish:"); txt(t, " " + destP.name + (destP.planned ? " (planned)" : "") + ", " + route.detail);
+      strong(t, "Finish:"); txt(t, " " + destP.name + (statusOf(destP) ? " (" + statusOf(destP) + ")" : "") + ", " + route.detail);
     });
     frag.appendChild(ol);
 

@@ -453,6 +453,8 @@ code, pre { font-family: var(--wsu-font-family-mono); }
 .place__ring { fill: var(--adv-paper-hi); stroke: var(--adv-green-deep); stroke-width: 2; }
 .place--planned .place__ring { stroke-dasharray: 5 4; fill: rgba(251, 249, 244, 0.8); }
 .place--planned image { opacity: 0.55; }
+/* In development: built but not out yet. The ring is still being surveyed (dashed), the mark is already inked. */
+.place--dev .place__ring { stroke-dasharray: 5 4; }
 .place__name { font-weight: 900; font-size: 16px; fill: var(--adv-green-deep); letter-spacing: 0.04em; }
 .place__alias { font-family: var(--adv-display) !important; font-style: italic; font-size: 15px; fill: var(--adv-ink-muted); }
 .place__plate { fill: rgba(251, 249, 244, 0.86); }
@@ -812,11 +814,12 @@ code, pre { font-family: var(--wsu-font-family-mono); }
   background: linear-gradient(-45deg, transparent 45%, var(--adv-maroon) 45% 58%, transparent 58%);
 }
 
-/* Fifteen neighbors: five across, three across on a tablet, two on a phone with the odd one out
-   centered, so no row ends with a lone house. */
+/* Sixteen neighbors: four across on a desktop and a tablet (four even rows), two on a phone
+   (eight), so no row ends with a lone house. Five or three across would strand the sixteenth.
+   The phone rule still centers an odd one out, should the street ever grow to seventeen. */
 .hood {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--wsu-space-4);
   margin: 0; padding: 0; list-style: none;
 }
@@ -840,6 +843,14 @@ code, pre { font-family: var(--wsu-font-family-mono); }
 .hood__item--here .hood__role { color: var(--adv-maroon); font-weight: 600; }
 .hood__item--planned { border-style: dashed; background: transparent; }
 .hood__item--planned .hood__mark img { opacity: 0.6; }
+/* In development: no link yet, so no hover lift; the dashed edge says it is still being built. */
+.hood__item--dev { border-style: dashed; border-color: rgba(12, 84, 73, 0.45); }
+.hood__item--dev:hover { translate: none; border-color: rgba(12, 84, 73, 0.45); box-shadow: none; }
+.hood__status {
+  display: inline-block; margin-top: 0.15rem; padding: 0.05rem 0.5rem; border-radius: 999px;
+  background: var(--adv-green-deep); color: var(--adv-gold);
+  font: 700 0.75rem var(--wsu-font-family-mono);
+}
 
 .uncharted {
   padding: clamp(1.5rem, 4vw, 3rem);
@@ -887,7 +898,6 @@ code, pre { font-family: var(--wsu-font-family-mono); }
   .bounds { grid-template-columns: minmax(0, 1fr); }
   .dir-extras, .dir-grid { grid-template-columns: minmax(0, 1fr); }
   .signpost { max-width: 26rem; }
-  .hood { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* The section links step aside on a narrow sheet; Docs stays, or a phone
      would have no way into the docs at all. */
   .sheet-nav a:not(.sheet-nav__docs) { display: none; }

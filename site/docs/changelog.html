@@ -45,6 +45,8 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a <code>private</code> seed key, an ownership row for document publishing and sixteen parts in the tests. <code>list_projects</code> marks it <code>&quot;private&quot;: true</code>, and <code>read_project_docs</code> says nothing is bundled because the project is private to the stack.</li>
+<li>Added: the front page carries PEREGRINE. It is a place on the map (the University Press, on the east edge, with the dashed ring the legend now explains as &quot;in development&quot;), a card in the neighborhood marked In development with no link, and a &quot;Markdown to PDF?&quot; question whose route calls <code>owner_of</code> for document publishing. The neighborhood is four across (two on a phone) so sixteen cards leave no lone house, and the stack answer counts sixteen projects.</li>
+<li>Changed: the content-drift CI job skips private projects when it clones the stack, since the generator reads nothing from them.</li>
 <li>Changed: Squire kit 0.13.1, fallback base on PHP 8.6.</li>
 <li>Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.</li>
 <li>Changed: the dev install and lock move to Laravel 13 (orchestra/testbench ^11.0 in require-dev, laravel/framework v13.46.0 in the lock), clean on PHP 8.6; the package itself still installs on Laravel 12 apps.</li>

@@ -120,6 +120,9 @@ content-drift:
       php -r '
         $data = json_decode(file_get_contents("data/projects.json"), true);
         foreach ($data["projects"] as $project) {
+            if (!empty($project["private"])) {
+                continue; // a private stack project: the generator reads nothing from it
+            }
             $id = $project["id"];
             $url = "https://gitlab-ci-token:" . getenv("CI_JOB_TOKEN") . "@" . getenv("CI_SERVER_HOST") . "/" . getenv("CI_PROJECT_NAMESPACE") . "/" . $id . ".git";
             passthru("git clone --depth 1 " . escapeshellarg($url) . " " . escapeshellarg("stack/" . $id), $code);
