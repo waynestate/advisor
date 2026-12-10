@@ -66,6 +66,7 @@ that talks to your coding agent.
 | **Drawbridge** | sign-in gateway |
 | **Squire** | deploy kit |
 | **Parity** | Citadel on your computer |
+| **PEREGRINE** | Markdown to accessible PDF |
 | **ADVISOR** | MCP server |
 | **WELD** | the Laravel starter app |
 
@@ -429,6 +430,7 @@ Found a security problem? See [SECURITY.md](SECURITY.md); please do not open a p
   <a href="https://github.com/waynestate/sourdough" title="Sourdough"><img src="docs/readme/cast/sourdough.png" width="40" alt="Sourdough"></a>
   <a href="https://github.com/waynestate/squire" title="Squire"><img src="docs/readme/cast/squire.png" width="40" alt="Squire"></a>
   <a href="https://git.wayne.edu/enterprise-apps/parity" title="Parity"><img src="docs/readme/cast/parity.png" width="40" alt="Parity"></a>
+  <img src="docs/readme/cast/peregrine.png" width="40" alt="PEREGRINE (in development)" title="PEREGRINE: in development">
   <a href="https://github.com/waynestate/preflight" title="Preflight"><img src="docs/readme/cast/preflight.png" width="40" alt="Preflight"></a>
   <a href="https://github.com/waynestate/pinstripe" title="Pinstripe"><img src="docs/readme/cast/pinstripe.png" width="40" alt="Pinstripe"></a>
   <a href="https://github.com/waynestate/booster" title="Booster"><img src="docs/readme/cast/booster.png" width="40" alt="Booster"></a>

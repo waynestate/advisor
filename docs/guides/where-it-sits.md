@@ -28,6 +28,7 @@ The stack is the Wayne State application stack. WELD, Wired, Everything, Linked,
 | **Drawbridge** | sign-in gateway |
 | **Squire** | deploy kit |
 | **Parity** | Citadel on your computer |
+| **PEREGRINE** | Markdown to accessible PDF (in development) |
 | **ADVISOR** | MCP server |
 | **WELD** | the Laravel starter app |
 
@@ -48,6 +49,7 @@ ADVISOR serves a bundled copy of what these projects publish, so it works offlin
 - **Drawbridge** is the sign-in gateway.
 - **Squire** is the deploy kit; the front page's deploy layer is generated with it.
 - **Parity** runs Citadel on your own computer: Citadel's PHP image, its proxy and MySQL 5.6, for any app, with or without Squire. It is a Go command line for every OS, on Docker or Podman (Podman recommended), and it replaced Squire's parity kit, which left Squire in 0.12.0. Its site is [parity.apps.wayne.edu](https://parity.apps.wayne.edu/), and its repository is [enterprise-apps/parity](https://git.wayne.edu/enterprise-apps/parity) on git.wayne.edu.
+- **PEREGRINE** turns plain Markdown into branded, accessible PDF through Typst. It is in development and private to the stack, so ADVISOR names it and points nothing at its docs yet.
 - **ADVISOR** is the MCP server, the part of the stack that talks to your coding agent.
 - **WELD** is the Laravel starter app: Wired, Everything, Linked, Deployed.
 

@@ -21,6 +21,7 @@
                         "drawbridge",
                         "squire",
                         "parity",
+                        "peregrine",
                         "advisor",
                         "weld"
                     ],
@@ -147,7 +148,7 @@
             "type": "object",
             "additionalProperties": false
         },
-        "description": "Lists every project of the Wayne State app stack (WayneUI, CREED, PROCTOR, SESAME, HELMET, Sourdough, PREFLIGHT, Pinstripe, BOOSTER, ROLLCALL, DRAWBRIDGE, SQUIRE, Parity, ADVISOR, WELD) with its role, whether it is built or only proposed, its Composer package and its version when it publishes one. Read-only. Use it first to learn what exists, then read_project_docs for detail.",
+        "description": "Lists every project of the Wayne State app stack (WayneUI, CREED, PROCTOR, SESAME, HELMET, Sourdough, PREFLIGHT, Pinstripe, BOOSTER, ROLLCALL, DRAWBRIDGE, SQUIRE, Parity, PEREGRINE, ADVISOR, WELD) with its role, whether it is built or only proposed, its Composer package and its version when it publishes one. Read-only. Use it first to learn what exists, then read_project_docs for detail.",
         "annotations": {
             "title": "List the stack projects",
             "readOnlyHint": true,
@@ -217,6 +218,10 @@
                                     "type": "string"
                                 },
                                 "description": "The document kinds bundled for the project."
+                            },
+                            "private": {
+                                "type": "boolean",
+                                "description": "Present and true only for a project private to the stack: ADVISOR carries its name and purpose, never its docs."
                             }
                         }
                     }
@@ -772,6 +777,7 @@
                         "drawbridge",
                         "squire",
                         "parity",
+                        "peregrine",
                         "advisor",
                         "weld"
                     ],

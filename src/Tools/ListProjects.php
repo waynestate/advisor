@@ -15,13 +15,13 @@ final class ListProjects
         return new ToolDefinition(
             name: 'list_projects',
             title: 'List the stack projects',
-            description: 'Lists every project of the Wayne State app stack (WayneUI, CREED, PROCTOR, SESAME, HELMET, Sourdough, PREFLIGHT, Pinstripe, BOOSTER, ROLLCALL, DRAWBRIDGE, SQUIRE, Parity, ADVISOR, WELD) with its role, whether it is built or only proposed, its Composer package and its version when it publishes one. Read-only. Use it first to learn what exists, then read_project_docs for detail.',
+            description: 'Lists every project of the Wayne State app stack (WayneUI, CREED, PROCTOR, SESAME, HELMET, Sourdough, PREFLIGHT, Pinstripe, BOOSTER, ROLLCALL, DRAWBRIDGE, SQUIRE, Parity, PEREGRINE, ADVISOR, WELD) with its role, whether it is built or only proposed, its Composer package and its version when it publishes one. Read-only. Use it first to learn what exists, then read_project_docs for detail.',
             inputSchema: ['type' => 'object', 'additionalProperties' => false],
             outputSchema: self::outputSchema(),
             handler: static function () use ($context): array {
                 $projects = [];
                 foreach ($context->content->projects() as $project) {
-                    $projects[] = [
+                    $row = [
                         'id' => $project['id'],
                         'name' => $project['name'],
                         'kind' => $project['kind'],
@@ -31,6 +31,11 @@ final class ListProjects
                         'role' => $project['role'],
                         'docs' => $project['docs'],
                     ];
+                    // Only a private stack project carries the flag, so every other row stays as it was.
+                    if (($project['private'] ?? false) === true) {
+                        $row['private'] = true;
+                    }
+                    $projects[] = $row;
                 }
 
                 return [
@@ -71,6 +76,7 @@ final class ListProjects
                             'version' => ['type' => ['string', 'null'], 'description' => 'The version the project publishes, or null when it publishes none.'],
                             'role' => ['type' => 'string', 'description' => 'What the project does in the stack.'],
                             'docs' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'The document kinds bundled for the project.'],
+                            'private' => ['type' => 'boolean', 'description' => 'Present and true only for a project private to the stack: ADVISOR carries its name and purpose, never its docs.'],
                         ],
                     ],
                 ],

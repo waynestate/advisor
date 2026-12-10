@@ -68,7 +68,7 @@ older PHP or needing an extension the image lacks still gets its report.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       proctor_command: vendor/bin/proctor check --format=codequality
 ```
@@ -77,7 +77,7 @@ include:
 |-------|------|---------|--------------|
 | `stage` | string | `test` | Pipeline stage for the job. |
 | `job_name` | string | `proctor` | Name of the job. Set it when you include this component more than once. |
-| `image` | string | `php:8.5-cli-trixie@sha256:50956f094e90a716d43bea28087d447555ad80510e386ab8c9c10d8c70d781a9` | Docker image for the job. |
+| `image` | string | `php:8.6-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13` | Docker image for the job. |
 | `image_prefix` | string | `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}` | Registry path in front of `image`: the job pulls `image_prefix/image`. The default is the group's GitLab Dependency Proxy, so Docker Hub is asked once and GitLab serves the cached copy. Outside a group with the proxy, set `docker.io`. No trailing slash. |
 | `composer_version` | string | `2.11.1` | Composer version to install. |
 | `allow_failure` | boolean | `false` | Whether the job can fail without failing the pipeline. |
@@ -103,11 +103,11 @@ job.
 
 ### php-test
 
-Runs the test command on each supported PHP version through `parallel:matrix`. PHP 8.6 runs as an advisory job that may fail; the required matrix is 8.3, 8.4, 8.5.
+Runs the test command on each supported PHP version through `parallel:matrix`. The default matrix is 8.3, 8.4, 8.5 and 8.6, all required; `php_advisory_version` defaults to empty, so there is no advisory job unless you set one.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       test_command: vendor/bin/phpunit
 ```
@@ -118,8 +118,8 @@ include:
 | `job_name` | string | `php-test` | Name of the job. Set it when you include this component more than once. |
 | `image` | string | `php:${PHP_VERSION}-cli-trixie` | Docker image for the jobs. The default carries the literal `${PHP_VERSION}`, which GitLab expands in the image at job time. |
 | `image_prefix` | string | `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}` | Registry path in front of `image`: the job pulls `image_prefix/image`. The default is the group's GitLab Dependency Proxy, so Docker Hub is asked once and GitLab serves the cached copy. Outside a group with the proxy, set `docker.io`. No trailing slash. |
-| `php_versions` | array | `["8.3", "8.4", "8.5"]` | PHP versions to test against. |
-| `php_advisory_version` | string | `"8.6"` | One more PHP version tested in a separate `<job_name>-advisory` job that may fail (`allow_failure: true`). Default `8.6` (the newest line, not yet required); set it to `""` for no advisory job. A release candidate still works (for example `8.7-rc`). Never add a release candidate to `php_versions`. |
+| `php_versions` | array | `["8.3", "8.4", "8.5", "8.6"]` | PHP versions to test against. |
+| `php_advisory_version` | string | `""` | One more PHP version tested in a separate `<job_name>-advisory` job that may fail (`allow_failure: true`). Defaults to empty, so there is no advisory job unless you set it. A release candidate tag still works (for example `8.7-rc`). Never add a release candidate to `php_versions`. |
 | `composer_version` | string | `2.11.1` | Composer version to install. |
 | `test_command` | string | `vendor/bin/phpunit` | The test command to run. |
 | `working_dir` | string | `.` | Directory to run the command in, relative to the project root. |
@@ -135,18 +135,18 @@ that changed and each PHP version gets its own cache.
 
 #### Try the next PHP release without breaking the pipeline
 
-By default the component already runs 8.6 in the `<job_name>-advisory` job that may fail, so this second include is
-only needed when you want to pin a release candidate tag or run the trial under your own job name. Include `php-test`
-a second time for the release that is not supported yet, name that job, and let it fail. The name
-is what lets your own `.gitlab-ci.yml` loosen only that job:
+The default matrix stops at the newest supported release, and `php_advisory_version` defaults to empty, so this
+second include is how you trial the release that is not supported yet. Include `php-test` a second time for that
+release, name that job, and let it fail. While the release only has release candidate images, name the rc tag in
+`image`. The name is what lets your own `.gitlab-ci.yml` loosen only that job:
 
 ```yaml
 include:
   - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@<full commit SHA> # <tag>
     inputs:
-      php_versions: ["8.6"]
+      php_versions: ["8.7"]
       job_name: php-test-next
-      # While 8.6 only has release candidate images, name the tag: php:${PHP_VERSION}-rc-cli-trixie
+      # While 8.7 only has release candidate images, name the tag: php:${PHP_VERSION}-rc-cli-trixie
       # image: "php:${PHP_VERSION}-rc-cli-trixie"
 
 php-test-next:
@@ -162,7 +162,7 @@ Runs `composer audit --locked` and fails on advisories.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       working_dir: .
 ```
@@ -175,12 +175,15 @@ include:
 | `image_prefix` | string | `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}` | Registry path in front of `image`: the job pulls `image_prefix/image`. The default is the group's GitLab Dependency Proxy, so Docker Hub is asked once and GitLab serves the cached copy. Outside a group with the proxy, set `docker.io`. No trailing slash. |
 | `working_dir` | string | `.` | Directory to run composer audit in, relative to the project root. |
 | `abandoned` | string | `fail` | How composer audit treats abandoned packages: fail (default), report (list them, do not fail) or ignore. |
+| `lock_sync` | boolean | `true` | Whether the job checks that `composer.json` and `composer.lock` agree before auditing. A drifted lock fails the job with a line that says to run `composer update --lock` and commit the lock. Set it to `false` to audit a lock you know is drifting. |
 | `tag_pipeline` | string | `full` | What this job does on a tag pipeline. `full` (default): it runs, as on any pipeline. `release-only`: it is skipped on tag pipelines, for a repo whose tag points at a commit that main already tested. Pair it with the release-gate component, which fails the tag pipeline unless that commit passed on the default branch. |
 
 The job fails on three findings: a security advisory, a version on Packagist's malware list (Composer 2.10 reads it,
 fed by Aikido) and, while `abandoned` is `fail`, an abandoned package. The `abandoned` input relaxes only the last one.
-Composer asks Packagist on every run, so the job needs outbound HTTPS to packagist.org, and an unreachable Packagist
-fails the job instead of passing it. Preflight's own `must-fail-composer-audit` job proves all of this on fixed locks.
+With `lock_sync` (the default) the job first runs `composer validate` in `working_dir`, so a Renovate MR that changed
+`composer.json` but whose lock update failed fails here instead of merging green on a stale lock. Composer asks
+Packagist on every run, so the job needs outbound HTTPS to packagist.org, and an unreachable Packagist fails the job
+instead of passing it. Preflight's own `must-fail-composer-audit` job proves all of this on fixed locks.
 
 #### Run it on a schedule
 
@@ -197,11 +200,12 @@ do it. It is the one preflight check that books its own flight time.
 
 Runs `composer install` and then `composer ci`, and fails the pipeline when either
 fails, for example on a lock file that is missing a package `composer.json` requires. The nine stack
-repos that hand-write this job can replace their copies with one include.
+repos that hand-write this job can replace their copies with one include. The image stays on
+`composer:2.11.1`, which ships PHP 8.5: Composer's official image has no 8.6 build.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-ci@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-ci@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       working_dir: .
 ```
@@ -223,6 +227,39 @@ is no `allow_failure` input: a failing `composer ci` must fail the pipeline. The
 job is `interruptible: true` with a timeout of 30 minutes, and it caches Composer
 downloads in `.composer-cache/` under the fixed key `preflight-composer-ci`.
 
+### nodev-smoke
+
+Runs a package's bin commands after `composer install --no-dev` and fails the pipeline on a PHP fatal: the fault that
+shipped broken in ADVISOR 0.4.1 and 1.0.0, where `symfony/event-dispatcher` only arrived through `require-dev`, so
+every dev-installing pipeline was green while consumers got a fatal error.
+
+```yaml
+include:
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/nodev-smoke@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+    inputs:
+      working_dir: .
+```
+
+| Input | Type | Default | What it does |
+|-------|------|---------|--------------|
+| `stage` | string | `test` | Pipeline stage for the job. |
+| `job_name` | string | `nodev-smoke` | Name of the job. Set it when you include this component more than once. |
+| `image` | string | `composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0` | Docker image for the job. |
+| `image_prefix` | string | `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}` | Registry path in front of `image`: the job pulls `image_prefix/image`. The default is the group's GitLab Dependency Proxy, so Docker Hub is asked once and GitLab serves the cached copy. Outside a group with the proxy, set `docker.io`. No trailing slash. |
+| `working_dir` | string | `.` | Directory that holds composer.json, relative to the project root. |
+| `commands` | string | `""` | Space-separated list of bin paths to run after the install, each with php in front. Empty (the default): every entry of composer.json `bin`. |
+| `args` | string | `--help` | Arguments passed to each command, after the bin path. |
+| `tag_pipeline` | string | `full` | What this job does on a tag pipeline. `full` (default): it runs, as on any pipeline. `release-only`: it is skipped on tag pipelines, for a repo whose tag points at a commit that main already tested. Pair it with the release-gate component, which fails the tag pipeline unless that commit passed on the default branch. |
+
+The job copies the project to a temp dir (so the main checkout keeps its dev install untouched), runs
+`composer install --no-dev --no-interaction --no-progress --prefer-dist` there, scripts included, then runs each
+command with `php`. A command that exits 255 or prints `PHP Fatal error` or `Uncaught Error: Class` fails the job
+with `nodev-smoke: <bin> FATAL after composer install --no-dev: a class it needs is only in require-dev? <first
+fatal line>`; a clean run prints `nodev-smoke: <bin> ok`, and a non-fatal non-zero exit is reported, not failing.
+There is no `allow_failure` input: a fatal without dev dependencies must fail the pipeline. The job is
+`interruptible: true` with a timeout of 30 minutes, and it reads the app's Composer cache under the fixed key
+`composer`, pull-only.
+
 ### npm-audit
 
 The front-end half of `composer-audit`: runs `npm audit` on the app's `package-lock.json` and fails on an advisory at
@@ -231,7 +268,7 @@ New in 0.5.0; 0.4.0 does not include it.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/npm-audit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/npm-audit@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       audit_level: high
 ```
@@ -245,12 +282,15 @@ include:
 | `working_dir` | string | `.` | Directory that holds `package-lock.json`, relative to the project root. |
 | `audit_level` | string | `high` | Lowest severity that fails the job: `low`, `moderate`, `high` or `critical`; `medium` (CREED's and Composer's word) means `moderate`. |
 | `omit_dev` | boolean | `true` | Whether the failing audit leaves dev dependencies out. The full report always lists them. |
+| `lock_sync` | boolean | `true` | Whether the job checks that `package.json` and the lock file agree before auditing. A drifted lock fails the job with a line that says to run `npm install` and commit the lock. Set it to `false` to audit a lock you know is drifting. |
 | `tag_pipeline` | string | `full` | What the job does on a tag pipeline: `full` (default) runs it as on any pipeline; `release-only` skips it, for a repo whose tag points at a commit main already tested. Pair it with the `release-gate` component. |
 
-An app with no lock file passes with a "nothing to audit" line, so a repo with no front end never goes red. The job
-passes `--audit=true --offline=false`, because an `.npmrc` with `audit=false` or `offline=true` makes npm print "found 0
-vulnerabilities" without asking anyone. An unreachable registry fails the job with a message that says so. Preflight's
-own `must-fail-npm-audit` job proves all of this on fixed locks. The severity map and the details:
+An app with no lock file passes with a "nothing to audit" line, so a repo with no front end never goes red. With
+`lock_sync` (the default) the job first runs `npm ci --dry-run` in `working_dir`, so a Renovate MR that changed
+`package.json` but whose lock update failed fails here instead of merging green on a lock the app no longer installs.
+The job passes `--audit=true --offline=false`, because an `.npmrc` with `audit=false` or `offline=true` makes npm
+print "found 0 vulnerabilities" without asking anyone. An unreachable registry fails the job with a message that says
+so. Preflight's own `must-fail-npm-audit` job proves all of this on fixed locks. The severity map and the details:
 [The npm-audit component](docs/guides/component-npm-audit.md).
 
 ### sbom
@@ -259,7 +299,7 @@ Generates a CycloneDX SBOM with `cyclonedx/cyclonedx-php-composer`, validates it
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       output: sbom.cdx.json
 ```
@@ -282,7 +322,7 @@ Runs the app's own [Laravel Pint](https://laravel.com/docs/12.x/pint) in test mo
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       config: pint.json
 ```
@@ -305,7 +345,7 @@ Runs the app's own [PHPStan](https://phpstan.org/) and fails the pipeline on sta
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       config: phpstan.neon
       memory_limit: 1G
@@ -330,7 +370,7 @@ Runs the app's own [ESLint](https://eslint.org/) (and [Prettier](https://prettie
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       eslint_args: .
 ```
@@ -355,7 +395,7 @@ Runs [Gitleaks](https://github.com/gitleaks/gitleaks) over the checked-out tree 
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/secret-detection@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/secret-detection@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
 ```
 
 | Input | Type | Default | What it does |
@@ -381,7 +421,7 @@ curl and PHP, which the job uses for the registry round trip.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/package-publish@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/package-publish@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       group_id: "<your group id>"
 ```
@@ -415,7 +455,7 @@ jobs sit in `.pre`, so the gate matters only where release jobs exist.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/release-gate@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/release-gate@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
 ```
 
 | Input | Type | Default | What it does |
@@ -438,7 +478,7 @@ auto-merges and what waits.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/renovate@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/renovate@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       git_author: "Preflight Bot <preflight-bot@example.com>"
 ```
@@ -481,7 +521,7 @@ No takeoff without a clean pre-flight.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/portability@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/portability@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       env: ["APP_KEY=${PORTABILITY_APP_KEY}", "APP_URL=https://myapp.example.edu"]
       session_login_path: /_portability/login
@@ -543,7 +583,7 @@ person to review. Every page gets a walk-round, in daylight and at night.
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/a11y@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/a11y@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       pages: ["index.html", "docs/**/*.html"]
       wcag_tags: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
@@ -556,7 +596,7 @@ a11y ships in 0.2.0 (0.1.4 does not include it). While a site fixes its first fi
 |-------|------|---------|--------------|
 | `stage` | string | `test` | Pipeline stage for the job. |
 | `job_name` | string | `a11y` | Name of the job. Set it when you include this component more than once. |
-| `image` | string | `mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579` | Playwright image the job runs in (amd64 and arm64). Its `vX.Y.Z` tag sets the playwright npm version. |
+| `image` | string | `mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5` | Playwright image the job runs in (amd64 and arm64). Its `vX.Y.Z` tag sets the playwright npm version. |
 | `allow_failure` | boolean | `false` | Whether the job can fail without failing the pipeline, for a site fixing its first findings. |
 | `site_dir` | string | `site` | Static folder to serve, relative to the project root. Page globs expand in it. |
 | `pages` | array | `["**/*.html"]` | Pages to check, relative to the site root: paths (`index.html`, `docs/`) or globs (`docs/**/*.html`). A glob must match at least one file. |
@@ -587,7 +627,7 @@ recorded version, so a new Squire never turns main red by itself: Renovate's Squ
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/squire-kit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/squire-kit@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
     inputs:
       working_dir: deploy
 ```
@@ -619,7 +659,7 @@ database rule asks for exactly this. Old airframes still fly; you just check the
 
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/mysql56-migrate@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/mysql56-migrate@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
 ```
 
 A raw PHP app sets `migrate_command` to its own script (`php database/migrate.php`), which reads the same `DB_*`
@@ -632,7 +672,7 @@ never runs on schedules.
 |-------|------|---------|--------------|
 | `stage` | string | `test` | Pipeline stage for the mysql56-migrate job. |
 | `job_name` | string | `mysql56-migrate` | Name of the job. Set it when you include this component more than once. |
-| `image` | string | `php:8.5-cli-trixie@sha256:50956f094e90a716d43bea28087d447555ad80510e386ab8c9c10d8c70d781a9` | Container image for the job. It needs PHP 8.3 or later; the job installs any missing `php_extensions` itself. |
+| `image` | string | `php:8.6-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13` | Container image for the job. It needs PHP 8.3 or later; the job installs any missing `php_extensions` itself. |
 | `image_prefix` | string | `${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}` | Registry path put in front of the image and service_image values. The default is this group's GitLab Dependency Proxy, so Docker Hub images are pulled once and then served from GitLab's cache. On a GitLab or group without the proxy, set it to `docker.io`. No trailing slash. |
 | `service_image` | string | `mysql:5.6.51@sha256:20575ecebe6216036d25dab5903808211f1e9ba63dc7825ac20cb975e34cfcae` | MySQL 5.6.51 service image, the same pin Squire runs locally. |
 | `db_name` | string | `app` | Database name created by the service. |
@@ -677,7 +717,7 @@ on:
 
 jobs:
   ci:
-    uses: waynestate/preflight/.github/workflows/php-package.yml@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+    uses: waynestate/preflight/.github/workflows/php-package.yml@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
 ```
 
 This workflow ships in the `0.1.1` tag, so pin the full commit SHA of the
@@ -856,13 +896,13 @@ default:
   interruptible: true
 
 include:
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
-  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@332e96555524504c84867f3cfec3e3ca5d8ba652 # 0.13.1
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/proctor@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/php-test@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/composer-audit@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/sbom@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/pint@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/phpstan@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
+  - component: $CI_SERVER_FQDN/enterprise-apps/preflight/eslint@8c31969773afb7666da75e6f5347a153fbe8f666 # 0.15.0
 ```
 
 The `workflow:rules` block must live in the app's own file. A component
@@ -1134,7 +1174,7 @@ pwsh -File tests/check-npm-audit-fails.ps1
 
 ## The cast
 
-<div align="center"><sub>Seventeen on the manifest, every one checked in. The README art is cut from the front page by
+<div align="center"><sub>Eighteen on the manifest, every one checked in. The README art is cut from the front page by
 <a href="scripts/readme-art/README.md"><code>scripts/readme-art</code></a>; no runways were painted in its making.</sub></div>
 
 Found a security problem? See [SECURITY.md](SECURITY.md); please do not open a public issue.

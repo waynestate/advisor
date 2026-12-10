@@ -43,11 +43,17 @@ final class ReadProjectDocs
                 $text = $context->content->doc($project, $doc);
                 if ($text === null) {
                     $available = $context->content->docsFor($project);
+                    // A private stack project carries its name and purpose only (border class C11): nothing is bundled.
+                    $private = ($context->content->project($project)['private'] ?? false) === true;
                     throw new ToolInputError(sprintf(
                         'No %s is bundled for %s. Available: %s.',
                         $doc,
                         $project,
-                        $available === [] ? 'nothing yet (the project is only proposed)' : implode(', ', $available),
+                        match (true) {
+                            $private => 'nothing bundled: the project is private to the stack',
+                            $available === [] => 'nothing yet (the project is only proposed)',
+                            default => implode(', ', $available),
+                        },
                     ));
                 }
 

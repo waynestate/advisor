@@ -25,7 +25,7 @@
             "role": "The handbook and policy.json (support dates per runtime). Every other project reads its policy; it is the one place that decides what state a version is in.",
             "state": "built",
             "package": "waynestate/creed",
-            "version": "0.1.14",
+            "version": "0.1.15",
             "php": "^8.3",
             "next_step": "Read the handbook chapter for the area you are changing; use policy_lookup for dates.",
             "docs": [
@@ -89,7 +89,7 @@
             "role": "The starters: one command generates a new app in the shape you pick: raw PHP (`sourdough new --raw`), raw PHP with a Vue SPA (`--raw --vue`), Laravel with Blade (`--laravel`), Laravel with Blade and Vue islands (`--laravel --vue`) or Laravel with Inertia and Vue (`--inertia`). `--sail` or `--docker` adds a local runtime to the Laravel shapes.",
             "state": "built",
             "package": "waynestate/sourdough",
-            "version": "1.1.2",
+            "version": "1.2.2",
             "php": "^8.3",
             "next_step": "Start a new app with `sourdough new` and the shape flag you need; keep an app honest with `sourdough manifest --check`, and bring template updates in with `sourdough feed`.",
             "docs": [
@@ -105,7 +105,7 @@
             "role": "CI templates for GitLab (components) and GitHub (reusable workflows): tests, PROCTOR, audit and accessibility, with `composer ci` as the one contract.",
             "state": "built",
             "package": "waynestate/preflight",
-            "version": "0.13.1",
+            "version": "0.15.0",
             "php": "^8.3",
             "next_step": "Include its components pinned to a tag; never track the latest.",
             "docs": [
@@ -185,7 +185,7 @@
             "role": "The Citadel kit: build.sh, deployments/, the app-side release script, the health check, the portable image and upstream merge requests. Platform-specific deploy code lives here and nowhere else. Its old local parity kit left in 0.12.0; Parity runs apps locally.",
             "state": "built",
             "package": "waynestate/squire",
-            "version": "0.12.2",
+            "version": "0.13.3",
             "php": "^8.3",
             "next_step": "Use its release script for Citadel deploys; other platforms use their own targets. To run the app like Citadel on your own computer, use Parity.",
             "docs": [
@@ -209,6 +209,20 @@
             ]
         },
         {
+            "id": "peregrine",
+            "name": "PEREGRINE",
+            "kind": "document publisher",
+            "tagline": "Markdown to accessible PDF",
+            "role": "Turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst, with Wayne State's identity built in: cover, table of contents, numbered headings, running headers and footers. A command line for people and a set of tools for coding agents (they arrive through ADVISOR as a module). In development: no release yet, and the project is private to the stack, so ADVISOR carries its name and purpose only.",
+            "state": "built",
+            "package": null,
+            "version": null,
+            "php": null,
+            "next_step": "Not released yet. Ask the stack's maintainers for access; until it ships, write the Markdown as usual and publish it when PEREGRINE is out.",
+            "docs": [],
+            "private": true
+        },
+        {
             "id": "advisor",
             "name": "ADVISOR",
             "kind": "MCP server",
@@ -216,7 +230,7 @@
             "role": "This server: orients a developer and gives their coding agent read-only tools into the stack. It sits beside Laravel Boost and does not replace it.",
             "state": "built",
             "package": "waynestate/advisor",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "php": "^8.3",
             "next_step": "Run `advisor install` to wire your agent, then start with list_projects.",
             "docs": [

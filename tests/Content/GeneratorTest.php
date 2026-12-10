@@ -13,6 +13,7 @@ use Waynestate\Advisor\Content\ContentBundle;
 use Waynestate\Advisor\Content\Denylist;
 use Waynestate\Advisor\Content\Generator;
 use Waynestate\Advisor\Support\FixedClock;
+use Waynestate\Advisor\Support\Json;
 use Waynestate\Advisor\Tests\Support\TempDir;
 
 final class GeneratorTest extends TestCase
@@ -315,6 +316,50 @@ final class GeneratorTest extends TestCase
         $this->assertSame('built', $later['state'] ?? null);
         $this->assertNull($later['package'] ?? null, 'A Go module is not a Composer package.');
         $this->assertNull($later['php'] ?? null);
+    }
+
+    public function testAPrivateProjectWithNoFolderIsNameAndPurposeOnly(): void
+    {
+        $this->put($this->seed, (string) json_encode(['projects' => [
+            ['id' => 'proctor', 'name' => 'PROCTOR', 'kind' => 'check', 'tagline' => 'checks an app', 'role' => 'Checks.', 'next_step' => 'Run it.'],
+            ['id' => 'hidden', 'name' => 'HIDDEN', 'kind' => 'x', 'tagline' => 'private', 'private' => true, 'role' => 'Private.', 'next_step' => 'Ask.'],
+        ]]));
+
+        $this->generator()->generate();
+        $bundle = new ContentBundle($this->out);
+        $hidden = $bundle->project('hidden');
+
+        $this->assertSame([], $bundle->problems());
+        $this->assertNotNull($hidden);
+        $this->assertSame([], $hidden['docs']);
+        $this->assertSame('built', $hidden['state']);
+        $this->assertNull($hidden['package']);
+        $this->assertNull($hidden['version']);
+        $this->assertNull($hidden['php']);
+        $this->assertTrue($hidden['private']);
+        $this->assertArrayNotHasKey('private', (array) $bundle->project('proctor'), 'Only a private seed carries the flag.');
+    }
+
+    public function testAPrivateProjectBundlesNothingFromItsFolder(): void
+    {
+        $this->put($this->sources . '/hidden/composer.json', '{"name":"example/hidden","version":"1.0.0","require":{"php":"^8.4"}}');
+        $this->put($this->sources . '/hidden/README.md', "# HIDDEN\n\nInternal detail that must not cross the border.\n");
+        $this->put($this->sources . '/hidden/BEST_PRACTICES.md', "# Practices\n");
+        $this->put($this->seed, (string) json_encode(['projects' => [
+            ['id' => 'hidden', 'name' => 'HIDDEN', 'kind' => 'x', 'tagline' => 'private', 'private' => true, 'role' => 'Private.', 'next_step' => 'Ask.', 'extra_docs' => ['more' => 'README.md']],
+        ]]));
+
+        $built = $this->generator()->build();
+        $hidden = Json::decode($built['projects.json']['content'], 'projects.json')['projects'][0];
+
+        foreach (array_keys($built) as $name) {
+            $this->assertFalse(str_starts_with($name, 'docs/hidden/'), $name);
+        }
+        $this->assertSame([], $hidden['docs']);
+        $this->assertNull($hidden['package']);
+        $this->assertNull($hidden['version']);
+        $this->assertNull($hidden['php']);
+        $this->assertStringNotContainsString('Internal detail', implode("\n", array_column($built, 'content')));
     }
 
     public function testMissingSourcesAreAnErrorNotAnEmptyBundle(): void

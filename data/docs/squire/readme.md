@@ -17,7 +17,7 @@ Squire is the Citadel kit: build.sh, the release script and the health check, fr
 Front page: [`site/index.html`](site/index.html), a static page you can serve from anywhere.
 On Citadel it is served by the raw-PHP deploy layer in [`deploy/`](deploy/): a Squire kit whose front controller serves `site/` behind HELMET's security headers. For local development, keep serving `site/` directly.
 
-Status: 0.12.2, tagged and on Packagist.
+Status: 0.13.3, tagged and on Packagist.
 
 ## Where the code lives
 
@@ -69,7 +69,7 @@ vendor/bin/squire init
 vendor/bin/squire doctor
 ```
 
-PHP `^8.3`. Tested on 8.3, 8.4 and 8.5. The package runs on your machine or in CI, not on Citadel; what lands on Citadel
+PHP `^8.3`. Tested on 8.3, 8.4, 8.5 and 8.6. The package runs on your machine or in CI, not on Citadel; what lands on Citadel
 is the scripts it wrote.
 
 ## Update notice

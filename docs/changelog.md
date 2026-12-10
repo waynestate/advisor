@@ -11,6 +11,7 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+- Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a `private` seed key, an ownership row for document publishing and sixteen parts in the tests. `list_projects` marks it `"private": true`, and `read_project_docs` says nothing is bundled because the project is private to the stack.
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.
 - Changed: the dev install and lock move to Laravel 13 (orchestra/testbench ^11.0 in require-dev, laravel/framework v13.46.0 in the lock), clean on PHP 8.6; the package itself still installs on Laravel 12 apps.

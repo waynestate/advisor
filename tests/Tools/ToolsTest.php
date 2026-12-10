@@ -102,6 +102,43 @@ final class ToolsTest extends TestCase
         }
     }
 
+    public function testListProjectsIncludesPeregrineAsPrivate(): void
+    {
+        $data = $this->data($this->call(Boot::core(), 'list_projects'));
+        $projects = array_column($data['projects'], null, 'id');
+        $ids = array_column($data['projects'], 'id');
+
+        $this->assertArrayHasKey('peregrine', $projects);
+        $peregrine = $projects['peregrine'];
+        $this->assertSame('PEREGRINE', $peregrine['name']);
+        $this->assertSame('built', $peregrine['state']);
+        $this->assertNull($peregrine['package'], 'A private project names no package on a public surface.');
+        $this->assertNull($peregrine['version'], 'PEREGRINE has no release yet.');
+        $this->assertSame([], $peregrine['docs'], 'Nothing of a private project is bundled.');
+        $this->assertTrue($peregrine['private'] ?? false);
+        $this->assertStringContainsString('Typst', $peregrine['role']);
+        $this->assertSame(array_search('parity', $ids, true) + 1, array_search('peregrine', $ids, true));
+        $this->assertArrayNotHasKey('private', $projects['parity'], 'Only private projects carry the flag.');
+    }
+
+    public function testReadProjectDocsRefusesPeregrineDocs(): void
+    {
+        $outcome = $this->call(Boot::core(), 'read_project_docs', ['project' => 'peregrine', 'doc' => 'readme']);
+
+        $this->assertTrue($outcome->isError);
+        $this->assertStringContainsString('private to the stack', $outcome->text);
+    }
+
+    public function testOwnerOfDocumentPublishingIsPeregrine(): void
+    {
+        foreach (['who owns document publishing?', 'PEREGRINE', 'Markdown to PDF'] as $question) {
+            $data = $this->data($this->call(Boot::core(), 'owner_of', ['topic' => $question]));
+
+            $this->assertNotEmpty($data['matches'], $question);
+            $this->assertSame('PEREGRINE', $data['matches'][0]['owner'], $question);
+        }
+    }
+
     public function testReadProjectDocsPagesLongDocuments(): void
     {
         $booted = Boot::core(['ADVISOR_MAX_CHARS' => '1000']);

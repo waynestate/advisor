@@ -56,7 +56,7 @@ With only Docker (the same line works in PowerShell and sh):
 
 ```
 docker run --rm -v "${PWD}:/app" -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
-docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
+docker run --rm -v "${PWD}:/app" -w /app php:8.6-cli vendor/bin/phpunit
 ```
 
 The whole band fits in three commands, and nobody needs a solo.
@@ -137,7 +137,7 @@ guess when it stops being so.
 ### Higher
 
 CREED itself requires PHP `^8.3`, like every stack package, and CI tests it on
-8.3, 8.4 and 8.5. The policy's floor for apps is a different number: `^8.2`
+8.3, 8.4, 8.5 and 8.6. The policy's floor for apps is a different number: `^8.2`
 until PHP 8.2 reaches end of life on 2026-12-31, then `^8.3`. Creed has always
 been one version ahead of everyone else, at least by his own account.
 
@@ -248,7 +248,7 @@ PROCTOR, Booster and Rollcall each carry a generated copy of the reader
 under their own namespace, so two tools in one app never fight over a class
 name (the generator below keeps the copies in step). ADVISOR carries CREED's
 policy and handbook as a data bundle instead. The copies began
-because CREED was not on Packagist. It is now (`waynestate/creed`, 0.1.14 at this writing), so
+because CREED was not on Packagist. It is now (`waynestate/creed`, 0.1.15 at this writing), so
 each copy can become a real `require`, one consumer at a time; until a
 consumer switches, its copy stays. CREED owns the generator and the check:
 

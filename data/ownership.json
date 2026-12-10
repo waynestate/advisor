@@ -222,6 +222,20 @@
             "decision": "Parity is its own stack project, a Go command line with an optional desktop app (stack decision, 2026-11-09)"
         },
         {
+            "topic": "document publishing",
+            "aliases": [
+                "PEREGRINE",
+                "PDF",
+                "Markdown to PDF",
+                "publish a document",
+                "Typst"
+            ],
+            "owner": "PEREGRINE",
+            "role": "turns Markdown into branded, accessible PDF; in development, not released",
+            "also": [],
+            "decision": "PEREGRINE is a stack project, private for now (stack decision, 2026-12-09)"
+        },
+        {
             "topic": "fleet census",
             "aliases": [
                 "what runs where"

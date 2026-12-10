@@ -110,6 +110,15 @@
             "next_step": "Install the latest release (Windows, macOS and Linux archives) from https://parity.apps.wayne.edu/, then in the app's folder run `parity check`, `parity init` (skip it when the app already commits `parity.json`), `parity image get` and `parity up`. An app that still holds Squire's old parity kit: `parity init --from-squire`."
         },
         {
+            "id": "peregrine",
+            "name": "PEREGRINE",
+            "kind": "document publisher",
+            "tagline": "Markdown to accessible PDF",
+            "private": true,
+            "role": "Turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst, with Wayne State's identity built in: cover, table of contents, numbered headings, running headers and footers. A command line for people and a set of tools for coding agents (they arrive through ADVISOR as a module). In development: no release yet, and the project is private to the stack, so ADVISOR carries its name and purpose only.",
+            "next_step": "Not released yet. Ask the stack's maintainers for access; until it ships, write the Markdown as usual and publish it when PEREGRINE is out."
+        },
+        {
             "id": "advisor",
             "name": "ADVISOR",
             "kind": "MCP server",

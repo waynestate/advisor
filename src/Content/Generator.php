@@ -375,6 +375,26 @@ final class Generator
         $dir = $this->sourcesDir . '/' . $id;
         $docs = [];
 
+        // A private stack project (seed key "private": true) crosses the public border with its name and one-line
+        // purpose only (border class C11). ADVISOR is public, so the generator does not open the project's folder at
+        // all: no composer.json, README, best practices or extra docs, and a missing folder is fine.
+        if (($seed['private'] ?? false) === true) {
+            return [[
+                'id' => $id,
+                'name' => (string) $seed['name'],
+                'kind' => (string) $seed['kind'],
+                'tagline' => (string) $seed['tagline'],
+                'role' => (string) $seed['role'],
+                'state' => 'built',
+                'package' => null,
+                'version' => null,
+                'php' => null,
+                'next_step' => (string) $seed['next_step'],
+                'docs' => [],
+                'private' => true,
+            ], []];
+        }
+
         $package = null;
         $php = null;
         $composer = $dir . '/composer.json';
