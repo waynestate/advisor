@@ -18,7 +18,7 @@
             "source_commit": null
         },
         "docs/booster/readme.md": {
-            "sha256": "a0fac1dfb06cf8104ebf6ac8cdca02fced31a17e2f4418d468b3a680df1ce43d",
+            "sha256": "6faedea33cbf5676ac320cd4ae5d3ccdc212c3cebad413625f0a796dfc11cfdb",
             "source": "booster/README.md",
             "source_commit": null
         },
@@ -63,7 +63,7 @@
             "source_commit": null
         },
         "docs/pinstripe/readme.md": {
-            "sha256": "eeb796c7af8753032949ded09471128ef1158df1a25769d3c2400e8d84809d0a",
+            "sha256": "11eb6c1ca9ad7073f05eeb398a9aab78f25436824e127a127ae6e7681aed1493",
             "source": "pinstripe/README.md",
             "source_commit": null
         },
@@ -93,7 +93,7 @@
             "source_commit": null
         },
         "docs/rollcall/readme.md": {
-            "sha256": "9537d20148517ff8da2a7b0fa16196fdaa50dc7b018962678b44847cde79c7dd",
+            "sha256": "c4169f2675cb14ec69e61ab834d275316aca6d7e3494c610d708478c0bea124c",
             "source": "rollcall/README.md",
             "source_commit": null
         },
@@ -123,7 +123,7 @@
             "source_commit": null
         },
         "docs/squire/readme.md": {
-            "sha256": "b7bc7dda141e90ce53685970ad77a46cd023814bedc63242ca8538db172ede3a",
+            "sha256": "03f331040cd9eff251ca4b2c5a73069904b3b153a15c57d96537e67b45c739df",
             "source": "squire/README.md",
             "source_commit": null
         },
