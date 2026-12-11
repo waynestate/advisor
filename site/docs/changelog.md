@@ -12,6 +12,7 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a `private` seed key, an ownership row for document publishing and sixteen parts in the tests. `list_projects` marks it `"private": true`, and `read_project_docs` says nothing is bundled because the project is private to the stack.
 - Added: the front page carries PEREGRINE. It is a place on the map (the University Press, on the east edge, with the dashed ring the legend now explains as "in development"), a card in the neighborhood marked In development with no link, and a "Markdown to PDF?" question whose route calls `owner_of` for document publishing. The neighborhood is four across (two on a phone) so sixteen cards leave no lone house, and the stack answer counts sixteen projects.
 - Changed: the content-drift CI job skips private projects when it clones the stack, since the generator reads nothing from them.
