@@ -12,6 +12,8 @@ Source: https://github.com/waynestate/advisor/blob/HEAD/README.md
 
 ## ADVISOR
 
+**A**nswers, **D**irections, **V**ersions, **I**ntegrations, **S**tandards, **O**nboarding and **R**esources.
+
 Front page: [`site/index.html`](https://github.com/waynestate/advisor/blob/HEAD/site/index.html), a static field map of the stack (open it in a browser).
 
 On Citadel it is served by the raw-PHP deploy layer in [`deploy/`](https://github.com/waynestate/advisor/blob/HEAD/deploy/): a Squire kit whose front controller serves `site/` behind HELMET's security headers. For local development, keep serving `site/` directly.

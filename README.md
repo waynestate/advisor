@@ -11,6 +11,8 @@
   <a href="https://github.com/waynestate/advisor/actions/workflows/ci.yml"><img src="https://github.com/waynestate/advisor/actions/workflows/ci.yml/badge.svg" alt="GitHub CI"></a>
 </div>
 
+**A**nswers, **D**irections, **V**ersions, **I**ntegrations, **S**tandards, **O**nboarding and **R**esources.
+
 <div align="center"><b>What applies, and what's next.</b></div>
 
 Front page: [`site/index.html`](site/index.html), a static field map of the stack (open it in a browser).
