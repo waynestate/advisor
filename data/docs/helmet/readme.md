@@ -1,5 +1,3 @@
-
-
 # HELMET
 
 
@@ -8,6 +6,8 @@
 <p>
 
 </p>
+
+**H**eaders, **E**rrors, **L**ogging, **M**onitoring, **E**nvironment, **T**rust.
 
 **Put it on before you ship.** Security headers, a hardened session and an honest proxy check, snapped on before
 the first page is served.

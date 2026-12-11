@@ -1,6 +1,6 @@
-
-
 # ADVISOR
+
+**A**nswers, **D**irections, **V**ersions, **I**ntegrations, **S**tandards, **O**nboarding and **R**esources.
 
 <div align="center"><b>What applies, and what's next.</b></div>
 

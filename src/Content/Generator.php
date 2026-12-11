@@ -521,6 +521,8 @@ final class Generator
         $text = Invisible::strip($text);
         $text = $this->sanitize($text);
         $text = ImageTrim::trim($text);
+        // A README that opens with a hero picture or GIF keeps only blank lines once the images go; start at the heading.
+        $text = (string) preg_replace('/\A(?:[ \t]*\n)+/', '', $text);
         if (strlen($text) > self::MAX_FILE_BYTES) {
             throw new RuntimeException('A source file is larger than 1 MB; refusing to bundle it.');
         }

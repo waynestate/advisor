@@ -1,5 +1,3 @@
-
-
 # WELD
 
 <p>
@@ -28,10 +26,10 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Booster: https://booster.apps.wayne.edu/llms.txt
 - Rollcall: https://rollcall.apps.wayne.edu/llms.txt
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
+- PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-09): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.1, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-10): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.3, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
-PEREGRINE, which turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), is in development: it has no release and no public docs yet.
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 

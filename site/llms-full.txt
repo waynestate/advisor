@@ -483,7 +483,6 @@ ADVISOR has nine tools. These six are the ones you'll use most; the others are `
 - your app
 - a tool call
 - where the answer lives
-- in development, not out yet
 
 **Run it next to Laravel Boost.** Boost knows Laravel and ADVISOR knows Wayne State, so they don't overlap. In a Laravel app the same server also runs as `php artisan mcp:start advisor`.
 
@@ -666,7 +665,7 @@ ADVISOR answers from a bundled copy of what these projects publish. Here is who 
 - [Drawbridge](https://drawbridge.apps.wayne.edu/)the sign-in gateway
 - [Squire](https://squire.apps.wayne.edu/)the deploy kit
 - [Parity](https://parity.apps.wayne.edu/)Citadel on your computer
-- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://advisor.apps.wayne.edu/assets/marks/peregrine.png)PEREGRINEMarkdown to accessible PDFIn development
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://advisor.apps.wayne.edu/assets/marks/peregrine.png)[PEREGRINE](https://peregrine.apps.wayne.edu/)Markdown to accessible PDF
 
 Here be roadmaps
 
@@ -694,6 +693,8 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ### \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Fixed: a bundled README now starts at its heading. The stack READMEs open with a hero picture or GIF, and once the generator dropped the images only blank lines were left above the title (read_project_docs served Parity's README starting with two empty lines).
+- Changed: PEREGRINE is out (0.1.0). Its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked). Its seed entry says it is released and sends an agent to peregrine.apps.wayne.edu; it stays a private entry, so nothing of its repository is bundled. On the front page its place on the map loses the dashed "in development" ring (and the legend its symbol), its neighborhood card links to its site, and the map's answers stop calling it in development. "Where it sits" says the same.
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a `private` seed key, an ownership row for document publishing and sixteen parts in the tests. `list_projects` marks it `"private": true`, and `read_project_docs` says nothing is bundled because the project is private to the stack.
 - Added: the front page carries PEREGRINE. It is a place on the map (the University Press, on the east edge, with the dashed ring the legend now explains as "in development"), a card in the neighborhood marked In development with no link, and a "Markdown to PDF?" question whose route calls `owner_of` for document publishing. The neighborhood is four across (two on a phone) so sixteen cards leave no lone house, and the stack answer counts sixteen projects.
@@ -1708,7 +1709,7 @@ The stack is the Wayne State application stack. WELD, Wired, Everything, Linked,
 | **Drawbridge** | sign-in gateway |
 | **Squire** | deploy kit |
 | **Parity** | Citadel on your computer |
-| **PEREGRINE** | Markdown to accessible PDF (in development) |
+| **PEREGRINE** | Markdown to accessible PDF |
 | **ADVISOR** | MCP server |
 | **WELD** | the Laravel starter app |
 
@@ -1729,7 +1730,7 @@ ADVISOR serves a bundled copy of what these projects publish, so it works offlin
 - **Drawbridge** is the sign-in gateway.
 - **Squire** is the deploy kit; the front page's deploy layer is generated with it.
 - **Parity** runs Citadel on your own computer: Citadel's PHP image, its proxy and MySQL 5.6, for any app, with or without Squire. It is a Go command line for every OS, on Docker or Podman (Podman recommended), and it replaced Squire's parity kit, which left Squire in 0.12.0. Its site is [parity.apps.wayne.edu](https://parity.apps.wayne.edu/), and its repository is [enterprise-apps/parity](https://git.wayne.edu/enterprise-apps/parity) on git.wayne.edu.
-- **PEREGRINE** turns plain Markdown into branded, accessible PDF through Typst. It is in development and private to the stack, so ADVISOR names it and points nothing at its docs yet.
+- **PEREGRINE** turns plain Markdown into branded, accessible PDF through Typst. Its repository is private to the stack, so ADVISOR names it and bundles none of its docs; its site is [peregrine.apps.wayne.edu](https://peregrine.apps.wayne.edu/).
 - **ADVISOR** is the MCP server, the part of the stack that talks to your coding agent.
 - **WELD** is the Laravel starter app: Wired, Everything, Linked, Deployed.
 

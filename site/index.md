@@ -86,7 +86,6 @@ ADVISOR has nine tools. These six are the ones you'll use most; the others are `
 - your app
 - a tool call
 - where the answer lives
-- in development, not out yet
 
 **Run it next to Laravel Boost.** Boost knows Laravel and ADVISOR knows Wayne State, so they don't overlap. In a Laravel app the same server also runs as `php artisan mcp:start advisor`.
 
@@ -269,7 +268,7 @@ ADVISOR answers from a bundled copy of what these projects publish. Here is who 
 - [Drawbridge](https://drawbridge.apps.wayne.edu/)the sign-in gateway
 - [Squire](https://squire.apps.wayne.edu/)the deploy kit
 - [Parity](https://parity.apps.wayne.edu/)Citadel on your computer
-- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://advisor.apps.wayne.edu/assets/marks/peregrine.png)PEREGRINEMarkdown to accessible PDFIn development
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://advisor.apps.wayne.edu/assets/marks/peregrine.png)[PEREGRINE](https://peregrine.apps.wayne.edu/)Markdown to accessible PDF
 
 Here be roadmaps
 

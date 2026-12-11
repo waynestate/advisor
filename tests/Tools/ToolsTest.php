@@ -113,7 +113,7 @@ final class ToolsTest extends TestCase
         $this->assertSame('PEREGRINE', $peregrine['name']);
         $this->assertSame('built', $peregrine['state']);
         $this->assertNull($peregrine['package'], 'A private project names no package on a public surface.');
-        $this->assertNull($peregrine['version'], 'PEREGRINE has no release yet.');
+        $this->assertNull($peregrine['version'], 'A private project names no version on a public surface.');
         $this->assertSame([], $peregrine['docs'], 'Nothing of a private project is bundled.');
         $this->assertTrue($peregrine['private'] ?? false);
         $this->assertStringContainsString('Typst', $peregrine['role']);

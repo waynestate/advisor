@@ -1,8 +1,15 @@
 # Parity
 
+
+<sub>GIF via [Tenor](https://tenor.com/view/mirror-mirror-image-marx-bros-1933-marx-brothers-gif-21482230)</sub>
+
+<p>
+
+</p>
+
 **Run Citadel on your own computer.** Citadel's PHP image, Citadel's proxy and MySQL 5.6, on your laptop, so an app
 that works here works on Citadel. "Works on my machine" finally means something, because your machine is now Citadel's
-twin.
+twin. In Duck Soup the reflection keeps up until somebody checks the hat; Parity checks the image id.
 
 Parity is one program, `parity`, for Windows, macOS and Linux (x64 and arm64). It needs a container engine, Podman
 Desktop (recommended, free) or Docker Desktop if you already have it, and nothing else: no PHP, no Composer, no files
@@ -93,6 +100,12 @@ it from this repository (below), or take a binary from a pipeline's `build` job.
 1.0.0 ships unsigned, with checksums. Signed binaries come before the desktop app, which follows 1.0. Until then, a zip
 downloaded in a browser may meet SmartScreen ("More info", then "Run anyway", or `Unblock-File parity.exe`), and on a
 Mac an archive downloaded in a browser needs `xattr -d com.apple.quarantine parity`. The installers avoid both.
+
+<details>
+<summary><b>Hold up the mirror</b>: the front page on a phone, the mirror, the commands and the install</summary>
+<br>
+
+</details>
 
 ## Docker or Podman
 
@@ -515,7 +528,7 @@ go run ./tools/checklist                 the release checklist's up, test and do
 Or with Docker only, the same image CI uses:
 
 ```text
-docker run --rm -v "${PWD}:/src" -w /src -v stack-go-cache:/go -e GOCACHE=/go/build-cache golang:1.26.11-trixie@sha256:fa340cb59ebeb1d53ac1cccfc334201d938fe5f3458003cccb767096d8e032b8 go run ./tools/build
+docker run --rm -v "${PWD}:/src" -w /src -v stack-go-cache:/go -e GOCACHE=/go/build-cache golang:1.26.12-trixie@sha256:a4e5273a163a48d467ecdf092c9c56e64c3c5d239912fd283b6185c7876da915 go run ./tools/build
 ```
 
 ## Where the code lives
@@ -530,6 +543,16 @@ The website and docs, https://parity.apps.wayne.edu/, are built from `site/` and
 Maintaining, releasing and the release checklist: [MAINTAINING.md](MAINTAINING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 License: MIT.
 
-Found a security problem? See [SECURITY.md](SECURITY.md); please do not open a public issue.
-
 <sub>Parity: because "it worked locally" should be a promise, not an alibi.</sub>
+
+<details>
+<summary><b>The brand board</b>: the mark, lockups, palette and type</summary>
+<br>
+
+</details>
+
+<div align="center"><b>The whole cast, on its twin</b><br><sub>WayneUI and the stack. Parity runs Citadel on your computer, so every part of the stack can try its luck on the twin before the real thing.</sub></div>
+
+<div align="center"><sub>Images are regenerated from the front page by <a href="scripts/readme-art/README.md"><code>scripts/readme-art</code></a>. What you see is what Citadel gets.</sub></div>
+
+Found a security problem? See [SECURITY.md](SECURITY.md); please do not open a public issue.

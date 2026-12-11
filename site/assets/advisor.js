@@ -78,9 +78,9 @@
 
   // Positions are in the map's own units (viewBox 1200 x 700). Every place is
   // a stack project from ADVISOR's data/projects.json, and all sixteen are
-  // built (ADVISOR is the hub, not a place). PEREGRINE is in development and
-  // private to the stack: its place has a name and an alias only, and the dashed
-  // ring the legend calls "in development". It lives at the University Press,
+  // built (ADVISOR is the hub, not a place). PEREGRINE, the newest, keeps its
+  // repository private to the stack, so its place has a name and an alias
+  // only. It lives at the University Press,
   // out on the east edge of campus, where a falcon has a clear line of sight
   // and every route to it arrives without crossing anyone else's lettering.
   var START = { x: 110, y: 612 };
@@ -100,7 +100,7 @@
     drawbridge:  { name: "DRAWBRIDGE", alias: "Castle Gate",      x: 120,  y: 470, label: "r", mark: "assets/marks/drawbridge.png" },
     squire:      { name: "SQUIRE",     alias: "The Stables",      x: 1120, y: 580, label: "b", mark: "assets/marks/squire.png" },
     parity:      { name: "Parity",     alias: "Reflecting Pool",  x: 120,  y: 150, label: "r", mark: "assets/marks/parity.png" },
-    peregrine:   { name: "PEREGRINE",  alias: "University Press", x: 1120, y: 320, label: "b", mark: "assets/marks/peregrine.png", dev: true }
+    peregrine:   { name: "PEREGRINE",  alias: "University Press", x: 1120, y: 320, label: "b", mark: "assets/marks/peregrine.png" }
   };
   // What the route card says after the name of a place that is not open yet.
   function statusOf(p) { return p.planned ? "planned" : p.dev ? "in development" : ""; }
@@ -257,14 +257,15 @@
       dest: "proctor", detail: "your app's own vendor/bin/proctor",
       answer: function () { return { text: "ADVISOR runs your app's own vendor/bin/proctor check against the bundled policy and hands back the findings, with secrets redacted. It explains them; PROCTOR in CI decides pass or fail.", src: "Source: PROCTOR, run inside your project root." }; }
     },
-    // PEREGRINE is private to the stack (border class C11): the route stops at the
-    // ownership table, which names it and its purpose, and nothing reads its docs.
+    // PEREGRINE's repository is private to the stack (border class C11): the route
+    // stops at the ownership table, which names it and its purpose, and nothing
+    // reads its docs; the answer points at its public site.
     // It sits before markup so a question about an accessible PDF or Typst lands here on a tie.
     publish: {
       keys: ["pdf", "markdown to pdf", "publish a document", "publish", "markdown", "typst", "peregrine", "accessible pdf", "pdf/ua", "printable"],
       steps: function () { return [{ tool: "owner_of", args: "topic: document publishing" }]; },
       dest: "peregrine", detail: "Markdown to accessible PDF",
-      answer: function () { return { text: "PEREGRINE owns document publishing: it turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst. It is in development and private to the stack, so ADVISOR names it and its purpose and has no docs or release to point you at yet.", src: "Source: ADVISOR's ownership table." }; }
+      answer: function () { return { text: "PEREGRINE owns document publishing: it turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst. Its repository is private to the stack, so ADVISOR names it and its purpose; its install and docs are at peregrine.apps.wayne.edu.", src: "Source: ADVISOR's ownership table." }; }
     },
     markup: {
       keys: ["markup", "button", "component", "components", "html", "css", "wayneui", "wayne ui", "accessib", "a11y", "contrast", "layout", "design", "form", "template"],
@@ -324,7 +325,7 @@
       keys: ["projects", "stack", "parts", "list", "what's in", "what is in", "starter", "sourdough"],
       steps: function () { return [{ tool: "list_projects" }]; },
       dest: "wayne-ui", detail: "first on the list, always",
-      answer: function () { return { text: "Sixteen projects, WayneUI first, each with its role, its package and its state. All sixteen are built. The newest, PEREGRINE, is in development and private to the stack, so the list carries its name and purpose only.", src: "Source: ADVISOR's data/projects.json." }; }
+      answer: function () { return { text: "Sixteen projects, WayneUI first, each with its role, its package and its state. All sixteen are built. The newest, PEREGRINE, keeps its repository private to the stack, so the list carries its name and purpose only.", src: "Source: ADVISOR's data/projects.json." }; }
     },
     start: {
       keys: ["new", "start", "begin", "orient", "where", "help", "first", "onboard", "onboarding", "hello"],

@@ -115,8 +115,8 @@
             "kind": "document publisher",
             "tagline": "Markdown to accessible PDF",
             "private": true,
-            "role": "Turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst, with Wayne State's identity built in: cover, table of contents, numbered headings, running headers and footers. A command line for people and a set of tools for coding agents (they arrive through ADVISOR as a module). In development: no release yet, and the project is private to the stack, so ADVISOR carries its name and purpose only.",
-            "next_step": "Not released yet. Ask the stack's maintainers for access; until it ships, write the Markdown as usual and publish it when PEREGRINE is out."
+            "role": "Turns plain Markdown into branded, accessible PDF (PDF/UA-1) through Typst, with Wayne State's identity built in: cover, table of contents, numbered headings, running headers and footers. A command line for people and a set of tools for coding agents (they arrive through ADVISOR as a module). Released (0.1.0); the repository is private to the stack, so ADVISOR carries its name and purpose only.",
+            "next_step": "Start at https://peregrine.apps.wayne.edu/ (install and docs). The repository is private on git.wayne.edu: ask the stack's maintainers for access, then install it with Composer and render your Markdown."
         },
         {
             "id": "advisor",
