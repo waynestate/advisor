@@ -41,12 +41,26 @@ command's printout ([the desktop app guide](https://parity.apps.wayne.edu/docs/g
 When it ships it installs with the command in the same download: a Windows setup program and a macOS disk image,
 built today by `gui/scripts/` ([gui/README.md](gui/README.md), "Package it"), unsigned until then.
 
+<!-- getting-access:start -->
+## Getting access
+
+Five things stand between you and the first command. Three are one-time setup; two only matter when your app goes live.
+
+1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
+2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
+3. **The `enterprise-apps` group.** Ask Enterprise Applications to add you. Playbook (which `sourdough new` reads) and `images` (which `parity image get` reads) are private, so without it git answers "not found".
+4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
+5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
+
+Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the Entra roles that come with it. Apps sign in with CAS today.
+<!-- getting-access:end -->
+
 ## Install
 
 | OS | Install |
 |---|---|
-| Windows (PowerShell) | `irm https://parity.apps.wayne.edu/install.ps1 \| iex` |
-| macOS, Linux | `curl -fsSL https://parity.apps.wayne.edu/install.sh \| sh` |
+| Windows (PowerShell) | `Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1`, read it (`Get-Content install.ps1`), then `.\install.ps1` |
+| macOS, Linux | `curl -fsSLO https://parity.apps.wayne.edu/install.sh`, read it, then `sh install.sh` |
 | Any | a download per OS and arch from `https://parity.apps.wayne.edu/downloads/`, with `checksums.txt` |
 
 The installers fetch the newest release, check its sha256 against the release's `checksums.txt` before installing
@@ -85,12 +99,18 @@ As with the installers, this catches a corrupted or partial download, not a host
   asks for your password for the copy, and only for the copy.
 
 A version, a folder, or no PATH change (`-NoPath` on Windows; `PARITY_NO_PATH=1` on either, which on macOS and Linux
-drops the hint):
+drops the hint). Download the installer, read it, then run it with your flags:
 
-```text
-& ([scriptblock]::Create((irm https://parity.apps.wayne.edu/install.ps1))) -Version 1.0.1 -InstallDir C:\tools\parity -NoPath
-curl -fsSL https://parity.apps.wayne.edu/install.sh | sh -s -- --version 1.0.1 --dir ~/bin
-curl -fsSL https://parity.apps.wayne.edu/install.sh | PARITY_NO_PATH=1 sh
+```powershell
+Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
+Get-Content install.ps1
+.\install.ps1 -Version 1.0.1 -InstallDir C:\tools\parity -NoPath
+```
+
+```sh
+curl -fsSLO https://parity.apps.wayne.edu/install.sh
+sh install.sh --version 1.0.1 --dir ~/bin
+PARITY_NO_PATH=1 sh install.sh
 ```
 
 The files are `parity_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows) for `windows`, `darwin` and `linux`, each
@@ -320,12 +340,13 @@ After a command, Parity may print one line on stderr (never on stdout, and never
 telling you a newer release is out and how to get it:
 
 ```text
-parity 0.2.0 is out of date: 0.3.0 is the newest release. Update: curl -fsSL https://parity.apps.wayne.edu/install.sh | sh
+parity 0.2.0 is out of date: 0.3.0 is the newest release. Update: download https://parity.apps.wayne.edu/install.sh, read it, then run it with sh
 ```
 
-On Windows the command is `irm https://parity.apps.wayne.edu/install.ps1 | iex`; from a source checkout it is
-`git pull`; a major bump adds ` Upgrading: https://parity.apps.wayne.edu/docs/changelog/`. Parity asks its docs site
-at most once a day and keeps the answer in your user cache folder, so an offline machine stays quiet and tries again
+On Windows the command is `download https://parity.apps.wayne.edu/install.ps1, read it, then run it`; from a source
+checkout it is `git pull`; a major bump adds ` Upgrading: https://parity.apps.wayne.edu/docs/changelog/`. Parity
+asks its docs site at most once a day and keeps the answer in your user cache folder, so an offline machine stays
+quiet and tries again
 tomorrow. It stays silent in CI (`CI` set to anything but empty, `0` or `false`), with `WAYNE_NO_UPDATE_CHECK=1`,
 with `-q` or `--quiet`, on a dev build, and whenever it cannot reach the site. The command's output and exit code
 never change.

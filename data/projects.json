@@ -89,7 +89,7 @@
             "role": "The starters: one command generates a new app in the shape you pick: raw PHP (`sourdough new --raw`), raw PHP with a Vue SPA (`--raw --vue`), Laravel with Blade (`--laravel`), Laravel with Blade and Vue islands (`--laravel --vue`) or Laravel with Inertia and Vue (`--inertia`). `--sail` or `--docker` adds a local runtime to the Laravel shapes.",
             "state": "built",
             "package": "waynestate/sourdough",
-            "version": "1.2.2",
+            "version": "1.2.3",
             "php": "^8.3",
             "next_step": "Start a new app with `sourdough new` and the shape flag you need; keep an app honest with `sourdough manifest --check`, and bring template updates in with `sourdough feed`.",
             "docs": [
@@ -185,7 +185,7 @@
             "role": "The Citadel kit: build.sh, deployments/, the app-side release script, the health check, the portable image and upstream merge requests. Platform-specific deploy code lives here and nowhere else. Its old local parity kit left in 0.12.0; Parity runs apps locally.",
             "state": "built",
             "package": "waynestate/squire",
-            "version": "0.13.3",
+            "version": "0.13.4",
             "php": "^8.3",
             "next_step": "Use its release script for Citadel deploys; other platforms use their own targets. To run the app like Citadel on your own computer, use Parity.",
             "docs": [
@@ -246,7 +246,7 @@
             "role": "Wired, Everything, Linked, Deployed: one Laravel + Inertia/Vue app with every stack part already joined. A team clones it, renames it and deploys it.",
             "state": "built",
             "package": "waynestate/weld",
-            "version": "0.4.0",
+            "version": "0.5.0",
             "php": "^8.3",
             "next_step": "Clone it for a new Laravel + Inertia/Vue app; its front page shows how the parts fit.",
             "docs": [

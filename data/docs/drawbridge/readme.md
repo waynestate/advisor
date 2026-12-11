@@ -354,8 +354,8 @@ pipeline's commit; a local `docker build` leaves them empty.
 
 The image also refuses to build if Debian serves apache2 or mod_auth_openidc below the versions the rig tested:
 the Dockerfile checks the installed versions with `dpkg --compare-versions` right after the install (apt-get has
-no `>=` syntax) and stops the build with a clear message when one is lower. The floor is apache2 2.4.71-1~deb13u1
-(raised 2026-11-28 for DSA-6620-1) and mod_auth_openidc 2.4.17-1+deb13u1 (raised 2026-11-08 for CVE-2026-54789, a bug in the
+no `>=` syntax) and stops the build with a clear message when one is lower. The floor is apache2 2.4.72-1~deb13u1
+(raised 2026-12-11 for DSA-6699-1) and mod_auth_openidc 2.4.17-1+deb13u1 (raised 2026-11-08 for CVE-2026-54789, a bug in the
 state-cookie parser), both against debian:trixie-slim. To raise it, bump the two versions in the Dockerfile's
 install step and in `tests/Unit/DockerfileFloorTest.php`, which pins them.
 

@@ -28,7 +28,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 - PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-10): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.3, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-11): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.3, Pinstripe 1.0.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
@@ -53,6 +53,20 @@ The weld is made on git.wayne.edu; the mirrors only get the polished bead.
 
 **Not to be confused with:** `weld:doctor` checks local setup only; standards checks are PROCTOR's. [Which command when](#which-command-when) puts every look-alike side by side.
 
+<!-- getting-access:start -->
+## Getting access
+
+Five things stand between you and the first command. Three are one-time setup; two only matter when your app goes live.
+
+1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
+2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
+3. **The `enterprise-apps` group.** Ask Enterprise Applications to add you. Playbook (which `sourdough new` reads) and `images` (which `parity image get` reads) are private, so without it git answers "not found".
+4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
+5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
+
+Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the Entra roles that come with it. Apps sign in with CAS today.
+<!-- getting-access:end -->
+
 ## Get it
 
 WELD is an app you start from, not a library you require. The Megazord ships in a repo, not a box.
@@ -65,7 +79,7 @@ npm ci
 ```
 
 `create-project` installs the newest tagged release, and `main` can be ahead of it (the [CHANGELOG](CHANGELOG.md)
-lists what is unreleased). The newest tag is 0.4.0; 0.1.3 (2026-11-06) was the first where WayneUI draws the app.
+lists what is unreleased). The newest tag is 0.5.0; 0.1.3 (2026-11-06) was the first where WayneUI draws the app.
 Clone when you want `main`.
 
 Or clone it, if you want the history too, and it is yours to rename:
@@ -252,19 +266,26 @@ You need Docker Engine with the Compose v2 plugin (Docker Desktop includes it): 
 because Parity runs that exact command. On a Linux host with Docker 27 or older and no plugin, install the
 `docker-compose-plugin` package. PHP and Node run in containers, so the host needs neither.
 
+Parity works with Docker or Podman. The commands here say `docker compose`; with Podman, run the same command as
+`podman compose` (or turn on Podman Desktop's Docker compatibility, which makes `docker` work).
+
 ### Run it like Citadel
 
 Install Parity once from [its site](https://parity.apps.wayne.edu/), with no administrator needed. On Windows, in
 PowerShell:
 
 ```powershell
-irm https://parity.apps.wayne.edu/install.ps1 | iex
+Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
+Get-Content install.ps1        # read it first
+.\install.ps1
 ```
 
 On macOS and Linux:
 
 ```sh
-curl -fsSL https://parity.apps.wayne.edu/install.sh | sh
+curl -fsSLO https://parity.apps.wayne.edu/install.sh
+cat install.sh                 # read it first
+sh install.sh
 ```
 
 Prepare the folder once: a `.env`, the PHP and Node dependencies, the app key, and the front end built, because
@@ -308,13 +329,9 @@ parity init --mysql
 
 `bin/weld.sh up` and `.\bin\weld.ps1 up` print `parity init --mysql (first time only)`.
 
-Add one line to `parity.json`, under `"mode"`, so the health check asks Laravel's `/up`, as Squire's `health.php`
-does on Citadel. Parity's default asks the front page, which needs the sessions table, and that table arrives with
-the migration below:
-
-```json
-"health_check": "curl -fsS -o /dev/null http://127.0.0.1/up",
-```
+`parity init --mysql` picks up `/up` itself: Parity 0.2.0 and later reads the health route the app declares
+(`health: '/up'` in `bootstrap/app.php`) when it writes `parity.json`, so the health check asks Laravel's `/up`,
+as Squire's `health.php` does on Citadel.
 
 Then bring it up, migrate as Citadel would, and test it:
 
@@ -347,8 +364,8 @@ the bead looks identical under the hood, because it is the same hood.
 
 ### The bin/weld subcommands
 
-`bin/weld.ps1` and `bin/weld.sh` are thin pointers for one release (the stack's an open stack question), and the next release deletes
-them:
+`bin/weld.ps1` and `bin/weld.sh` are thin pointers, kept for people who typed them from older docs (the stack's
+an open stack question); Parity and `composer` are the commands to use:
 
 | Command | What it does |
 |---|---|

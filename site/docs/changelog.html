@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog | ADVISOR docs</title>
 <meta name="description" content="All notable changes to this project.">
-<meta name="docs-version" content="1.0.2">
+<meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
 <link rel="stylesheet" href="../assets/docs.css">
 <link rel="stylesheet" href="../docs/theme/advisor.css">
@@ -29,7 +29,7 @@
       <a href="../index.html#neighbors">Neighbors</a>
       <a class="sheet-nav__docs" href="../docs/index.html" aria-current="page">Docs</a>
     </nav>
-    <p class="sheet-head__meta"><span class="sheet-head__label">Sheet</span> 1.0.2</p>
+    <p class="sheet-head__meta"><span class="sheet-head__label">Sheet</span> 1.0.3</p>
   </div>
 </header><div class="docs-layout docs-layout--toc">
   <details class="docs-menu">
@@ -43,19 +43,47 @@
 <h1 id="changelog"><span class="docs-heading-tail"><span>Changelog</span><a class="docs-heading-link" aria-label="Link to this section" href="#changelog">#</a></span></h1>
 <p>All notable changes are listed here. The format follows Keep a Changelog; versions follow Semantic Versioning.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
+<h2 id="1-0-3-2026-12-11">[1.0.3] - <span class="docs-heading-tail"><span>2026-12-11</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-0-3-2026-12-11">#</a></span></h2>
 <ul>
-<li>Site: <code>assets/stack-env.js</code> knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local <code>site/</code> folder. Until now the falcon flew every preview straight to production.</li>
-<li>Fixed: a bundled README now starts at its heading. The stack READMEs open with a hero picture or GIF, and once the generator dropped the images only blank lines were left above the title (read_project_docs served Parity's README starting with two empty lines).</li>
-<li>Changed: PEREGRINE is out (0.1.0). Its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked). Its seed entry says it is released and sends an agent to peregrine.apps.wayne.edu; it stays a private entry, so nothing of its repository is bundled. On the front page its place on the map loses the dashed &quot;in development&quot; ring (and the legend its symbol), its neighborhood card links to its site, and the map's answers stop calling it in development. &quot;Where it sits&quot; says the same.</li>
-<li>Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (<code>site/assets/marks/peregrine.png</code>, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.</li>
-<li>Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a <code>private</code> seed key, an ownership row for document publishing and sixteen parts in the tests. <code>list_projects</code> marks it <code>&quot;private&quot;: true</code>, and <code>read_project_docs</code> says nothing is bundled because the project is private to the stack.</li>
-<li>Added: the front page carries PEREGRINE. It is a place on the map (the University Press, on the east edge, with the dashed ring the legend now explains as &quot;in development&quot;), a card in the neighborhood marked In development with no link, and a &quot;Markdown to PDF?&quot; question whose route calls <code>owner_of</code> for document publishing. The neighborhood is four across (two on a phone) so sixteen cards leave no lone house, and the stack answer counts sixteen projects.</li>
-<li>Changed: the content-drift CI job skips private projects when it clones the stack, since the generator reads nothing from them.</li>
-<li>Changed: Squire kit 0.13.1, fallback base on PHP 8.6.</li>
-<li>Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.</li>
-<li>Changed: the dev install and lock move to Laravel 13 (orchestra/testbench ^11.0 in require-dev, laravel/framework v13.46.0 in the lock), clean on PHP 8.6; the package itself still installs on Laravel 12 apps.</li>
-<li>Changed: CI pins Preflight 0.14.0 (every component) and adds the nodev-smoke component; its composer-audit lock check is on by default.</li>
-<li>Changed: CI pins Preflight 0.13.2 (every component); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.</li>
+<li>
+<p>Changed: content resync from every stack repo's main (Booster, DRAWBRIDGE, Parity, Sourdough 1.2.3, Squire 0.13.4, WELD 0.5.0 READMEs and best practices). PEREGRINE stays the private entry it is: name and one line, no docs bundled.</p>
+</li>
+<li>
+<p>Site: <code>assets/stack-env.js</code> knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local <code>site/</code> folder. Until now the falcon flew every preview straight to production.</p>
+</li>
+<li>
+<p>Fixed: a bundled README now starts at its heading. The stack READMEs open with a hero picture or GIF, and once the generator dropped the images only blank lines were left above the title (read_project_docs served Parity's README starting with two empty lines).</p>
+</li>
+<li>
+<p>Changed: PEREGRINE is out (0.1.0). Its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked). Its seed entry says it is released and sends an agent to peregrine.apps.wayne.edu; it stays a private entry, so nothing of its repository is bundled. On the front page its place on the map loses the dashed &quot;in development&quot; ring (and the legend its symbol), its neighborhood card links to its site, and the map's answers stop calling it in development. &quot;Where it sits&quot; says the same.</p>
+</li>
+<li>
+<p>Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (<code>site/assets/marks/peregrine.png</code>, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.</p>
+</li>
+<li>
+<p>Added: PEREGRINE joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with a <code>private</code> seed key, an ownership row for document publishing and sixteen parts in the tests. <code>list_projects</code> marks it <code>&quot;private&quot;: true</code>, and <code>read_project_docs</code> says nothing is bundled because the project is private to the stack.</p>
+</li>
+<li>
+<p>Added: the front page carries PEREGRINE. It is a place on the map (the University Press, on the east edge, with the dashed ring the legend now explains as &quot;in development&quot;), a card in the neighborhood marked In development with no link, and a &quot;Markdown to PDF?&quot; question whose route calls <code>owner_of</code> for document publishing. The neighborhood is four across (two on a phone) so sixteen cards leave no lone house, and the stack answer counts sixteen projects.</p>
+</li>
+<li>
+<p>Changed: the content-drift CI job skips private projects when it clones the stack, since the generator reads nothing from them.</p>
+</li>
+<li>
+<p>Changed: Squire kit 0.13.1, fallback base on PHP 8.6.</p>
+</li>
+<li>
+<p>Changed: CI pins Preflight 0.15.0 (every component); the php-test matrix now includes PHP 8.6.</p>
+</li>
+<li>
+<p>Changed: the dev install and lock move to Laravel 13 (orchestra/testbench ^11.0 in require-dev, laravel/framework v13.46.0 in the lock), clean on PHP 8.6; the package itself still installs on Laravel 12 apps.</p>
+</li>
+<li>
+<p>Changed: CI pins Preflight 0.14.0 (every component) and adds the nodev-smoke component; its composer-audit lock check is on by default.</p>
+</li>
+<li>
+<p>Changed: CI pins Preflight 0.13.2 (every component); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.</p>
+</li>
 </ul>
 <h2 id="1-0-2-2026-12-04">[1.0.2] - <span class="docs-heading-tail"><span>2026-12-04</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-0-2-2026-12-04">#</a></span></h2>
 <ul>
@@ -390,10 +418,10 @@ GitLab (PREFLIGHT 0.1.0) and GitHub.</li>
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../docs/contributing.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Contributing</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#unreleased">[Unreleased]</a></li><li class="docs-toc__item"><a href="#1-0-2-2026-12-04">[1.0.2] - 2026-12-04</a></li><li class="docs-toc__item"><a href="#1-0-1-2026-12-04">[1.0.1] - 2026-12-04</a></li><li class="docs-toc__item"><a href="#1-0-0-2026-11-24">[1.0.0] - 2026-11-24</a></li><li class="docs-toc__item"><a href="#0-4-1-2026-11-21">[0.4.1] - 2026-11-21</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#removed">Removed</a></li><li class="docs-toc__item"><a href="#0-4-0-2026-11-19">[0.4.0] - 2026-11-19</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-1">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed">Fixed</a></li><li class="docs-toc__item"><a href="#0-3-1-2026-11-11">[0.3.1] - 2026-11-11</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-2">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-1">Fixed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-1">Changed</a></li><li class="docs-toc__item"><a href="#0-3-0-2026-11-09">[0.3.0] - 2026-11-09</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-3">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-2">Changed</a></li><li class="docs-toc__item"><a href="#0-2-0-2026-11-09">[0.2.0] - 2026-11-09</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-4">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-3">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-2">Fixed</a></li><li class="docs-toc__item"><a href="#0-1-7-2026-11-07">[0.1.7] - 2026-11-07</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-4">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-5">Added</a></li><li class="docs-toc__item"><a href="#0-1-6-2026-11-06">[0.1.6] - 2026-11-06</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-6">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-5">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-3">Fixed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#security">Security</a></li><li class="docs-toc__item"><a href="#0-1-5-2026-11-03">[0.1.5] - 2026-11-03</a></li><li class="docs-toc__item"><a href="#0-1-4-2026-11-03">[0.1.4] - 2026-11-03</a></li><li class="docs-toc__item"><a href="#0-1-3-2026-11-02">[0.1.3] - 2026-11-02</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-7">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-6">Changed</a></li><li class="docs-toc__item"><a href="#0-1-2-2026-10-29">[0.1.2] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-8">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-7">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-4">Fixed</a></li><li class="docs-toc__item"><a href="#0-1-1-2026-10-29">[0.1.1] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-9">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-8">Changed</a></li><li class="docs-toc__item"><a href="#0-1-0-2026-10-29">[0.1.0] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-10">Added</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#unreleased">[Unreleased]</a></li><li class="docs-toc__item"><a href="#1-0-3-2026-12-11">[1.0.3] - 2026-12-11</a></li><li class="docs-toc__item"><a href="#1-0-2-2026-12-04">[1.0.2] - 2026-12-04</a></li><li class="docs-toc__item"><a href="#1-0-1-2026-12-04">[1.0.1] - 2026-12-04</a></li><li class="docs-toc__item"><a href="#1-0-0-2026-11-24">[1.0.0] - 2026-11-24</a></li><li class="docs-toc__item"><a href="#0-4-1-2026-11-21">[0.4.1] - 2026-11-21</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#removed">Removed</a></li><li class="docs-toc__item"><a href="#0-4-0-2026-11-19">[0.4.0] - 2026-11-19</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-1">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed">Fixed</a></li><li class="docs-toc__item"><a href="#0-3-1-2026-11-11">[0.3.1] - 2026-11-11</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-2">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-1">Fixed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-1">Changed</a></li><li class="docs-toc__item"><a href="#0-3-0-2026-11-09">[0.3.0] - 2026-11-09</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-3">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-2">Changed</a></li><li class="docs-toc__item"><a href="#0-2-0-2026-11-09">[0.2.0] - 2026-11-09</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-4">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-3">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-2">Fixed</a></li><li class="docs-toc__item"><a href="#0-1-7-2026-11-07">[0.1.7] - 2026-11-07</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-4">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-5">Added</a></li><li class="docs-toc__item"><a href="#0-1-6-2026-11-06">[0.1.6] - 2026-11-06</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-6">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-5">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-3">Fixed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#security">Security</a></li><li class="docs-toc__item"><a href="#0-1-5-2026-11-03">[0.1.5] - 2026-11-03</a></li><li class="docs-toc__item"><a href="#0-1-4-2026-11-03">[0.1.4] - 2026-11-03</a></li><li class="docs-toc__item"><a href="#0-1-3-2026-11-02">[0.1.3] - 2026-11-02</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-7">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-6">Changed</a></li><li class="docs-toc__item"><a href="#0-1-2-2026-10-29">[0.1.2] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-8">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-7">Changed</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed-4">Fixed</a></li><li class="docs-toc__item"><a href="#0-1-1-2026-10-29">[0.1.1] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-9">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-8">Changed</a></li><li class="docs-toc__item"><a href="#0-1-0-2026-10-29">[0.1.0] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-10">Added</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
-  <span>Documents ADVISOR <span data-docs-version>1.0.2</span></span>
+  <span>Documents ADVISOR <span data-docs-version>1.0.3</span></span>
   <span><a rel="noopener" href="https://github.com/waynestate/advisor">Source</a> <a href="changelog.md">Markdown</a></span>
 </footer>
 </body>

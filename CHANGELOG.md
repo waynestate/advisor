@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-11
+
+- Changed: content resync from every stack repo's main (Booster, DRAWBRIDGE, Parity, Sourdough 1.2.3, Squire 0.13.4, WELD 0.5.0 READMEs and best practices). PEREGRINE stays the private entry it is: name and one line, no docs bundled.
+
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Fixed: a bundled README now starts at its heading. The stack READMEs open with a hero picture or GIF, and once the generator dropped the images only blank lines were left above the title (read_project_docs served Parity's README starting with two empty lines).
 - Changed: PEREGRINE is out (0.1.0). Its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked). Its seed entry says it is released and sends an agent to peregrine.apps.wayne.edu; it stays a private entry, so nothing of its repository is bundled. On the front page its place on the map loses the dashed "in development" ring (and the legend its symbol), its neighborhood card links to its site, and the map's answers stop calling it in development. "Where it sits" says the same.
