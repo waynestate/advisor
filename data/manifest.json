@@ -18,7 +18,7 @@
             "source_commit": null
         },
         "docs/booster/readme.md": {
-            "sha256": "ad4d8a1b333b60aa4f9d9795391792798cc344267a2736ba1fc3cef0cf34921c",
+            "sha256": "f55614651880211c1dbcab8ef8b0c81be3b7a4634d8e4f8613c104c918ade989",
             "source": "booster/README.md",
             "source_commit": null
         },
@@ -28,7 +28,7 @@
             "source_commit": null
         },
         "docs/creed/readme.md": {
-            "sha256": "7f4d0a4ecc2235a99be7dcca7fbc3ecb84fa5e8277412147031d448e74ab4aa0",
+            "sha256": "a9bef65ebe16e925527305d8191c36b6cf66f7e7eb15939dfadb29c53d0cf474",
             "source": "creed/README.md",
             "source_commit": null
         },
@@ -38,7 +38,7 @@
             "source_commit": null
         },
         "docs/drawbridge/readme.md": {
-            "sha256": "a1a79eb069528d2190a6f0ce252028916ff872bf21d86e915f4ceaf7371a8fad",
+            "sha256": "3aa8a2eb40095fc577b2faff50b900477e8ab9510cddf1a4be58e1d474687802",
             "source": "drawbridge/README.md",
             "source_commit": null
         },
@@ -48,12 +48,12 @@
             "source_commit": null
         },
         "docs/helmet/readme.md": {
-            "sha256": "3fa729f305113264932a2e0809a68d0663328d5e030b4702a51755788ea15726",
+            "sha256": "01879b1d6ac691c41096dc1797f0cb2d1b94e7c8d5f23f544e3219bc572b5087",
             "source": "helmet/README.md",
             "source_commit": null
         },
         "docs/parity/readme.md": {
-            "sha256": "16832c364fd436fe3b980daf6803cf4f1049c87fba14f3649388ba46aedd0b72",
+            "sha256": "d2c313aa71e501d1553c612f491fa5ce6e212b38a68609ca7dc756d194e3ec06",
             "source": "parity/README.md",
             "source_commit": null
         },
@@ -63,7 +63,7 @@
             "source_commit": null
         },
         "docs/pinstripe/readme.md": {
-            "sha256": "2f409a27f858bbfaf04c851b158bdc156d6ed4ce89f64b21b5fa6ecd691d6f95",
+            "sha256": "27f639e1e254594c80cf2cfee1f2c03f70fa1639a6a14620c2850008eda886cc",
             "source": "pinstripe/README.md",
             "source_commit": null
         },
@@ -73,7 +73,7 @@
             "source_commit": null
         },
         "docs/preflight/readme.md": {
-            "sha256": "93c022b274467db58d5b77d6d720404c1bf3b772c182f83599957ae1dbe61a33",
+            "sha256": "49376aa89e7cc7e4a75d1e864e7ddb95ca1ed86fee566582080c48d640d2f666",
             "source": "preflight/README.md",
             "source_commit": null
         },
@@ -83,7 +83,7 @@
             "source_commit": null
         },
         "docs/proctor/readme.md": {
-            "sha256": "69a1e7325210a879b83668632eb3d2fe7ba798fdf33843bbac4e3ea758b7ccc9",
+            "sha256": "aefe8e8dc148a49a6ee6efec4bbba434bcb5eb44250d93c69e10ab3b7cb48195",
             "source": "proctor/README.md",
             "source_commit": null
         },
@@ -93,7 +93,7 @@
             "source_commit": null
         },
         "docs/rollcall/readme.md": {
-            "sha256": "4096fef40a598c09aa236d7c750f3e59e450ac76d0c2804b415452479e74a124",
+            "sha256": "e76ba0d8329b3b4806d5e8a50974bc137d154837decdb320968e6d95d7c14079",
             "source": "rollcall/README.md",
             "source_commit": null
         },
@@ -103,17 +103,17 @@
             "source_commit": null
         },
         "docs/sesame/readme.md": {
-            "sha256": "444dad6c1647d1a5db53147d51ff1d814ce289173a6551784c70b1ae046225c2",
+            "sha256": "6b5ce9b53f5595eab54fa886d8743b9b41165c42423369eb796ab3e11a7fea27",
             "source": "sesame/README.md",
             "source_commit": null
         },
         "docs/sourdough/best-practices.md": {
-            "sha256": "c23a4b288bc57a09e341c67210a5f2e0ab87ca425cd8820bf8a8be92b6d7b23b",
+            "sha256": "f6e8ac044350645256c36de97b5d5d923cc6a06957107c92185460f8f3e92a49",
             "source": "sourdough/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/sourdough/readme.md": {
-            "sha256": "d7a2aa42f6563c8056a519b243a54598d5e13be16f5aeff477dd23f53d491ef7",
+            "sha256": "871ff071f1a799a60537a9abd4504c272d408fc1e44974ac6d61f05ddb17b48f",
             "source": "sourdough/README.md",
             "source_commit": null
         },
@@ -123,7 +123,7 @@
             "source_commit": null
         },
         "docs/squire/readme.md": {
-            "sha256": "35a9bdeb3d6a29f05e9888e285ee2324e784f857b5073d453e3cf71c8fdf0e21",
+            "sha256": "061f9c9df43e7aebf40f716c114eecf5682c4ac46fc09aa781b557bf89707a46",
             "source": "squire/README.md",
             "source_commit": null
         },
@@ -148,7 +148,7 @@
             "source_commit": null
         },
         "docs/weld/readme.md": {
-            "sha256": "46c1a6b8c0b8bbd1d25855114c34083bb3c7cff92fdc30054b360e65d530602a",
+            "sha256": "f65b4788ba69d83db822ea2f8c113572e3b666ff64e461aa6309966b0fe4532e",
             "source": "weld/README.md",
             "source_commit": null
         },
@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "5c3fcbcb5f0375dfc1794c8cbd782e021ea14e1fbb2833176205d6ac2b43177a",
+            "sha256": "d36eb757cbe703a66386deee06e184f1ca0c125bafa77cc6a9530bfd19607448",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },
