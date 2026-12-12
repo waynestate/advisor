@@ -8,10 +8,10 @@
 <meta name="description" content="What ADVISOR promises not to break between releases, and when the promise starts.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/advisor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="compatibility.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -53,49 +53,49 @@
 </thead>
 <tbody>
 <tr>
-<td><code>get_project_status</code></td>
-<td>project</td>
-<td>project, name, state, package, version, php_constraint, php_floor, php_floor_state, oldest_supported_php, today, docs, next_step, source, generated_on</td>
+<td data-label="Tool"><code>get_project_status</code></td>
+<td data-label="Input fields">project</td>
+<td data-label="Output fields">project, name, state, package, version, php_constraint, php_floor, php_floor_state, oldest_supported_php, today, docs, next_step, source, generated_on</td>
 </tr>
 <tr>
-<td><code>list_projects</code></td>
-<td>none</td>
-<td>source, generated_on, note, projects</td>
+<td data-label="Tool"><code>list_projects</code></td>
+<td data-label="Input fields">none</td>
+<td data-label="Output fields">source, generated_on, note, projects</td>
 </tr>
 <tr>
-<td><code>list_stack_rules</code></td>
-<td>permutation, chapter, query, offset</td>
-<td>source, generated_on, permutation, query, total, next_offset, notice, rules, note</td>
+<td data-label="Tool"><code>list_stack_rules</code></td>
+<td data-label="Input fields">permutation, chapter, query, offset</td>
+<td data-label="Output fields">source, generated_on, permutation, query, total, next_offset, notice, rules, note</td>
 </tr>
 <tr>
-<td><code>owner_of</code></td>
-<td>topic</td>
-<td>source, generated_on, topic, matches, known_topics, note</td>
+<td data-label="Tool"><code>owner_of</code></td>
+<td data-label="Input fields">topic</td>
+<td data-label="Output fields">source, generated_on, topic, matches, known_topics, note</td>
 </tr>
 <tr>
-<td><code>playbook_lookup</code></td>
-<td>key</td>
-<td>available, how_to_get, entries, key, value, source</td>
+<td data-label="Tool"><code>playbook_lookup</code></td>
+<td data-label="Input fields">key</td>
+<td data-label="Output fields">available, how_to_get, entries, key, value, source</td>
 </tr>
 <tr>
-<td><code>policy_lookup</code></td>
-<td>component, version</td>
-<td>source, generated_on, today, component, kind, minimum_version, eol_grace_days, oldest_supported, versions, answer</td>
+<td data-label="Tool"><code>policy_lookup</code></td>
+<td data-label="Input fields">component, version</td>
+<td data-label="Output fields">source, generated_on, today, component, kind, minimum_version, eol_grace_days, oldest_supported, versions, answer</td>
 </tr>
 <tr>
-<td><code>read_project_docs</code></td>
-<td>project, doc, offset</td>
-<td>project, doc, source, generated_on, offset, total_chars, next_offset, notice, text</td>
+<td data-label="Tool"><code>read_project_docs</code></td>
+<td data-label="Input fields">project, doc, offset</td>
+<td data-label="Output fields">project, doc, source, generated_on, offset, total_chars, next_offset, notice, text</td>
 </tr>
 <tr>
-<td><code>run_proctor_check</code></td>
-<td>path, checks</td>
-<td>tool, proctor_version, app, checks_run, result, findings, notice</td>
+<td data-label="Tool"><code>run_proctor_check</code></td>
+<td data-label="Input fields">path, checks</td>
+<td data-label="Output fields">tool, proctor_version, app, checks_run, result, findings, notice</td>
 </tr>
 <tr>
-<td><code>upgrade_path</code></td>
-<td>path, from_php, to_php, to_laravel</td>
-<td>tool, app, project, today, policy, target_php, target_laravel, steps, warnings, next_command, notice</td>
+<td data-label="Tool"><code>upgrade_path</code></td>
+<td data-label="Input fields">path, from_php, to_php, to_laravel</td>
+<td data-label="Output fields">tool, app, project, today, policy, target_php, target_laravel, steps, warnings, next_command, notice</td>
 </tr>
 </tbody>
 </table></div>

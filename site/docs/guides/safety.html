@@ -8,10 +8,10 @@
 <meta name="description" content="How ADVISOR stays read-only and safe to run.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/advisor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="safety.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -62,29 +62,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ADVISOR_READ_ONLY</code></td>
-<td>on</td>
-<td>Set to <code>0</code> or <code>false</code> to allow tools that write. None exist yet. Read-only wins over <code>ADVISOR_GROUPS</code>.</td>
+<td data-label="Variable"><code>ADVISOR_READ_ONLY</code></td>
+<td data-label="Default">on</td>
+<td data-label="Meaning">Set to <code>0</code> or <code>false</code> to allow tools that write. None exist yet. Read-only wins over <code>ADVISOR_GROUPS</code>.</td>
 </tr>
 <tr>
-<td><code>ADVISOR_ENV</code></td>
-<td><code>APP_ENV</code>, then <code>local</code></td>
-<td><code>production</code> or <code>prod</code> always refuses to start.</td>
+<td data-label="Variable"><code>ADVISOR_ENV</code></td>
+<td data-label="Default"><code>APP_ENV</code>, then <code>local</code></td>
+<td data-label="Meaning"><code>production</code> or <code>prod</code> always refuses to start.</td>
 </tr>
 <tr>
-<td><code>ADVISOR_PROJECT_ROOT</code></td>
-<td>the working directory</td>
-<td>The folder <code>run_proctor_check</code> may look inside. Paths outside it are refused.</td>
+<td data-label="Variable"><code>ADVISOR_PROJECT_ROOT</code></td>
+<td data-label="Default">the working directory</td>
+<td data-label="Meaning">The folder <code>run_<wbr>proctor_<wbr>check</code> may look inside. Paths outside it are refused.</td>
 </tr>
 <tr>
-<td><code>ADVISOR_AUDIT_LOG</code></td>
-<td>off</td>
-<td>A file for a one-line-per-call audit log: time, tool, a hash of the arguments, outcome, duration. Arguments are hashed, never written.</td>
+<td data-label="Variable"><code>ADVISOR_AUDIT_LOG</code></td>
+<td data-label="Default">off</td>
+<td data-label="Meaning">A file for a one-line-per-call audit log: time, tool, a hash of the arguments, outcome, duration. Arguments are hashed, never written.</td>
 </tr>
 <tr>
-<td><code>ADVISOR_GROUPS</code></td>
-<td>all</td>
-<td>Comma list of tool groups to offer (<code>stack</code>, <code>proctor</code>, <code>booster</code>). The <a href="what-it-offers.html">What it offers</a> page says what each group may start.</td>
+<td data-label="Variable"><code>ADVISOR_GROUPS</code></td>
+<td data-label="Default">all</td>
+<td data-label="Meaning">Comma list of tool groups to offer (<code>stack</code>, <code>proctor</code>, <code>booster</code>). The <a href="what-it-offers.html">What it offers</a> page says what each group may start.</td>
 </tr>
 </tbody>
 </table></div>

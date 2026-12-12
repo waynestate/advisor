@@ -8,10 +8,10 @@
 <meta name="description" content="Every ADVISOR environment variable, its default and its meaning.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/advisor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="configuration.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,88 +54,88 @@
 </thead>
 <tbody>
 <tr>
-<td>ADVISOR_AUDIT_LOG</td>
-<td>A file for a one-line-per-call audit log: time, tool, a hash of the arguments, outcome, duration. Arguments are hashed, never written.</td>
-<td>off</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_AUDIT_LOG</td>
+<td data-label="Meaning">A file for a one-line-per-call audit log: time, tool, a hash of the arguments, outcome, duration. Arguments are hashed, never written.</td>
+<td data-label="Default">off</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_BOOSTER_BIN</td>
-<td>Where <code>upgrade_path</code> finds Booster when the app has no <code>vendor/bin/booster</code> of its own: the path to booster's <code>bin/booster</code> (or a <code>booster.phar</code>). The app's own <code>vendor/bin/booster</code> always wins.</td>
-<td>none</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_BOOSTER_BIN</td>
+<td data-label="Meaning">Where <code>upgrade_path</code> finds Booster when the app has no <code>vendor/<wbr>bin/<wbr>booster</code> of its own: the path to booster's <code>bin/booster</code> (or a <code>booster.phar</code>). The app's own <code>vendor/<wbr>bin/<wbr>booster</code> always wins.</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_BOOSTER_TIMEOUT</td>
-<td>Seconds before a Booster plan is stopped (1 to 900). A plan is local and fast, so the default is shorter than a PROCTOR run.</td>
-<td><code>60</code></td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_BOOSTER_TIMEOUT</td>
+<td data-label="Meaning">Seconds before a Booster plan is stopped (1 to 900). A plan is local and fast, so the default is shorter than a PROCTOR run.</td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_ENABLED</td>
-<td>Must be <code>1</code> or <code>true</code>, or the server refuses to start. <code>advisor install</code> sets it in the client config.</td>
-<td>off</td>
-<td>src/Command/ClientConfig.php</td>
+<td data-label="Variable">ADVISOR_ENABLED</td>
+<td data-label="Meaning">Must be <code>1</code> or <code>true</code>, or the server refuses to start. <code>advisor install</code> sets it in the client config.</td>
+<td data-label="Default">off</td>
+<td data-label="Read in">src/Command/ClientConfig.php</td>
 </tr>
 <tr>
-<td>ADVISOR_ENV</td>
-<td><code>production</code> or <code>prod</code> always refuses to start.</td>
-<td><code>APP_ENV</code>, then <code>local</code></td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_ENV</td>
+<td data-label="Meaning"><code>production</code> or <code>prod</code> always refuses to start.</td>
+<td data-label="Default"><code>APP_ENV</code>, then <code>local</code></td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_GROUPS</td>
-<td>Comma list of tool groups to offer (<code>stack</code>, <code>proctor</code>, <code>booster</code>). See below for what each group may start.</td>
-<td>all</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_GROUPS</td>
+<td data-label="Meaning">Comma list of tool groups to offer (<code>stack</code>, <code>proctor</code>, <code>booster</code>). See below for what each group may start.</td>
+<td data-label="Default">all</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_LOG_LEVEL</td>
-<td>Log level on stderr (<code>debug</code> to <code>emergency</code>).</td>
-<td><code>warning</code></td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_LOG_LEVEL</td>
+<td data-label="Meaning">Log level on stderr (<code>debug</code> to <code>emergency</code>).</td>
+<td data-label="Default"><code>warning</code></td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_MAX_CHARS</td>
-<td>Largest piece of text one doc call returns (1000 to 45000).</td>
-<td><code>20000</code></td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_MAX_CHARS</td>
+<td data-label="Meaning">Largest piece of text one doc call returns (1000 to 45000).</td>
+<td data-label="Default"><code>20000</code></td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_MODULES_FILE</td>
-<td>An extra module manifest (see &quot;Modules&quot;).</td>
-<td>none</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_MODULES_FILE</td>
+<td data-label="Meaning">An extra module manifest (see &quot;Modules&quot;).</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_PRIVATE_DENYLIST</td>
-<td>A file (kept outside the repo) with private strings to strip from the bundle; used by <code>content:generate</code> and the public-posture test. See &quot;Releasing&quot;.</td>
-<td>none</td>
-<td>src/Content/Denylist.php</td>
+<td data-label="Variable">ADVISOR_PRIVATE_DENYLIST</td>
+<td data-label="Meaning">A file (kept outside the repo) with private strings to strip from the bundle; used by <code>content:<wbr>generate</code> and the public-posture test. See &quot;Releasing&quot;.</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Content/Denylist.php</td>
 </tr>
 <tr>
-<td>ADVISOR_PROCTOR_TIMEOUT</td>
-<td>Seconds before a PROCTOR run is stopped (1 to 900).</td>
-<td><code>120</code></td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_PROCTOR_TIMEOUT</td>
+<td data-label="Meaning">Seconds before a PROCTOR run is stopped (1 to 900).</td>
+<td data-label="Default"><code>120</code></td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_PROJECT_ROOT</td>
-<td>The folder <code>run_proctor_check</code> may look inside. Paths outside it are refused.</td>
-<td>the working directory</td>
-<td>src/Command/DoctorCommand.php</td>
+<td data-label="Variable">ADVISOR_PROJECT_ROOT</td>
+<td data-label="Meaning">The folder <code>run_<wbr>proctor_<wbr>check</code> may look inside. Paths outside it are refused.</td>
+<td data-label="Default">the working directory</td>
+<td data-label="Read in">src/Command/DoctorCommand.php</td>
 </tr>
 <tr>
-<td>ADVISOR_READ_ONLY</td>
-<td>Set to <code>0</code> or <code>false</code> to allow tools that write. None exist yet. Read-only wins over <code>ADVISOR_GROUPS</code>.</td>
-<td>on</td>
-<td>src/Config.php</td>
+<td data-label="Variable">ADVISOR_READ_ONLY</td>
+<td data-label="Meaning">Set to <code>0</code> or <code>false</code> to allow tools that write. None exist yet. Read-only wins over <code>ADVISOR_GROUPS</code>.</td>
+<td data-label="Default">on</td>
+<td data-label="Read in">src/Config.php</td>
 </tr>
 <tr>
-<td>ADVISOR_STACK_DIR</td>
-<td>Folder holding the sibling stack repos; used only by <code>content:generate</code>.</td>
-<td>none</td>
-<td>src/Command/ContentGenerateCommand.php</td>
+<td data-label="Variable">ADVISOR_STACK_DIR</td>
+<td data-label="Meaning">Folder holding the sibling stack repos; used only by <code>content:<wbr>generate</code>.</td>
+<td data-label="Default">none</td>
+<td data-label="Read in">src/Command/ContentGenerateCommand.php</td>
 </tr>
 </tbody>
 </table></div>
@@ -153,10 +153,10 @@
 </thead>
 <tbody>
 <tr>
-<td>WAYNE_NO_UPDATE_CHECK</td>
-<td>Set to <code>1</code> to switch off the once-a-day update check and its stderr line (see <a href="../install.html">Install</a>).</td>
-<td>off</td>
-<td>src/Update/UpdateNotice.php</td>
+<td data-label="Variable">WAYNE_NO_UPDATE_CHECK</td>
+<td data-label="Meaning">Set to <code>1</code> to switch off the once-a-day update check and its stderr line (see <a href="../install.html">Install</a>).</td>
+<td data-label="Default">off</td>
+<td data-label="Read in">src/Update/UpdateNotice.php</td>
 </tr>
 </tbody>
 </table></div>

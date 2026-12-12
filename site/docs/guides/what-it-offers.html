@@ -8,10 +8,10 @@
 <meta name="description" content="The tools, prompts and resources ADVISOR offers.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/advisor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="what-it-offers.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,40 +52,40 @@
 </thead>
 <tbody>
 <tr>
-<td><code>list_projects</code></td>
-<td>The stack's projects, WayneUI first, with built or proposed state, package and version.</td>
+<td data-label="Tool"><code>list_projects</code></td>
+<td data-label="Does">The stack's projects, WayneUI first, with built or proposed state, package and version.</td>
 </tr>
 <tr>
-<td><code>get_project_status</code></td>
-<td>One project: state, package, version, PHP constraint, its floor under today's policy, next step.</td>
+<td data-label="Tool"><code>get_<wbr>project_<wbr>status</code></td>
+<td data-label="Does">One project: state, package, version, PHP constraint, its floor under today's policy, next step.</td>
 </tr>
 <tr>
-<td><code>read_project_docs</code></td>
-<td>A project's README, best practices, or (WayneUI only) markup contract and 1.x to 2.x migration guide, paged.</td>
+<td data-label="Tool"><code>read_<wbr>project_<wbr>docs</code></td>
+<td data-label="Does">A project's README, best practices, or (WayneUI only) markup contract and 1.x to 2.x migration guide, paged.</td>
 </tr>
 <tr>
-<td><code>policy_lookup</code></td>
-<td>Support state for a runtime or tool (and an optional version) from CREED, as of today, worked out by CREED's own reader (<code>waynestate/creed</code>), the one PROCTOR carries a copy of. A version older than every one the policy lists is answered as end of life, with a note.</td>
+<td data-label="Tool"><code>policy_lookup</code></td>
+<td data-label="Does">Support state for a runtime or tool (and an optional version) from CREED, as of today, worked out by CREED's own reader (<code>waynestate/<wbr>creed</code>), the one PROCTOR carries a copy of. A version older than every one the policy lists is answered as end of life, with a note.</td>
 </tr>
 <tr>
-<td><code>list_stack_rules</code></td>
-<td>CREED handbook rules, each with its file and line, filtered by app permutation, chapter and a word query (<code>query: &quot;session cookie&quot;</code>).</td>
+<td data-label="Tool"><code>list_<wbr>stack_<wbr>rules</code></td>
+<td data-label="Does">CREED handbook rules, each with its file and line, filtered by app permutation, chapter and a word query (<code>query: &quot;session cookie&quot;</code>).</td>
 </tr>
 <tr>
-<td><code>owner_of</code></td>
-<td>Answers &quot;which project owns X?&quot; from the bundled ownership table, built from the stack's one-owner-per-rule decision first: the owner, its role, the projects around it, and the decision each answer comes from. Pass a topic or the whole question (&quot;who owns composer audit&quot;).</td>
+<td data-label="Tool"><code>owner_of</code></td>
+<td data-label="Does">Answers &quot;which project owns X?&quot; from the bundled ownership table, built from the stack's one-owner-per-rule decision first: the owner, its role, the projects around it, and the decision each answer comes from. Pass a topic or the whole question (&quot;who owns composer audit&quot;).</td>
 </tr>
 <tr>
-<td><code>playbook_lookup</code></td>
-<td>A shared value by key, or every key: an environment variable of the same name wins, then Playbook; secret-looking keys are refused.</td>
+<td data-label="Tool"><code>playbook_lookup</code></td>
+<td data-label="Does">A shared value by key, or every key: an environment variable of the same name wins, then Playbook; secret-looking keys are refused.</td>
 </tr>
 <tr>
-<td><code>run_proctor_check</code></td>
-<td>Runs the app's own <code>vendor/bin/proctor check</code> against the bundled policy and returns the findings.</td>
+<td data-label="Tool"><code>run_<wbr>proctor_<wbr>check</code></td>
+<td data-label="Does">Runs the app's own <code>vendor/<wbr>bin/<wbr>proctor check</code> against the bundled policy and returns the findings.</td>
 </tr>
 <tr>
-<td><code>upgrade_path</code></td>
-<td>Plans the app's PHP and/or Laravel upgrade, one supported hop at a time, via Booster's read-only <code>plan</code>. Inputs: from_php (the version the app runs today, when the project names none), to_php, to_laravel.</td>
+<td data-label="Tool"><code>upgrade_path</code></td>
+<td data-label="Does">Plans the app's PHP and/or Laravel upgrade, one supported hop at a time, via Booster's read-only <code>plan</code>. Inputs: from_php (the version the app runs today, when the project names none), to_php, to_laravel.</td>
 </tr>
 </tbody>
 </table></div>
@@ -103,16 +103,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>advisor://policy</code></td>
-<td>CREED's policy file.</td>
+<td data-label="Resource"><code>advisor://<wbr>policy</code></td>
+<td data-label="Serves">CREED's policy file.</td>
 </tr>
 <tr>
-<td><code>advisor://creed/&lt;chapter&gt;</code></td>
-<td>One per handbook chapter.</td>
+<td data-label="Resource"><code>advisor://<wbr>creed/<wbr>&lt;chapter&gt;</code></td>
+<td data-label="Serves">One per handbook chapter.</td>
 </tr>
 <tr>
-<td><code>advisor://guide/&lt;slug&gt;</code></td>
-<td>Hand-written guides; the first is &quot;Connect to Oracle on Citadel&quot;.</td>
+<td data-label="Resource"><code>advisor://<wbr>guide/<wbr>&lt;slug&gt;</code></td>
+<td data-label="Serves">Hand-written guides; the first is &quot;Connect to Oracle on Citadel&quot;.</td>
 </tr>
 </tbody>
 </table></div>

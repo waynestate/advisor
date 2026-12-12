@@ -8,10 +8,10 @@
 <meta name="description" content="Every advisor command and what it does.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/advisor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="commands.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -62,28 +62,28 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>bin/advisor doctor</code></td>
-<td>Check the install: PHP, the PATH, the bundled content, the client config, and the server over stdio.</td>
+<td data-label="Command"><code>bin/<wbr>advisor doctor</code></td>
+<td data-label="What it does">Check the install: PHP, the PATH, the bundled content, the client config, and the server over stdio.</td>
 </tr>
 <tr>
-<td><code>bin/advisor install</code></td>
-<td>Print (or with --write, write) the MCP client config that starts ADVISOR.</td>
+<td data-label="Command"><code>bin/<wbr>advisor install</code></td>
+<td data-label="What it does">Print (or with --write, write) the MCP client config that starts ADVISOR.</td>
 </tr>
 <tr>
-<td><code>bin/advisor mcp</code></td>
-<td>Serve ADVISOR to an MCP client over stdio (started by the client, not by hand).</td>
+<td data-label="Command"><code>bin/advisor mcp</code></td>
+<td data-label="What it does">Serve ADVISOR to an MCP client over stdio (started by the client, not by hand).</td>
 </tr>
 <tr>
-<td><code>bin/advisor stack-parts</code></td>
-<td>Render the stack parts table from the seed; write or check the marked block in a README.</td>
+<td data-label="Command"><code>bin/<wbr>advisor stack-parts</code></td>
+<td data-label="What it does">Render the stack parts table from the seed; write or check the marked block in a README.</td>
 </tr>
 <tr>
-<td><code>bin/advisor content:generate</code></td>
-<td>Rebuild the bundled content from the stack repositories (--check only compares).</td>
+<td data-label="Command"><code>bin/<wbr>advisor content:<wbr>generate</code></td>
+<td data-label="What it does">Rebuild the bundled content from the stack repositories (--check only compares).</td>
 </tr>
 <tr>
-<td><code>bin/advisor content:verify</code></td>
-<td>Check the bundled content against its manifest.</td>
+<td data-label="Command"><code>bin/<wbr>advisor content:<wbr>verify</code></td>
+<td data-label="What it does">Check the bundled content against its manifest.</td>
 </tr>
 </tbody>
 </table></div>
@@ -100,14 +100,14 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>--json</code></td>
-<td>Print the findings as JSON.</td>
-<td></td>
+<td data-label="Option"><code>--json</code></td>
+<td data-label="Meaning">Print the findings as JSON.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -124,34 +124,34 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>-c</code>, <code>--client=VALUE</code></td>
-<td>claude, warriorgpt, cursor, vscode or codex.</td>
-<td><code>claude</code></td>
+<td data-label="Option"><code>-c</code>, <code>--client=VALUE</code></td>
+<td data-label="Meaning">claude, warriorgpt, cursor, vscode or codex.</td>
+<td data-label="Default"><code>claude</code></td>
 </tr>
 <tr>
-<td><code>--write</code></td>
-<td>Write the file in the project instead of printing it.</td>
-<td></td>
+<td data-label="Option"><code>--write</code></td>
+<td data-label="Meaning">Write the file in the project instead of printing it.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--force</code></td>
-<td>Replace an existing, different &quot;advisor&quot; entry.</td>
-<td></td>
+<td data-label="Option"><code>--force</code></td>
+<td data-label="Meaning">Replace an existing, different &quot;advisor&quot; entry.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--path=VALUE</code></td>
-<td>Project folder to write into.</td>
-<td><code>.</code></td>
+<td data-label="Option"><code>--path=VALUE</code></td>
+<td data-label="Meaning">Project folder to write into.</td>
+<td data-label="Default"><code>.</code></td>
 </tr>
 <tr>
-<td><code>--runner=VALUE</code></td>
-<td>How to start ADVISOR: docker (inside the app container) or php (on the host). Detected from the project when omitted.</td>
-<td></td>
+<td data-label="Option"><code>--runner=VALUE</code></td>
+<td data-label="Meaning">How to start ADVISOR: docker (inside the app container) or php (on the host). Detected from the project when omitted.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -168,9 +168,9 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -187,19 +187,19 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>--write=VALUE</code></td>
-<td>Replace the block between the stack-parts markers in this file (repeatable)</td>
-<td></td>
+<td data-label="Option"><code>--write=VALUE</code></td>
+<td data-label="Meaning">Replace the block between the stack-parts markers in this file (repeatable)</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--check=VALUE</code></td>
-<td>Exit 1 when the block in this file is stale (repeatable)</td>
-<td></td>
+<td data-label="Option"><code>--check=VALUE</code></td>
+<td data-label="Meaning">Exit 1 when the block in this file is stale (repeatable)</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -216,19 +216,19 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>-s</code>, <code>--sources=VALUE</code></td>
-<td>Folder that holds the stack repositories (creed, proctor, wayne-ui, ...). Default: ADVISOR_STACK_DIR.</td>
-<td></td>
+<td data-label="Option"><code>-s</code>, <code>--sources=VALUE</code></td>
+<td data-label="Meaning">Folder that holds the stack repositories (creed, proctor, wayne-ui, ...). Default: ADVISOR_STACK_DIR.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--check</code></td>
-<td>Exit 1 when the bundle differs from what the sources produce; write nothing.</td>
-<td></td>
+<td data-label="Option"><code>--check</code></td>
+<td data-label="Meaning">Exit 1 when the bundle differs from what the sources produce; write nothing.</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -245,9 +245,9 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>--silent</code></td>
-<td>Do not output any message</td>
-<td></td>
+<td data-label="Option"><code>--silent</code></td>
+<td data-label="Meaning">Do not output any message</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>
@@ -262,39 +262,39 @@ php vendor/bin/advisor doctor [--json]              # check the install when the
 </thead>
 <tbody>
 <tr>
-<td><code>-h</code>, <code>--help</code></td>
-<td>Display help for the given command. When no command is given display help for the list command</td>
-<td></td>
+<td data-label="Option"><code>-h</code>, <code>--help</code></td>
+<td data-label="Meaning">Display help for the given command. When no command is given display help for the list command</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>-q</code>, <code>--quiet</code></td>
-<td>Only errors are displayed. All other output is suppressed</td>
-<td></td>
+<td data-label="Option"><code>-q</code>, <code>--quiet</code></td>
+<td data-label="Meaning">Only errors are displayed. All other output is suppressed</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td>`-v</td>
-<td>-vv</td>
-<td>-vvv<code>, </code>--verbose`</td>
+<td data-label="Option">`-v</td>
+<td data-label="Meaning">-vv</td>
+<td data-label="Default">-vvv<code>, </code>--verbose`</td>
 </tr>
 <tr>
-<td><code>-V</code>, <code>--version</code></td>
-<td>Display this application version</td>
-<td></td>
+<td data-label="Option"><code>-V</code>, <code>--version</code></td>
+<td data-label="Meaning">Display this application version</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--ansi</code></td>
-<td>Force (or disable --no-ansi) ANSI output</td>
-<td></td>
+<td data-label="Option"><code>--ansi</code></td>
+<td data-label="Meaning">Force (or disable --no-ansi) ANSI output</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>--no-ansi</code></td>
-<td>Negate the &quot;--ansi&quot; option</td>
-<td></td>
+<td data-label="Option"><code>--no-ansi</code></td>
+<td data-label="Meaning">Negate the &quot;--ansi&quot; option</td>
+<td data-label="Default"></td>
 </tr>
 <tr>
-<td><code>-n</code>, <code>--no-interaction</code></td>
-<td>Do not ask any interactive question</td>
-<td></td>
+<td data-label="Option"><code>-n</code>, <code>--no-interaction</code></td>
+<td data-label="Meaning">Do not ask any interactive question</td>
+<td data-label="Default"></td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="How to work on ADVISOR.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/advisor.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="contributing.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -53,32 +53,32 @@
 </thead>
 <tbody>
 <tr>
-<td>Install</td>
-<td><code>composer install</code></td>
+<td data-label="Task">Install</td>
+<td data-label="Command"><code>composer install</code></td>
 </tr>
 <tr>
-<td>All checks (what CI runs)</td>
-<td><code>composer ci</code></td>
+<td data-label="Task">All checks (what CI runs)</td>
+<td data-label="Command"><code>composer ci</code></td>
 </tr>
 <tr>
-<td>Regenerate <code>data/</code> from the stack repos</td>
-<td><code>php bin/advisor content:generate --sources=&lt;folder holding the stack repos&gt;</code></td>
+<td data-label="Task">Regenerate <code>data/</code> from the stack repos</td>
+<td data-label="Command"><code>php bin/<wbr>advisor content:<wbr>generate --sources=&lt;folder holding the stack repos&gt;</code></td>
 </tr>
 <tr>
-<td>Check <code>data/</code> against the repos</td>
-<td>add <code>--check</code> to the line above (exit 1 on drift)</td>
+<td data-label="Task">Check <code>data/</code> against the repos</td>
+<td data-label="Command">add <code>--check</code> to the line above (exit 1 on drift)</td>
 </tr>
 <tr>
-<td>Check <code>data/</code> against its manifest</td>
-<td><code>composer content:verify</code></td>
+<td data-label="Task">Check <code>data/</code> against its manifest</td>
+<td data-label="Command"><code>composer content:<wbr>verify</code></td>
 </tr>
 <tr>
-<td>Regenerate the parts table in the README</td>
-<td><code>php bin/advisor stack-parts --write=README.md</code></td>
+<td data-label="Task">Regenerate the parts table in the README</td>
+<td data-label="Command"><code>php bin/<wbr>advisor stack-parts --write=README.<wbr>md</code></td>
 </tr>
 <tr>
-<td>Diagnose a client setup</td>
-<td><code>php vendor/bin/advisor doctor</code> (in an app)</td>
+<td data-label="Task">Diagnose a client setup</td>
+<td data-label="Command"><code>php vendor/<wbr>bin/<wbr>advisor doctor</code> (in an app)</td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="How ADVISOR is checked: composer ci and what each check proves.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/advisor.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
 <link rel="alternate" type="text/markdown" href="proof.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,67 +55,67 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer validate --strict</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: <code>./composer.json is valid</code></td>
-<td>1 s</td>
+<td data-label="Check"><code>composer validate --strict</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: <code>./<wbr>composer.<wbr>json is valid</code></td>
+<td data-label="Duration">1 s</td>
 </tr>
 <tr>
-<td><code>content:verify</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: <code>data/ is sound.</code></td>
-<td>under 1 s</td>
+<td data-label="Check"><code>content:verify</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: <code>data/ is sound.</code></td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 <tr>
-<td><code>stack-parts --check=README.md</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: the stack-parts block is up to date in 1 file</td>
-<td>under 1 s</td>
+<td data-label="Check"><code>stack-parts --check=README.md</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: the stack-parts block is up to date in 1 file</td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 <tr>
-<td><code>phpunit</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: 282 tests, 1535 assertions, 1 skipped</td>
-<td>56 s</td>
+<td data-label="Check"><code>phpunit</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: 282 tests, 1535 assertions, 1 skipped</td>
+<td data-label="Duration">56 s</td>
 </tr>
 <tr>
-<td><code>pint --test</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: 111 files</td>
-<td>1 s</td>
+<td data-label="Check"><code>pint --test</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: 111 files</td>
+<td data-label="Duration">1 s</td>
 </tr>
 <tr>
-<td><code>site:agent-ready-check</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: 31 file(s) current</td>
-<td>under 1 s</td>
+<td data-label="Check"><code>site:agent-ready-check</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: 31 file(s) current</td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 <tr>
-<td><code>phpstan analyse</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: no errors</td>
-<td>2 s</td>
+<td data-label="Check"><code>phpstan analyse</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: no errors</td>
+<td data-label="Duration">2 s</td>
 </tr>
 <tr>
-<td><code>composer audit</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: no security advisories</td>
-<td>1 s</td>
+<td data-label="Check"><code>composer audit</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: no security advisories</td>
+<td data-label="Duration">1 s</td>
 </tr>
 <tr>
-<td><code>docs:check</code></td>
-<td>2026-11-09</td>
-<td>7818dae</td>
-<td>pass: 26 page(s) current</td>
-<td>under 1 s</td>
+<td data-label="Check"><code>docs:check</code></td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">7818dae</td>
+<td data-label="Result">pass: 26 page(s) current</td>
+<td data-label="Duration">under 1 s</td>
 </tr>
 </tbody>
 </table></div>
