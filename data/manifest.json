@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "generated_on": "2026-12-11",
+    "generated_on": "2026-12-12",
     "files": {
         "docs/advisor/best-practices.md": {
             "sha256": "3cfc8726ab58a98e91f7910c98a6c61c5d8330eb0b4d78552f883c6b25c0c087",
@@ -8,7 +8,7 @@
             "source_commit": null
         },
         "docs/advisor/readme.md": {
-            "sha256": "c505065f293abf7903e7effba845c5d3bbdc90a3612c3af2942a9eae68a7080e",
+            "sha256": "427418c18ba3a384c88edfcf67748a6bd3b4cc337f5673b4986624c940422044",
             "source": "advisor/README.md",
             "source_commit": null
         },
@@ -238,7 +238,7 @@
             "source_commit": null
         },
         "ownership.json": {
-            "sha256": "e89e9528e44fc511c413a9d9b4088860306a4ce925e1b6aeea185f852c3ddebc",
+            "sha256": "0ea31976d4ae717472ed3df0ebace2488fa81ae2633baa74f758dd58c5d78570",
             "source": "generator/ownership.json",
             "source_commit": null
         },
@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "c5f7f903aac833bd059a3fd00c9c00b9a6abe47853d599f587eaf796cfbeed8e",
+            "sha256": "c478cd4932bf462bdf5deff0a55c8785a1f4ac13492fcad026506d3322d5ed5d",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },

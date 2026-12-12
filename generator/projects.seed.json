@@ -119,6 +119,15 @@
             "next_step": "Start at https://peregrine.apps.wayne.edu/ (install and docs). The repository is private on git.wayne.edu: ask the stack's maintainers for access, then install it with Composer and render your Markdown."
         },
         {
+            "id": "citrus",
+            "name": "Citrus",
+            "kind": "deployment manager",
+            "tagline": "deploys AppWorx job files",
+            "private": true,
+            "role": "Deploys AppWorx (Automic) job files from GitLab to the test and production folders on the job server: manual or webhook-triggered deploys, a promotion gate (production needs a good test deploy of the same ref), automatic rollback, managed configuration files with version history and a run-by-run audit trail. A Laravel app (Inertia and Vue on WayneUI) that signs in through SESAME; it puts files in place and runs nothing on the server afterwards. The repository is private to the stack, so ADVISOR carries its name and purpose only.",
+            "next_step": "Open a deployment in Citrus: pick the GitLab project and ref, deploy to test first, then promote to production. The repository is private on git.wayne.edu and its front page is not served yet: ask the stack's maintainers for access or a walkthrough."
+        },
+        {
             "id": "advisor",
             "name": "ADVISOR",
             "kind": "MCP server",

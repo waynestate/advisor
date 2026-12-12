@@ -124,9 +124,9 @@ final class PartsTableTest extends TestCase
         $seed = Json::decodeFile(dirname(__DIR__, 2) . '/generator/projects.seed.json');
         $projects = $seed['projects'] ?? [];
 
-        $this->assertCount(16, $projects, 'The seed should list the sixteen stack parts.');
+        $this->assertCount(17, $projects, 'The seed should list the seventeen stack parts.');
         $this->assertSame(
-            ['wayne-ui', 'creed', 'proctor', 'sesame', 'helmet', 'sourdough', 'preflight', 'pinstripe', 'booster', 'rollcall', 'drawbridge', 'squire', 'parity', 'peregrine', 'advisor', 'weld'],
+            ['wayne-ui', 'creed', 'proctor', 'sesame', 'helmet', 'sourdough', 'preflight', 'pinstripe', 'booster', 'rollcall', 'drawbridge', 'squire', 'parity', 'peregrine', 'citrus', 'advisor', 'weld'],
             array_column($projects, 'id'),
         );
         foreach ($projects as $project) {

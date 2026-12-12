@@ -12,6 +12,8 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Added: Citrus joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with an ownership row for AppWorx job file deployment, its mark in the cast strip and the front page, and seventeen parts in the tests. Its front page is not served yet, so the entry names no site; a move of its repository to enterprise-apps would change the address its README cast tile links to.
+
 ## \[1.0.3\] - 2026-12-11 [#](https://advisor.apps.wayne.edu/docs/changelog.html#1-0-3-2026-12-11)
 
 - Changed: content resync from every stack repo's main (Booster, DRAWBRIDGE, Parity, Sourdough 1.2.3, Squire 0.13.4, WELD 0.5.0 READMEs and best practices). PEREGRINE stays the private entry it is: name and one line, no docs bundled.

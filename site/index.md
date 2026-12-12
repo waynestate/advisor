@@ -269,6 +269,7 @@ ADVISOR answers from a bundled copy of what these projects publish. Here is who 
 - [Squire](https://squire.apps.wayne.edu/)the deploy kit
 - [Parity](https://parity.apps.wayne.edu/)Citadel on your computer
 - ![PEREGRINE logo: a green P with a falcon's head in its counter](https://advisor.apps.wayne.edu/assets/marks/peregrine.png)[PEREGRINE](https://peregrine.apps.wayne.edu/)Markdown to accessible PDF
+- ![Citrus logo: a sliced lime on a green tile](https://advisor.apps.wayne.edu/assets/marks/citrus.png)CitrusDeploys AppWorx job files
 
 Here be roadmaps
 

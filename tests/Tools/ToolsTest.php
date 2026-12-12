@@ -139,6 +139,42 @@ final class ToolsTest extends TestCase
         }
     }
 
+    public function testListProjectsIncludesCitrusAsPrivate(): void
+    {
+        $data = $this->data($this->call(Boot::core(), 'list_projects'));
+        $projects = array_column($data['projects'], null, 'id');
+        $ids = array_column($data['projects'], 'id');
+
+        $this->assertArrayHasKey('citrus', $projects);
+        $citrus = $projects['citrus'];
+        $this->assertSame('Citrus', $citrus['name']);
+        $this->assertSame('built', $citrus['state']);
+        $this->assertNull($citrus['package'], 'A private project names no package on a public surface.');
+        $this->assertNull($citrus['version']);
+        $this->assertSame([], $citrus['docs'], 'Nothing of a private project is bundled.');
+        $this->assertTrue($citrus['private'] ?? false);
+        $this->assertStringContainsString('AppWorx', $citrus['role']);
+        $this->assertSame(array_search('peregrine', $ids, true) + 1, array_search('citrus', $ids, true));
+    }
+
+    public function testReadProjectDocsRefusesCitrusDocs(): void
+    {
+        $outcome = $this->call(Boot::core(), 'read_project_docs', ['project' => 'citrus', 'doc' => 'readme']);
+
+        $this->assertTrue($outcome->isError);
+        $this->assertStringContainsString('private to the stack', $outcome->text);
+    }
+
+    public function testOwnerOfJobFileDeploymentIsCitrus(): void
+    {
+        foreach (['who owns AppWorx deployment?', 'Citrus', 'deploy Automic job files'] as $question) {
+            $data = $this->data($this->call(Boot::core(), 'owner_of', ['topic' => $question]));
+
+            $this->assertNotEmpty($data['matches'], $question);
+            $this->assertSame('Citrus', $data['matches'][0]['owner'], $question);
+        }
+    }
+
     public function testReadProjectDocsPagesLongDocuments(): void
     {
         $booted = Boot::core(['ADVISOR_MAX_CHARS' => '1000']);

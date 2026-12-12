@@ -223,15 +223,29 @@
             "private": true
         },
         {
+            "id": "citrus",
+            "name": "Citrus",
+            "kind": "deployment manager",
+            "tagline": "deploys AppWorx job files",
+            "role": "Deploys AppWorx (Automic) job files from GitLab to the test and production folders on the job server: manual or webhook-triggered deploys, a promotion gate (production needs a good test deploy of the same ref), automatic rollback, managed configuration files with version history and a run-by-run audit trail. A Laravel app (Inertia and Vue on WayneUI) that signs in through SESAME; it puts files in place and runs nothing on the server afterwards. The repository is private to the stack, so ADVISOR carries its name and purpose only.",
+            "state": "built",
+            "package": null,
+            "version": null,
+            "php": null,
+            "next_step": "Open a deployment in Citrus: pick the GitLab project and ref, deploy to test first, then promote to production. The repository is private on git.wayne.edu and its front page is not served yet: ask the stack's maintainers for access or a walkthrough.",
+            "docs": [],
+            "private": true
+        },
+        {
             "id": "advisor",
             "name": "ADVISOR",
             "kind": "MCP server",
             "tagline": "MCP server",
             "role": "This server: orients a developer and gives their coding agent read-only tools into the stack. It sits beside Laravel Boost and does not replace it.",
-            "state": "built",
-            "package": "waynestate/advisor",
-            "version": "1.0.2",
-            "php": "^8.3",
+            "state": "proposed",
+            "package": null,
+            "version": null,
+            "php": null,
             "next_step": "Run `advisor install` to wire your agent, then start with list_projects.",
             "docs": [
                 "readme",

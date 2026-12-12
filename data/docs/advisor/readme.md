@@ -58,6 +58,7 @@ that talks to your coding agent.
 | **Squire** | deploy kit |
 | **Parity** | Citadel on your computer |
 | **PEREGRINE** | Markdown to accessible PDF |
+| **Citrus** | deploys AppWorx job files |
 | **ADVISOR** | MCP server |
 | **WELD** | the Laravel starter app |
 

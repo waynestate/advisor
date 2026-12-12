@@ -67,7 +67,7 @@ Beyond a project's README and best practices, a seed may bundle further files un
 path in the project); each lands in `data/docs/<id>/<slug>.md` and in the project's docs list, and a missing file is
 skipped, not an error. WayneUI's entry bundles its MIGRATING.md as the `migrating` doc.
 
-A seed entry with `"private": true` is a private stack project (PEREGRINE today): the generator reads nothing from its
+A seed entry with `"private": true` is a private stack project (PEREGRINE and Citrus today): the generator reads nothing from its
 folder and bundles no docs for it (border class C11), so the public bundle carries its name and one-line purpose only.
 Its entry in `data/projects.json` is built, with no package, version or PHP floor, and carries `"private": true`.
 

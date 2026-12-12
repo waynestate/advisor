@@ -325,7 +325,7 @@
       keys: ["projects", "stack", "parts", "list", "what's in", "what is in", "starter", "sourdough"],
       steps: function () { return [{ tool: "list_projects" }]; },
       dest: "wayne-ui", detail: "first on the list, always",
-      answer: function () { return { text: "Sixteen projects, WayneUI first, each with its role, its package and its state. All sixteen are built. The newest, PEREGRINE, keeps its repository private to the stack, so the list carries its name and purpose only.", src: "Source: ADVISOR's data/projects.json." }; }
+      answer: function () { return { text: "Seventeen projects, WayneUI first, each with its role, its package and its state. All seventeen are built. PEREGRINE and Citrus, the newest, keep their repositories private to the stack, so the list carries their names and purposes only.", src: "Source: ADVISOR's data/projects.json." }; }
     },
     start: {
       keys: ["new", "start", "begin", "orient", "where", "help", "first", "onboard", "onboarding", "hello"],

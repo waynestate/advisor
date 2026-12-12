@@ -30,7 +30,7 @@ final class StackPartsCommandTest extends TestCase
         $this->assertStringContainsString("| **WayneUI** | interface (project 0) |", $display);
         $this->assertStringContainsString("| **WELD** | the Laravel starter app |", $display);
         $this->assertStringContainsString("| **Parity** | Citadel on your computer |", $display);
-        $this->assertSame(18, substr_count($display, "\n"), 'The table is a header, a separator and sixteen rows.');
+        $this->assertSame(19, substr_count($display, "\n"), 'The table is a header, a separator and seventeen rows.');
     }
 
     public function testWriteUpdatesTheBlockAndCheckPassesAfter(): void

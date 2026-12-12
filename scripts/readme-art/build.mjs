@@ -98,6 +98,7 @@ const CAST = [
   "squire",
   "parity",
   "peregrine",
+  "citrus",
   "preflight",
   "pinstripe",
   "booster",

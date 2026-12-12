@@ -236,6 +236,20 @@
             "decision": "PEREGRINE is a stack project, private for now (stack decision, 2026-12-09)"
         },
         {
+            "topic": "job file deployment",
+            "aliases": [
+                "Citrus",
+                "AppWorx",
+                "Automic",
+                "deploy job files",
+                "Automic job files"
+            ],
+            "owner": "Citrus",
+            "role": "deploys AppWorx (Automic) job files from GitLab to the test and production folders",
+            "also": [],
+            "decision": "Citrus is a stack project that deploys AppWorx job files; private to the stack for now"
+        },
+        {
             "topic": "fleet census",
             "aliases": [
                 "what runs where"
