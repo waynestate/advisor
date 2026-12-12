@@ -194,7 +194,20 @@ function readRoutes() {
   for (const m of js.matchAll(placeRe)) {
     places[m[1]] = { name: m[2], alias: m[3], x: +m[4], y: +m[5], label: m[6] };
   }
-  if (Object.keys(places).length !== 14) fail(`expected 14 places in advisor.js, read ${Object.keys(places).length}`);
+  // How many places to expect comes from the same two sources, never a typed
+  // number: every entry in the page's PLACES block must have been read (a line
+  // the pattern above misses fails here), and every project in
+  // data/projects.json but ADVISOR (the hub, not a place) must have its place.
+  const placesBlock = js.match(/var PLACES = \{\n([\s\S]*?)\n\s*\};/);
+  if (!placesBlock) fail("advisor.js: cannot find the PLACES block");
+  const entries = placesBlock[1].split("\n").filter((l) => /^\s*"?[a-z-]+"?:\s*\{/.test(l)).length;
+  const got = Object.keys(places).length;
+  if (got !== entries) fail(`advisor.js has ${entries} places in PLACES, read ${got}`);
+  const projectIds = JSON.parse(read("data", "projects.json")).projects.map((p) => p.id).filter((id) => id !== "advisor");
+  const unplaced = projectIds.filter((id) => !places[id]);
+  const unknown = Object.keys(places).filter((id) => !projectIds.includes(id));
+  if (unplaced.length) fail(`no place on the map for ${unplaced.join(", ")} (data/projects.json lists ${projectIds.length} places)`);
+  if (unknown.length) fail(`places on the map that data/projects.json does not list: ${unknown.join(", ")}`);
   const start = js.match(/var START = \{ x: (\d+), y: (\d+) \}/);
   const hub = js.match(/var HUB = \{ x: (\d+), y: (\d+) \}/);
   if (!start || !hub) fail("advisor.js: cannot read START or HUB");
@@ -287,7 +300,7 @@ const LAYOUT = {
     labels: [
       { dx: -22, dy: 56, side: "r" },
       { dx: -2, dy: 74, side: "r" },
-      { dx: -12, dy: 62, side: "r" },
+      { dx: -30, dy: 56, side: "r" }, // clear of PEREGRINE's name below it
       { dx: -28, dy: 16, side: "l" },
     ],
   },
@@ -421,7 +434,9 @@ function buildRouteSvg({ places, start, hub, routes, html }) {
     const lay = LAYOUT[r.id];
     const dest = places[r.dest];
     const [t0, dur] = TIMING[r.id];
-    const bend = { x: 360, y: 540 };
+    // The first leg bends where the page bends it, so it passes north of the
+    // Greenhouse (Citrus) instead of straight through the glass.
+    const bend = { x: 305, y: 432 };
     const leg1 = `M${start.x} ${start.y} Q${bend.x} ${bend.y} ${hub.x} ${hub.y}`;
     const leg2 = `M${hub.x} ${hub.y} Q${lay.ctrl.x} ${lay.ctrl.y} ${dest.x} ${dest.y}`;
     // The whole route as one path, so the dots keep an even rhythm and the

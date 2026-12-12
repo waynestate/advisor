@@ -12,6 +12,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 ## [Unreleased]
 
 - Added: Citrus joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with an ownership row for AppWorx job file deployment, its mark in the cast strip and the front page, and seventeen parts in the tests. Its front page is not served yet, so the entry names no site; a move of its repository to enterprise-apps would change the address its README cast tile links to.
+- Site: Citrus has its place on the front page's map: the Greenhouse, by Office Hours Pond, in the one quiet corner no route crosses (in Michigan a lime only ripens under glass). Its neighborhood card says "deploys AppWorx job files" in lower case like its neighbors, and the seventeenth card sits in the middle of the last row instead of alone at its left end.
+- Site: a neighborhood card with no link (ADVISOR itself, and Citrus until it has a site) no longer lifts or lights its border on hover, so it no longer promises a click that goes nowhere. Link cards are unchanged.
+- Fixed: on the front page's map, a route's numbered controls and their tool tags no longer land on a place's symbol or name, or on the advising office's nameplate (the security headers route hid `list_stack_rules` under it, and the fleet and gateway routes sat on ROLLCALL). Each control now slides along its route, swaps sides or turns its tag the other way until it reads clear.
+- Changed: the README art kit reads how many places to expect from the page's own `PLACES` block and `data/projects.json` (every project but ADVISOR needs a place) instead of a typed 14, which had drifted. The route map (`docs/readme/route.svg`) is redrawn with PEREGRINE and Citrus as quiet places, its first leg bends where the page bends it, and the `run_proctor_check` plate moves off PEREGRINE's name. Since the art kit runs by hand, a new test (`tests/Site/MapPlacesTest.php`) checks the same in CI, plus one neighborhood card per project.
 
 ## [1.0.3] - 2026-12-11
 

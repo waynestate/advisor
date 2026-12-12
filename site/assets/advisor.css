@@ -814,14 +814,19 @@ code, pre { font-family: var(--wsu-font-family-mono); }
   background: linear-gradient(-45deg, transparent 45%, var(--adv-maroon) 45% 58%, transparent 58%);
 }
 
-/* Sixteen neighbors: four across on a desktop and a tablet (four even rows), two on a phone
-   (eight), so no row ends with a lone house. Five or three across would strand the sixteenth.
-   The phone rule still centers an odd one out, should the street ever grow to seventeen. */
+/* Seventeen neighbors: four across on a desktop and a tablet, two on a phone. Seventeen divides
+   by nothing, so the last house never sits alone at the left end of its row: four across it
+   takes the middle of the street (the two center columns, one card wide), and on a phone the
+   rule below does the same. Fresh limes go front and center anyway. */
 .hood {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--wsu-space-4);
   margin: 0; padding: 0; list-style: none;
+}
+.hood__item:last-child:nth-child(4n + 1) {
+  grid-column: 2 / span 2; justify-self: center;
+  width: calc(50% - var(--wsu-space-4) / 2);
 }
 .hood__item {
   display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -832,7 +837,10 @@ code, pre { font-family: var(--wsu-font-family-mono); }
   border: 1.5px solid var(--adv-line);
   transition: translate 0.35s var(--adv-ease-spring), border-color 0.25s, box-shadow 0.25s;
 }
-.hood__item:hover { translate: 0 -5px; border-color: var(--adv-green); box-shadow: var(--adv-shadow); }
+/* Only a card that goes somewhere lifts on hover. A card with no link (ADVISOR,
+   which is this page, and Citrus, which has no site yet) stays put: a lift would
+   promise a click that leads nowhere. */
+.hood__item:has(.part-link):hover { translate: 0 -5px; border-color: var(--adv-green); box-shadow: var(--adv-shadow); }
 .hood__mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; }
 .hood__mark img { width: 56px; height: 56px; display: block; }
 .hood__mark--tile { background: var(--adv-green); }
@@ -843,9 +851,8 @@ code, pre { font-family: var(--wsu-font-family-mono); }
 .hood__item--here .hood__role { color: var(--adv-maroon); font-weight: 600; }
 .hood__item--planned { border-style: dashed; background: transparent; }
 .hood__item--planned .hood__mark img { opacity: 0.6; }
-/* In development: no link yet, so no hover lift; the dashed edge says it is still being built. */
+/* In development: no link yet (so no hover lift, as above); the dashed edge says it is still being built. */
 .hood__item--dev { border-style: dashed; border-color: rgba(12, 84, 73, 0.45); }
-.hood__item--dev:hover { translate: none; border-color: rgba(12, 84, 73, 0.45); box-shadow: none; }
 .hood__status {
   display: inline-block; margin-top: 0.15rem; padding: 0.05rem 0.5rem; border-radius: 999px;
   background: var(--adv-green-deep); color: var(--adv-gold);

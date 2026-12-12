@@ -78,11 +78,15 @@
 
   // Positions are in the map's own units (viewBox 1200 x 700). Every place is
   // a stack project from ADVISOR's data/projects.json, and all sixteen are
-  // built (ADVISOR is the hub, not a place). PEREGRINE, the newest, keeps its
-  // repository private to the stack, so its place has a name and an alias
-  // only. It lives at the University Press,
-  // out on the east edge of campus, where a falcon has a clear line of sight
-  // and every route to it arrives without crossing anyone else's lettering.
+  // built (ADVISOR is the hub, not a place; the README art kit fails if a
+  // project has no place here). PEREGRINE keeps its repository private to the
+  // stack, so its place has a name and an alias only. It lives at the
+  // University Press, out on the east edge of campus, where a falcon has a
+  // clear line of sight and every route to it arrives without crossing anyone
+  // else's lettering. Citrus, the newest and private too, grows in the
+  // Greenhouse by Office Hours Pond: no question routes to it yet, so it sits
+  // in the one quiet corner no route crosses (the east is all routes), and in
+  // Michigan a lime only ripens under glass anyway.
   var START = { x: 110, y: 612 };
   var HUB = { x: 560, y: 360 };
   var PLACES = {
@@ -100,7 +104,8 @@
     drawbridge:  { name: "DRAWBRIDGE", alias: "Castle Gate",      x: 120,  y: 470, label: "r", mark: "assets/marks/drawbridge.png" },
     squire:      { name: "SQUIRE",     alias: "The Stables",      x: 1120, y: 580, label: "b", mark: "assets/marks/squire.png" },
     parity:      { name: "Parity",     alias: "Reflecting Pool",  x: 120,  y: 150, label: "r", mark: "assets/marks/parity.png" },
-    peregrine:   { name: "PEREGRINE",  alias: "University Press", x: 1120, y: 320, label: "b", mark: "assets/marks/peregrine.png" }
+    peregrine:   { name: "PEREGRINE",  alias: "University Press", x: 1120, y: 320, label: "b", mark: "assets/marks/peregrine.png" },
+    citrus:      { name: "Citrus",     alias: "The Greenhouse",   x: 385,  y: 486, label: "b", mark: "assets/marks/citrus.png" }
   };
   // What the route card says after the name of a place that is not open yet.
   function statusOf(p) { return p.planned ? "planned" : p.dev ? "in development" : ""; }
@@ -380,13 +385,90 @@
     return "M" + s.x.toFixed(1) + " " + s.y.toFixed(1) + " Q" + c.x.toFixed(1) + " " + c.y.toFixed(1) + " " + e.x.toFixed(1) + " " + e.y.toFixed(1);
   }
 
-  function controlsAlong(dest, n) {
-    var pts = [];
+  // What a control must not land on: every place's symbol and lettering, the
+  // advising office and its nameplate, and the start. Lettering is measured as
+  // drawn, so at phone width (where it steps aside) only the symbols count.
+  function obstacles(k) {
+    var rings = [], boxes = [];
+    function box(node, ox, oy) {
+      try {
+        var b = node.getBBox();
+        if (b.width) boxes.push({ x: ox + b.x - 4, y: oy + b.y - 3, w: b.width + 8, h: b.height + 6 });
+      } catch (e) { /* hidden: nothing to avoid */ }
+    }
+    placesLayer.querySelectorAll(".place").forEach(function (g) {
+      var p = PLACES[g.getAttribute("data-place")];
+      rings.push({ x: p.x, y: p.y, r: 34 * (k > 1 ? 1.55 : 1) });
+      g.querySelectorAll(".place__label text").forEach(function (t) { box(t, p.x, p.y); });
+    });
+    rings.push({ x: HUB.x, y: HUB.y, r: 56 * (k > 1 ? 1.3 : 1) }, { x: START.x, y: START.y, r: 26 * k });
+    if (hubNode) hubNode.querySelectorAll(".hub__label text").forEach(function (t) { box(t, HUB.x, HUB.y); });
+    var sl = placesLayer.querySelector(".start__label");
+    if (sl) box(sl, START.x, START.y);
+    return { rings: rings, boxes: boxes };
+  }
+
+  // How far two shapes overlap, in map units (0 when they are clear).
+  function boxOverlap(a, b) {
+    return Math.max(0, Math.min(Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)));
+  }
+  function ringIntoBox(c, r, b) {
+    var dx = Math.max(b.x - c.x, 0, c.x - (b.x + b.w)), dy = Math.max(b.y - c.y, 0, c.y - (b.y + b.h));
+    return Math.max(0, r - Math.hypot(dx, dy));
+  }
+
+  // Control points between the office and the destination, each with its tag.
+  // The first try is the even spacing with a gentle zigzag; when a control or
+  // its tag would sit on someone's symbol or lettering, it slides along the
+  // route, swaps sides or turns its tag the other way until it reads clear.
+  // Where nothing is fully clear (a place sitting right on the line), it takes
+  // the spot with the least overlap, a symbol on a symbol counting worst.
+  function controlsAlong(dest, names, k) {
+    var n = names.length, pts = [];
     var dx = dest.x - HUB.x, dy = dest.y - HUB.y;
+    var obs = obstacles(k);
+    var cr = 19 * (k > 1 ? 1.7 : 1);
+    var tags = k === 1; // tags step aside at phone width
+    var SHIFTS = [0, 0.05, -0.05, 0.1, -0.1, 0.15, -0.15];
+    var lastT = 0;
     for (var i = 0; i < n; i++) {
-      var t = (i + 1) / (n + 1);
-      var off = (i % 2 === 0 ? 1 : -1) * 0.11;
-      pts.push({ x: HUB.x + dx * t - dy * off, y: HUB.y + dy * t + dx * off });
+      var base = (i + 1) / (n + 1);
+      var off0 = (i % 2 === 0 ? 1 : -1) * 0.11;
+      var w = names[i].length * 8.6 + 18;
+      var best = null;
+      for (var s = 0; s < SHIFTS.length && !(best && best.cost === 0); s++) {
+        var t = base + SHIFTS[s];
+        if (t <= lastT + 0.08 || t >= 0.9) continue;
+        [off0, -off0, off0 / 2, -off0 / 2].forEach(function (off) {
+          var c = { x: HUB.x + dx * t - dy * off, y: HUB.y + dy * t + dx * off };
+          [false, true].forEach(function (left) {
+            if (best && best.cost === 0) return;
+            var tb = { x: left ? c.x - 26 - w : c.x + 26, y: c.y - 14, w: w, h: 28 };
+            var cost = 0;
+            if (c.x < cr + 4 || c.x > 1196 - cr || c.y < cr + 4 || c.y > 696 - cr) cost += 500;
+            if (tags && (tb.x < 10 || tb.x + tb.w > 1190)) cost += 500;
+            obs.rings.forEach(function (o) {
+              cost += 3 * Math.max(0, o.r + cr - Math.hypot(o.x - c.x, o.y - c.y));
+              if (tags) cost += ringIntoBox(o, o.r - 2, tb);
+            });
+            obs.boxes.forEach(function (b) {
+              cost += 2 * ringIntoBox(c, cr, b);
+              if (tags) cost += boxOverlap(tb, b);
+            });
+            pts.forEach(function (p) {
+              cost += 3 * Math.max(0, cr * 2 + 4 - Math.hypot(p.x - c.x, p.y - c.y));
+              if (tags) cost += boxOverlap(tb, p.tagBox) + ringIntoBox(c, cr, p.tagBox);
+            });
+            if (!best || cost < best.cost) best = { x: c.x, y: c.y, t: t, left: left, tagBox: tb, cost: cost };
+          });
+        });
+      }
+      if (!best) {
+        var cb = { x: HUB.x + dx * base - dy * off0, y: HUB.y + dy * base + dx * off0 };
+        best = { x: cb.x, y: cb.y, t: base, left: cb.x + 26 + w > 1190, tagBox: { x: 0, y: 0, w: 0, h: 0 }, cost: 0 };
+      }
+      lastT = best.t;
+      pts.push(best);
     }
     return pts;
   }
@@ -412,9 +494,9 @@
       var defs = map.querySelector("defs");
       defs.querySelectorAll(".route-mask-def").forEach(function (n) { n.remove(); });
 
-      var ctrls = controlsAlong(destP, steps.length);
       // Symbols are drawn larger at phone width, so the gaps grow with them.
       var k = narrow && narrow.matches ? 1.6 : 1;
+      var ctrls = controlsAlong(destP, steps.map(function (st) { return st.tool || st.prompt; }), k);
       var nodes = [{ p: START, r: 30 * k }, { p: HUB, r: 58 * k }];
       ctrls.forEach(function (c) { nodes.push({ p: c, r: 24 * k }); });
       nodes.push({ p: destP, r: 46 * k });
@@ -442,8 +524,7 @@
         var name = steps[k].tool || steps[k].prompt;
         var tag = svgEl("g", { "class": "ctrl__tag" }, g);
         var w = name.length * 8.6 + 18;
-        var left = c.x + 26 + w > 1190;
-        var tx = left ? -26 - w : 26;
+        var tx = c.left ? -26 - w : 26;
         svgEl("rect", { x: tx, y: -14, width: w, height: 28, rx: 14 }, tag);
         svgEl("text", { x: tx + 9, y: 1 }, tag).textContent = name;
         if (motion) tag.style.display = "none";

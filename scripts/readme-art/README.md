@@ -32,7 +32,10 @@ same outputs.
   `site/assets/advisor.js` and `site/index.html`, then checked: every tool
   against `src/Tools`, every prompt against `src/Module/CoreModule.php`, every
   handbook chapter against `data/handbook`, every project against
-  `data/projects.json`. If the map and the source disagree, the build fails.
+  `data/projects.json`. The number of places is never typed in: every entry in
+  the page's `PLACES` block must be read, and every project in
+  `data/projects.json` except ADVISOR (the hub) must have its place. If the map
+  and the source disagree, the build fails.
   Pure SVG and CSS, no script. Under `prefers-reduced-motion` it is the
   finished map, standing still.
 - `docs/readme/gallery.jpg`: three phone crops from `site/screenshots/sections/`.
