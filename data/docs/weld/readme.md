@@ -28,7 +28,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 - PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-11): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.5, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.2, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-12): CREED 0.1.15, PROCTOR 1.1.0, Preflight 0.15.0, SESAME 0.11.2, HELMET 1.6.0, Squire 0.13.6, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.3, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
@@ -112,7 +112,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-The `advisor install` line writes `.mcp.json`, the MCP config that points Claude Code at ADVISOR's server; the file is git-ignored, because a committed `.mcp.json` would run a program on whoever opens the project. Set `ADVISOR_ENABLED=1` in `.env` to switch the advisor on. No PHP on your host PATH? Run the same line in the app container, `docker compose run --rm app php vendor/bin/advisor install --client=claude --write`, as [Run it locally](#run-it-locally) does with the other installs; see ADVISOR's README for the details.
+The `advisor install` line writes `.mcp.json`, the MCP config that points Claude Code at ADVISOR's server; the file is git-ignored, because a committed `.mcp.json` would run a program on whoever opens the project. Because WELD has a `compose.yaml`, ADVISOR writes the Docker form: Claude Code starts the server with `docker compose run --rm -T -e ADVISOR_ENABLED=1 app php vendor/bin/advisor mcp`, inside the app service's Composer image, so your computer needs no PHP of its own (with PHP 8.3 or later on your PATH, `--runner=php` writes the host form instead; `--force` replaces an entry already written). Either form sets `ADVISOR_ENABLED=1` for the server. No PHP on your host PATH to run the install line either? Run it in the app container, `docker compose run --rm app php vendor/bin/advisor install --client=claude --write`, as [Run it locally](#run-it-locally) does with the other installs; it writes the same Docker form. See ADVISOR's README for the details.
 
 Laravel Boost is in `require-dev` too: run `php artisan boost:install` once per checkout to wire it into your agent. It writes `CLAUDE.md`, `AGENTS.md`, `boost.json` and the agent's skills, all git-ignored, and folds in the committed team guidance from `.ai/guidelines/` and `.ai/rules/`. `composer update` refreshes it through `composer boost-update`. Boost knows Laravel, ADVISOR knows the stack, and neither reaches production: the `no-dev-install` CI job fails if a `--no-dev` install brings Boost along. Its MCP server runs queries, so keep the development `.env` on a local database.
 

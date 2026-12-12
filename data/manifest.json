@@ -18,7 +18,7 @@
             "source_commit": null
         },
         "docs/booster/readme.md": {
-            "sha256": "f55614651880211c1dbcab8ef8b0c81be3b7a4634d8e4f8613c104c918ade989",
+            "sha256": "fc7224a5c29c7fcaaf5101ff385f0ec3432609993a648a6c3a28db8b30c427a2",
             "source": "booster/README.md",
             "source_commit": null
         },
@@ -53,7 +53,7 @@
             "source_commit": null
         },
         "docs/parity/readme.md": {
-            "sha256": "d2c313aa71e501d1553c612f491fa5ce6e212b38a68609ca7dc756d194e3ec06",
+            "sha256": "d88515c9aafd893a73a34fc63fc9b808c2beebf9c5afc1ad908831c159ee550c",
             "source": "parity/README.md",
             "source_commit": null
         },
@@ -93,7 +93,7 @@
             "source_commit": null
         },
         "docs/rollcall/readme.md": {
-            "sha256": "e76ba0d8329b3b4806d5e8a50974bc137d154837decdb320968e6d95d7c14079",
+            "sha256": "6c80ad1ec584618d47fa023cff77d5f60d1c373ee186567ca48181832c6121ba",
             "source": "rollcall/README.md",
             "source_commit": null
         },
@@ -123,7 +123,7 @@
             "source_commit": null
         },
         "docs/squire/readme.md": {
-            "sha256": "061f9c9df43e7aebf40f716c114eecf5682c4ac46fc09aa781b557bf89707a46",
+            "sha256": "ded86414f3e037e179856be8da22286d302d29e51682c179016fe35daf802290",
             "source": "squire/README.md",
             "source_commit": null
         },
@@ -148,7 +148,7 @@
             "source_commit": null
         },
         "docs/weld/readme.md": {
-            "sha256": "f65b4788ba69d83db822ea2f8c113572e3b666ff64e461aa6309966b0fe4532e",
+            "sha256": "285e5702efef1cfc5d528c3f1c828bad36e64509f63f65f668a6ad271d947f2c",
             "source": "weld/README.md",
             "source_commit": null
         },
@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "d36eb757cbe703a66386deee06e184f1ca0c125bafa77cc6a9530bfd19607448",
+            "sha256": "865daf59f260e220380ff78f5e5850541db8bee78a6d6904b7331ff038e399fd",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },

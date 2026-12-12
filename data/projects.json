@@ -57,7 +57,7 @@
             "role": "Protocol-neutral sign-in: drivers for CAS, a signed gateway assertion, OpenID Connect (Entra sign-in) and OAuth2 bearer tokens (SAML is planned). It returns a verified identity and leaves the session to the app.",
             "state": "built",
             "package": "waynestate/sesame",
-            "version": "0.11.1",
+            "version": "0.11.2",
             "php": "^8.3",
             "next_step": "Pick the driver your platform supports and read its README before wiring routes.",
             "docs": [
@@ -137,7 +137,7 @@
             "role": "The upgrade tool: Rector recipes and checks that move an app one PHP or Laravel version at a time.",
             "state": "built",
             "package": "waynestate/booster",
-            "version": "1.23.0",
+            "version": "1.24.1",
             "php": "^8.3",
             "next_step": "Plan one hop at a time with `upgrade_path`, and read its README for the Rector recipes.",
             "docs": [
@@ -153,7 +153,7 @@
             "role": "The fleet census: PHP, image, framework and PROCTOR result for every app, and the end-of-life burn-down.",
             "state": "built",
             "package": "waynestate/rollcall",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "php": "^8.3",
             "next_step": "Owners check their app's row; a missing row means the app is not registered.",
             "docs": [
@@ -185,7 +185,7 @@
             "role": "The Citadel kit: build.sh, deployments/, the app-side release script, the health check, the portable image and upstream merge requests. Platform-specific deploy code lives here and nowhere else. Its old local parity kit left in 0.12.0; Parity runs apps locally.",
             "state": "built",
             "package": "waynestate/squire",
-            "version": "0.13.5",
+            "version": "0.13.6",
             "php": "^8.3",
             "next_step": "Use its release script for Citadel deploys; other platforms use their own targets. To run the app like Citadel on your own computer, use Parity.",
             "docs": [
@@ -201,7 +201,7 @@
             "role": "Runs Citadel on your own computer: Citadel's own PHP image, Citadel's proxy and MySQL 5.6, for any app, with or without Squire. One Go command line for Windows, macOS and Linux (an optional desktop app follows), on Docker or Podman, with Podman recommended. Commands: check, init, up, down, status, logs, shell, image and test. It is the stack's local-development answer and replaced Squire's parity kit, which left Squire in 0.12.0.",
             "state": "built",
             "package": null,
-            "version": "1.0.2",
+            "version": "1.0.3",
             "php": null,
             "next_step": "Install the latest release (Windows, macOS and Linux archives) from https://parity.apps.wayne.edu/, then in the app's folder run `parity check`, `parity init` (skip it when the app already commits `parity.json`), `parity image get` and `parity up`. An app that still holds Squire's old parity kit: `parity init --from-squire`.",
             "docs": [

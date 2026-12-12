@@ -104,12 +104,12 @@ drops the hint). Download the installer, read it, then run it with your flags:
 ```powershell
 Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
 Get-Content install.ps1
-.\install.ps1 -Version 1.0.2 -InstallDir C:\tools\parity -NoPath
+.\install.ps1 -Version 1.0.3 -InstallDir C:\tools\parity -NoPath
 ```
 
 ```sh
 curl -fsSLO https://parity.apps.wayne.edu/install.sh
-sh install.sh --version 1.0.2 --dir ~/bin
+sh install.sh --version 1.0.3 --dir ~/bin
 PARITY_NO_PATH=1 sh install.sh
 ```
 
@@ -138,7 +138,7 @@ Colima, Docker Engine); Parity just stops suggesting them. Either way the bubble
 |---|---|
 | Windows | `winget install --id RedHat.Podman-Desktop -e`, then open Podman Desktop and let it set up Podman and its machine (WSL 2) |
 | macOS | `brew install --cask podman-desktop`, then the same |
-| Linux | your distribution's packages: `sudo dnf install podman docker-compose` (Fedora, RHEL) or `sudo apt-get install podman docker-compose-v2` (Ubuntu), then `systemctl --user enable --now podman.socket` |
+| Linux | your distribution's packages: `sudo dnf install podman docker-compose` (Fedora, RHEL), `sudo apt-get install podman docker-compose` (Debian) or `sudo apt-get install podman docker-compose-v2` (Ubuntu), then `systemctl --user enable --now podman.socket` |
 
 - **Which one Parity uses:** the engine that is running. With both running it takes Docker, so an existing Docker
   setup keeps its databases, and `parity check` names the other. `parity engine podman` (or `docker`) saves a
@@ -326,6 +326,14 @@ MySQL, then SESAME's names for `sign_in`), and `cron/` (the cron loop and its ta
 `app.env` beats the app's own `.env`, which Parity never touches; on Citadel the app reads its own configuration file
 instead. The containers are the compose project `parity-<name>`, so two apps never collide (give them different
 ports).
+
+When the app takes packages from git.wayne.edu (a fresh Sourdough app does, with Playbook), `parity up` hands the
+container its sign-in to that host so `composer install` can clone them: git's credential store first, then
+`PARITY_GITLAB_TOKEN`. It crosses as the file `.parity/signin/run/COMPOSER_AUTH`, which the app container mounts at
+`/run/secrets` and Squire's deploy script turns into the `COMPOSER_AUTH` environment variable; it is not an
+environment variable of the container itself, so `docker inspect` never shows it. When no sign-in is found, `up`
+warns and goes on, because the vendor volume may already hold the packages. The file lives on disk only while the
+command runs: Parity removes it when `up` ends, on success or failure, and the empty folder stays.
 
 ### Output
 
