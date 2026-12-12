@@ -248,7 +248,7 @@
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "c478cd4932bf462bdf5deff0a55c8785a1f4ac13492fcad026506d3322d5ed5d",
+            "sha256": "5c3fcbcb5f0375dfc1794c8cbd782e021ea14e1fbb2833176205d6ac2b43177a",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },
