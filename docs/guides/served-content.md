@@ -32,7 +32,7 @@ Beside the generated docs, hand-written guides are kept by hand in `generator/gu
 
 To refresh it, with the stack repos checked out side by side:
 
-```
+```sh
 php vendor/bin/advisor content:generate --sources=/path/to/stack
 php vendor/bin/advisor content:generate --sources=/path/to/stack --check   # exits 1 on drift
 ```

@@ -18,7 +18,7 @@ ADVISOR ships a Laravel adapter on `laravel/mcp`, auto-discovered by the service
 
 Publish the config if you want it in the app:
 
-```
+```sh
 php artisan vendor:publish --tag=advisor-config
 ```
 

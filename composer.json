@@ -32,6 +32,7 @@
         "laravel/pint": "^1.32",
         "league/commonmark": "^2.10",
         "orchestra/testbench": "^11.0",
+        "phiki/phiki": "^2.2",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
         "waynestate/pinstripe": "^0.4"
