@@ -12,6 +12,7 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 5 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Added: Citrus joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with an ownership row for AppWorx job file deployment, its mark in the cast strip and the front page, and seventeen parts in the tests. Its front page is not served yet, so the entry names no site; a move of its repository to enterprise-apps would change the address its README cast tile links to.
 - Site: Citrus has its place on the front page's map: the Greenhouse, by Office Hours Pond, in the one quiet corner no route crosses (in Michigan a lime only ripens under glass). Its neighborhood card says "deploys AppWorx job files" in lower case like its neighbors, and the seventeenth card sits in the middle of the last row instead of alone at its left end.

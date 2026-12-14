@@ -695,6 +695,7 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ### \[Unreleased\] [#](https://advisor.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 5 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Added: Citrus joins the parts list as a private entry (name and one-line purpose only; no docs bundled), with an ownership row for AppWorx job file deployment, its mark in the cast strip and the front page, and seventeen parts in the tests. Its front page is not served yet, so the entry names no site; a move of its repository to enterprise-apps would change the address its README cast tile links to.
 - Site: Citrus has its place on the front page's map: the Greenhouse, by Office Hours Pond, in the one quiet corner no route crosses (in Michigan a lime only ripens under glass). Its neighborhood card says "deploys AppWorx job files" in lower case like its neighbors, and the seventeenth card sits in the middle of the last row instead of alone at its left end.
@@ -1022,7 +1023,7 @@ Development happens on git.wayne.edu, the canonical repository: [enterprise-apps
 
 With only Docker:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 ```
 
@@ -1388,7 +1389,7 @@ Boost knows the framework, ADVISOR knows WSU, so run both. The one place they co
 
 Publish the config if you want it in the app:
 
-```
+```sh
 php artisan vendor:publish --tag=advisor-config
 ```
 
@@ -1611,7 +1612,7 @@ Beside the generated docs, hand-written guides are kept by hand in `generator/gu
 
 To refresh it, with the stack repos checked out side by side:
 
-```
+```sh
 php vendor/bin/advisor content:generate --sources=/path/to/stack
 php vendor/bin/advisor content:generate --sources=/path/to/stack --check   # exits 1 on drift
 ```
@@ -2283,13 +2284,13 @@ Commit 7818dae is the 0.2.0 release. The skipped test is the private half of `Pu
 
 ### The command [#](https://advisor.apps.wayne.edu/docs/reference/proof.html#the-command)
 
-```
+```sh
 composer ci
 ```
 
 No PHP on your machine? Use Docker:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 sh -c "composer install --no-interaction && composer ci"
 ```
 

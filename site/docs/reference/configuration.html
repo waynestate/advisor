@@ -8,8 +8,8 @@
 <meta name="description" content="Every ADVISOR environment variable, its default and its meaning.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=7c917bdfdc">
 <link rel="alternate" type="text/markdown" href="configuration.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -162,10 +162,10 @@
 </table></div>
 <h2 id="example"><span class="docs-heading-tail"><span>Example</span><a class="docs-heading-link" aria-label="Link to this section" href="#example">#</a></span></h2>
 <p>A short example, with placeholder values:</p>
-<pre tabindex="0"><code class="language-bash">ADVISOR_ENABLED=1
-ADVISOR_ENV=local
-ADVISOR_PROJECT_ROOT=/path/to/your/app
-ADVISOR_AUDIT_LOG=/path/to/advisor-audit.log
+<pre tabindex="0"><code class="language-bash"><span class="hl-variable">ADVISOR_ENABLED</span>=<span class="hl-string">1</span>
+<span class="hl-variable">ADVISOR_ENV</span>=<span class="hl-string">local</span>
+<span class="hl-variable">ADVISOR_PROJECT_ROOT</span>=<span class="hl-string">/path/to/your/app</span>
+<span class="hl-variable">ADVISOR_AUDIT_LOG</span>=<span class="hl-string">/path/to/advisor-audit.log</span>
 </code></pre>
 <p><code>advisor install</code> sets <code>ADVISOR_ENABLED</code> in the client config for you.</p>
 <aside class="docs-callout docs-callout--warning" role="note"><p class="docs-callout__label">Warning</p><p>A bad value stops the server with a message on stderr. It does not guess.</p></aside>

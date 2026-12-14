@@ -22,7 +22,7 @@ Boost knows the framework, ADVISOR knows WSU, so run both. The one place they co
 
 Publish the config if you want it in the app:
 
-```
+```sh
 php artisan vendor:publish --tag=advisor-config
 ```
 

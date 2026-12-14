@@ -8,8 +8,8 @@
 <meta name="description" content="How ADVISOR works in a Laravel app.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=7c917bdfdc">
 <link rel="alternate" type="text/markdown" href="laravel.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -46,7 +46,7 @@
 <aside class="docs-callout docs-callout--tip" role="note"><p class="docs-callout__label">Tip</p><p>Boost knows the framework, ADVISOR knows WSU, so run both. The one place they could overlap is rules; see <a href="#boost-s-project-rules-and-creed-s-rules">Boost's project rules and CREED's rules</a>.</p></aside>
 <h2 id="publish-the-config">Publish the <span class="docs-heading-tail"><span>config</span><a class="docs-heading-link" aria-label="Link to this section" href="#publish-the-config">#</a></span></h2>
 <p>Publish the config if you want it in the app:</p>
-<pre tabindex="0"><code>php artisan vendor:publish --tag=advisor-config
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">php</span> artisan vendor:publish <span class="hl-attribute">--tag=advisor-config</span>
 </code></pre>
 <h2 id="settings"><span class="docs-heading-tail"><span>Settings</span><a class="docs-heading-link" aria-label="Link to this section" href="#settings">#</a></span></h2>
 <p>Settings come from the same <code>ADVISOR_*</code> variables, read through <code>config/advisor.php</code>.</p>

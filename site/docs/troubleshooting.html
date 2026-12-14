@@ -8,8 +8,8 @@
 <meta name="description" content="Symptoms, causes and fixes for ADVISOR.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/advisor.css?v=4e6b0b2994">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/advisor.css?v=7c917bdfdc">
 <link rel="alternate" type="text/markdown" href="troubleshooting.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -54,32 +54,32 @@
 </ul>
 <p><strong>Fix.</strong> Run doctor and fix anything it reports as a <code>fail</code>. A <code>fail</code> is something to fix; a <code>warn</code> is something you may not care about.</p>
 <p><strong>Check.</strong></p>
-<pre tabindex="0"><code class="language-bash">php vendor/bin/advisor doctor
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> vendor/bin/advisor doctor
 </code></pre>
 <p>The exit code is <code>0</code> when nothing failed and <code>1</code> when something did; <code>--json</code> prints the findings as JSON.</p>
 <h2 id="the-server-refuses-to-start-because-it-is-not-enabled">The server refuses to start because it is not <span class="docs-heading-tail"><span>enabled</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-server-refuses-to-start-because-it-is-not-enabled">#</a></span></h2>
 <p><strong>Cause.</strong> <code>ADVISOR_ENABLED</code> defaults to off. It must be <code>1</code> or <code>true</code>, or the server refuses to start.</p>
 <p><strong>Fix.</strong> Set <code>ADVISOR_ENABLED=1</code> in the client config's environment. <code>advisor install</code> sets it in the client config.</p>
 <p><strong>Check.</strong></p>
-<pre tabindex="0"><code class="language-bash">php vendor/bin/advisor doctor
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> vendor/bin/advisor doctor
 </code></pre>
 <h2 id="the-server-refuses-to-start-in-production">The server refuses to start in <span class="docs-heading-tail"><span>production</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-server-refuses-to-start-in-production">#</a></span></h2>
 <p><strong>Cause.</strong> <code>ADVISOR_ENV</code> reads <code>APP_ENV</code>, then <code>local</code>. <code>production</code> or <code>prod</code> always refuses to start.</p>
 <p><strong>Fix.</strong> Run ADVISOR in development only. It refuses to start in production by design.</p>
 <p><strong>Check.</strong></p>
-<pre tabindex="0"><code class="language-bash">php vendor/bin/advisor doctor
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> vendor/bin/advisor doctor
 </code></pre>
 <h2 id="a-bad-setting-stops-the-server">A bad setting stops the <span class="docs-heading-tail"><span>server</span><a class="docs-heading-link" aria-label="Link to this section" href="#a-bad-setting-stops-the-server">#</a></span></h2>
 <p><strong>Cause.</strong> A bad value stops the server with a message on stderr. It does not guess.</p>
 <p><strong>Fix.</strong> Read the message on stderr and correct the value. ADVISOR reads the process environment only, never a file.</p>
 <p><strong>Check.</strong></p>
-<pre tabindex="0"><code class="language-bash">php vendor/bin/advisor doctor
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> vendor/bin/advisor doctor
 </code></pre>
 <h2 id="the-server-refuses-to-start-because-a-content-file-fails-its-hash">The server refuses to start because a content file fails its <span class="docs-heading-tail"><span>hash</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-server-refuses-to-start-because-a-content-file-fails-its-hash">#</a></span></h2>
 <p><strong>Cause.</strong> The bundled <code>data/</code> is verified at start-up against <code>data/manifest.json</code> (a SHA-256 for every file). If a file does not match, the server refuses to start rather than serve it.</p>
 <p><strong>Fix.</strong> Regenerate the bundle from the sibling stack repositories with <code>content:generate</code>, then verify it.</p>
 <p><strong>Check.</strong></p>
-<pre tabindex="0"><code class="language-bash">php vendor/bin/advisor content:verify
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">php</span> vendor/bin/advisor content:verify
 </code></pre>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>
 <ul>

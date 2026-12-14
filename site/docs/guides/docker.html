@@ -8,8 +8,8 @@
 <meta name="description" content="How to run ADVISOR with Docker when PHP is not on your PATH.">
 <meta name="docs-version" content="1.0.3">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/advisor.css?v=4e6b0b2994">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/advisor.css?v=7c917bdfdc">
 <link rel="alternate" type="text/markdown" href="docker.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -44,31 +44,31 @@
 <h2 id="point-the-client-at-docker">Point the client at <span class="docs-heading-tail"><span>Docker</span><a class="docs-heading-link" aria-label="Link to this section" href="#point-the-client-at-docker">#</a></span></h2>
 <p>If PHP is not on your PATH, point the client at Docker instead. Run it from the project root, the folder that holds <code>vendor/</code>, with a hand-written <code>.mcp.json</code> like this:</p>
 <pre tabindex="0"><code class="language-json">{
-  &quot;mcpServers&quot;: {
-    &quot;advisor&quot;: {
-      &quot;command&quot;: &quot;docker&quot;,
-      &quot;args&quot;: [
-        &quot;run&quot;,
-        &quot;-i&quot;,
-        &quot;--rm&quot;,
-        &quot;--network&quot;,
-        &quot;none&quot;,
-        &quot;-v&quot;,
-        &quot;.:/app:ro&quot;,
-        &quot;-w&quot;,
-        &quot;/app&quot;,
-        &quot;-e&quot;,
-        &quot;ADVISOR_ENABLED=1&quot;,
-        &quot;-e&quot;,
-        &quot;ADVISOR_PROJECT_ROOT=/app&quot;,
-        &quot;-e&quot;,
-        &quot;ADVISOR_GROUPS=stack&quot;,
-        &quot;-e&quot;,
-        &quot;ADVISOR_READ_ONLY=1&quot;,
-        &quot;composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0&quot;,
-        &quot;php&quot;,
-        &quot;vendor/bin/advisor&quot;,
-        &quot;mcp&quot;
+  <span class="hl-property">&quot;mcpServers&quot;</span>: {
+    <span class="hl-property">&quot;advisor&quot;</span>: {
+      <span class="hl-property">&quot;command&quot;</span>: <span class="hl-string">&quot;docker&quot;</span>,
+      <span class="hl-property">&quot;args&quot;</span>: [
+        <span class="hl-string">&quot;run&quot;</span>,
+        <span class="hl-string">&quot;-i&quot;</span>,
+        <span class="hl-string">&quot;--rm&quot;</span>,
+        <span class="hl-string">&quot;--network&quot;</span>,
+        <span class="hl-string">&quot;none&quot;</span>,
+        <span class="hl-string">&quot;-v&quot;</span>,
+        <span class="hl-string">&quot;.:/app:ro&quot;</span>,
+        <span class="hl-string">&quot;-w&quot;</span>,
+        <span class="hl-string">&quot;/app&quot;</span>,
+        <span class="hl-string">&quot;-e&quot;</span>,
+        <span class="hl-string">&quot;ADVISOR_ENABLED=1&quot;</span>,
+        <span class="hl-string">&quot;-e&quot;</span>,
+        <span class="hl-string">&quot;ADVISOR_PROJECT_ROOT=/app&quot;</span>,
+        <span class="hl-string">&quot;-e&quot;</span>,
+        <span class="hl-string">&quot;ADVISOR_GROUPS=stack&quot;</span>,
+        <span class="hl-string">&quot;-e&quot;</span>,
+        <span class="hl-string">&quot;ADVISOR_READ_ONLY=1&quot;</span>,
+        <span class="hl-string">&quot;composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0&quot;</span>,
+        <span class="hl-string">&quot;php&quot;</span>,
+        <span class="hl-string">&quot;vendor/bin/advisor&quot;</span>,
+        <span class="hl-string">&quot;mcp&quot;</span>
       ]
     }
   }

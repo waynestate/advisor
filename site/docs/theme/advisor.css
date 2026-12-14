@@ -481,6 +481,8 @@ body {
 /* What you type sits on the map's dark code ground, as on the front page.
    Lines keep their shape, so a long one scrolls instead of wrapping. */
 .docs-article pre {
+  /* The slab is dark in either theme, so its syntax colors are the dark set. */
+  color-scheme: dark;
   margin: 1.1rem 0 1.4rem;
   padding: 0.85rem 1rem;
   font-size: 0.9375rem;
