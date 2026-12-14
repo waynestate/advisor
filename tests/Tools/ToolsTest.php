@@ -237,7 +237,7 @@ final class ToolsTest extends TestCase
             $versions[$project['id']] = $project['version'];
         }
 
-        $this->assertSame('2.0.8', $versions['wayne-ui']);
+        $this->assertSame('2.1.0', $versions['wayne-ui']);
     }
 
     public function testGetProjectStatusShowsTheVersion(): void
@@ -245,7 +245,7 @@ final class ToolsTest extends TestCase
         $data = $this->data($this->call(Boot::core(), 'get_project_status', ['project' => 'wayne-ui']));
 
         $this->assertSame('waynestate/wayne-ui', $data['package']);
-        $this->assertSame('2.0.8', $data['version']);
+        $this->assertSame('2.1.0', $data['version']);
     }
 
     public function testPolicyLookupUsesTheFixedDay(): void
