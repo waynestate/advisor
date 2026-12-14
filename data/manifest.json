@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "generated_on": "2026-12-13",
+    "generated_on": "2026-12-14",
     "files": {
         "docs/advisor/best-practices.md": {
             "sha256": "3cfc8726ab58a98e91f7910c98a6c61c5d8330eb0b4d78552f883c6b25c0c087",
@@ -53,7 +53,7 @@
             "source_commit": null
         },
         "docs/parity/readme.md": {
-            "sha256": "d88515c9aafd893a73a34fc63fc9b808c2beebf9c5afc1ad908831c159ee550c",
+            "sha256": "b112fac6056628d23c41d2690d396cdfc6c7ad8933e844fdfc375f98dd29c037",
             "source": "parity/README.md",
             "source_commit": null
         },
@@ -63,7 +63,7 @@
             "source_commit": null
         },
         "docs/pinstripe/readme.md": {
-            "sha256": "27f639e1e254594c80cf2cfee1f2c03f70fa1639a6a14620c2850008eda886cc",
+            "sha256": "ef5959752af491970b31b6c7f1ef4dc36f5328316d7b70bb349cf620ba5e54a8",
             "source": "pinstripe/README.md",
             "source_commit": null
         },
@@ -108,12 +108,12 @@
             "source_commit": null
         },
         "docs/sourdough/best-practices.md": {
-            "sha256": "8d92f3526c184caaf5cb6064e1f391bbde97a921b6ff74a6556e8616327bca21",
+            "sha256": "5260bd9bbd31951d2337406db3352da5d7f9e28bb9dd9f02b3f3fa7f3aa169bc",
             "source": "sourdough/BEST_PRACTICES.md",
             "source_commit": null
         },
         "docs/sourdough/readme.md": {
-            "sha256": "080662d387c662af730eead21fc8d49fb78db4f4395b3669322abb180d254d0c",
+            "sha256": "72428d8837108641a020566f6a411d9b047c87fdf39b0f6d27c3c89262297ffc",
             "source": "sourdough/README.md",
             "source_commit": null
         },
@@ -133,7 +133,7 @@
             "source_commit": null
         },
         "docs/wayne-ui/migrating.md": {
-            "sha256": "4caccc5ab4028f8dad0452e8bc176653a60f66f01ff575fdc8f66b3b671ddd30",
+            "sha256": "aec640fecc68a09ad40ed4dfd6cfac09e6b8d57d77c7dd1de56377b36bb242e2",
             "source": "wayne-ui/MIGRATING.md",
             "source_commit": null
         },
@@ -148,7 +148,7 @@
             "source_commit": null
         },
         "docs/weld/readme.md": {
-            "sha256": "285e5702efef1cfc5d528c3f1c828bad36e64509f63f65f668a6ad271d947f2c",
+            "sha256": "1daa274366baa15e1bba2e30f132a93ded597f231af2f50e9ea346a3682695fe",
             "source": "weld/README.md",
             "source_commit": null
         },
@@ -243,12 +243,12 @@
             "source_commit": null
         },
         "policy.json": {
-            "sha256": "ae6fd815822d31d7f62c366632b890dcc75fcb4126675fe9588e4b8552a5e134",
+            "sha256": "b77b33a4fc6459406b9a0152aabd8a8602b7920c9c5b57126d7c6d8075d9c164",
             "source": "creed/policy/policy.json",
             "source_commit": null
         },
         "projects.json": {
-            "sha256": "b08abe204f620b655807ab661d51c7a4f0b0b2b41954a804b9b48d97d13f7e0f",
+            "sha256": "8ba9db6009207e36d47f2f10a97a84b1f69ea3316624cceb535eb2db1f8a36db",
             "source": "generator/projects.seed.json plus each project repository",
             "source_commit": null
         },

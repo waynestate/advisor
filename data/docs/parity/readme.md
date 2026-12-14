@@ -35,11 +35,14 @@ Parity runs Citadel's own image and nothing else, because the whole point is to 
 published a download for your app's image yet, Parity says so and tells you what to do next. It will not hand you a
 look-alike and call it a twin; Citadel would never fall for that, and neither should you.
 
-Rather click than type? The desktop app comes after 1.0. It is not released yet: it is one window over the same Go code
-these commands run, and the [front page](https://parity.apps.wayne.edu/#commands) shows its screens next to each
-command's printout ([the desktop app guide](https://parity.apps.wayne.edu/docs/guides/desktop-app.html) has more).
-When it ships it installs with the command in the same download: a Windows setup program and a macOS disk image,
-built today by `gui/scripts/` ([gui/README.md](gui/README.md), "Package it"), unsigned until then.
+Rather click than type? The desktop app is out for Windows as an unsigned preview:
+[download the setup](https://parity.apps.wayne.edu/downloads/latest/parity-desktop-windows-amd64-setup.exe) (its sum
+is in the same `checksums.txt`). It is one window over the same Go code these commands run, it installs per user with
+no administrator rights, and it brings the `parity` command along. Being unsigned, it meets SmartScreen ("More
+info", then "Run anyway"), and a managed PC may block it. macOS comes later. The
+[front page](https://parity.apps.wayne.edu/#commands) shows its screens next to each command's printout, and
+[the desktop app guide](https://parity.apps.wayne.edu/docs/guides/desktop-app.html) says how to check and install
+it. `gui/scripts/` builds it ([gui/README.md](gui/README.md), "Package it").
 
 <!-- getting-access:start -->
 ## Getting access
@@ -62,11 +65,13 @@ Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the 
 | Windows (PowerShell) | `Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1`, read it (`Get-Content install.ps1`), then `.\install.ps1` |
 | macOS, Linux | `curl -fsSLO https://parity.apps.wayne.edu/install.sh`, read it, then `sh install.sh` |
 | Any | a download per OS and arch from `https://parity.apps.wayne.edu/downloads/`, with `checksums.txt` |
+| Windows, the desktop app (unsigned preview) | `https://parity.apps.wayne.edu/downloads/latest/parity-desktop-windows-amd64-setup.exe`, checked as in [the desktop app guide](https://parity.apps.wayne.edu/docs/guides/desktop-app.html#get-the-app) |
 
 The installers fetch the newest release, check its sha256 against the release's `checksums.txt` before installing
 anything, and need no administrator. That check catches a corrupted or partial download. It does not prove the
 download is genuine: `checksums.txt` comes from the same site as the archive, so a site serving a bad archive could
-serve a matching sum too. Signing comes before the desktop app, which follows 1.0.
+serve a matching sum too. Parity is unsigned today, the desktop app's Windows preview included; signing follows once
+there is a certificate.
 
 **Verifying a download by hand.** Took an archive from the downloads page yourself? Put the release's
 `checksums.txt` in the same folder as the archive and run, in that folder:
@@ -117,7 +122,7 @@ The files are `parity_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows) for `win
 `amd64` and `arm64`, on Parity's site under `downloads/<version>/` (and `downloads/latest/` for the newest). Or build
 it from this repository (below), or take a binary from a pipeline's `build` job.
 
-1.0.0 ships unsigned, with checksums. Signed binaries come before the desktop app, which follows 1.0. Until then, a zip
+Parity ships unsigned, with checksums; signing follows once there is a certificate. Until then, a zip
 downloaded in a browser may meet SmartScreen ("More info", then "Run anyway", or `Unblock-File parity.exe`), and on a
 Mac an archive downloaded in a browser needs `xattr -d com.apple.quarantine parity`. The installers avoid both.
 
@@ -483,7 +488,8 @@ fails, so an untrusted CA keeps CI green.
 ### After 1.0
 
 - **Commands:** `reset`, `eject`, `image pin` and `image build`.
-- **The desktop app**, one window over the same Go code. Signing (Authenticode, Apple Developer ID) comes before it.
+- **The desktop app**, one window over the same Go code: out for Windows as an unsigned preview since 1.0.3.
+  Still to come: signing (Authenticode, Apple Developer ID) once there is a certificate, and the macOS build.
 - **Packages:** winget, Homebrew and deb/rpm.
 
 A second database is not on the list: Parity runs one MySQL 5.6, as Citadel gives one database per app. An app that

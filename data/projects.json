@@ -8,7 +8,7 @@
             "role": "The interface layer: brand tokens, CSS, Vue, Blade and raw-PHP components, and a runnable accessibility gate. Four consumer paths that must agree: static HTML, raw PHP, Laravel with Blade, and Vue (SPA or Inertia).",
             "state": "built",
             "package": "waynestate/wayne-ui",
-            "version": "2.0.8",
+            "version": "2.1.0",
             "php": "^8.2",
             "next_step": "Build every screen from its components; read its markup contract before writing markup by hand.",
             "docs": [
@@ -89,7 +89,7 @@
             "role": "The starters: one command generates a new app in the shape you pick: raw PHP (`sourdough new --raw`), raw PHP with a Vue SPA (`--raw --vue`), Laravel with Blade (`--laravel`), Laravel with Blade and Vue islands (`--laravel --vue`) or Laravel with Inertia and Vue (`--inertia`). `--sail` or `--docker` adds a local runtime to the Laravel shapes.",
             "state": "built",
             "package": "waynestate/sourdough",
-            "version": "1.2.6",
+            "version": "1.2.7",
             "php": "^8.3",
             "next_step": "Start a new app with `sourdough new` and the shape flag you need; keep an app honest with `sourdough manifest --check`, and bring template updates in with `sourdough feed`.",
             "docs": [
@@ -121,7 +121,7 @@
             "role": "The coding standard: shared Pint and PHPStan presets, plus ESLint and Prettier configuration.",
             "state": "built",
             "package": "waynestate/pinstripe",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "php": "^8.3",
             "next_step": "Point Pint and PHPStan at its presets; one formatter per repository.",
             "docs": [
@@ -137,7 +137,7 @@
             "role": "The upgrade tool: Rector recipes and checks that move an app one PHP or Laravel version at a time.",
             "state": "built",
             "package": "waynestate/booster",
-            "version": "1.24.4",
+            "version": "1.24.5",
             "php": "^8.3",
             "next_step": "Plan one hop at a time with `upgrade_path`, and read its README for the Rector recipes.",
             "docs": [

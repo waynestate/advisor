@@ -60,7 +60,7 @@ composer require --dev waynestate/pinstripe:^1.0
 Pinstripe loads its PHPStan rules through `phpstan/extension-installer`, and Composer will not ask when it cannot prompt.
 If Composer stops because a package your app already locks (often an older PHPStan) does not fit, run the same `composer require` again with `-W`, as Composer suggests, so it may update that package too.
 
-`^1.0` gets you 1.0.0, the current release, with every [banned call](#banned-calls) below. Packagist reads the GitHub
+`^1.0` gets you 1.1.0, the current release, with every [banned call](#banned-calls) below. Packagist reads the GitHub
 mirror, which can trail a release by a while. If Composer says it cannot find a 0.4 version, point it at the
 canonical repository first (it asks for your git.wayne.edu sign-in), then run the `composer require` again:
 
@@ -615,6 +615,25 @@ and never changes an exit code. It stays silent in CI (when `CI` is set) and whe
 
 A baseline is a tailor's chalk line, and this command is the tape measure: it fails the build the moment the line
 gets longer. The policy behind this section is recorded in [docs/adr/0001-phpstan-level-and-baseline-policy.md](docs/adr/0001-phpstan-level-and-baseline-policy.md).
+
+## Keep secrets out of the PHPStan cache
+
+Pinstripe ships `pinstripe-phpstan`, one PHP command that runs on every OS, beside `pinstripe-baseline`. It runs
+PHPStan with every secret-looking environment variable removed. PHPStan 2.3.x compiles the whole process environment
+into its DI container cache file under its tmp dir, and no config option, CLI flag or env var turns that off, so a
+developer who exported a git.wayne.edu token and ran `composer analyse` had the token written in plain text under
+`/tmp/phpstan`.
+
+The wrapper drops every variable whose name contains TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, PRIVATE or AUTH,
+or ends in KEY or contains `_KEY`, and passes everything else through untouched. Point your `analyse` script at it,
+keeping any flags:
+
+```
+pinstripe-phpstan analyse
+```
+
+Nothing breaks without the change; the wrapper only keeps secrets out of the cache. The [Upgrading guide](docs/upgrading.md)
+shows the step for an app moving from 1.0.0.
 
 ## Tested with
 

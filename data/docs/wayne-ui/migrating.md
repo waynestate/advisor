@@ -11,6 +11,9 @@ the class names.
 
 Budget half a day for a small application and two or three days for a large one.
 
+Already on 2, and you import the stylesheet through a bundler? Read
+[what 2.1.0 changes](#for-bundler-users-already-on-2-cascade-layers) and skip the rest.
+
 ## Before you start
 
 **1.x does not run on a supported Laravel.** Its `composer.json` claims
@@ -548,6 +551,52 @@ before you ship the upgrade.
 9. Replace the Font Awesome markup.
 10. Search for `#006666` and `#066` in your own stylesheets.
 11. Read every page in both themes, at 320px, and with the keyboard only.
+
+## For bundler users already on 2: cascade layers
+
+This is about `@import "@waynestate/wayne-ui-css"`, in CSS or in JavaScript. If
+you link a built `wayne-ui.css`, from the CDN, from Composer or from a copied
+file, nothing changes: that file has always had these layers.
+
+From 2.1.0 the npm entry puts WayneUI's rules in cascade layers, the same as the
+built file. A rule of yours outside any layer now wins over WayneUI's, however
+short its selector is. Before, it won only when it was at least as specific. So
+a rule you wrote for plain elements now reaches WayneUI's components too.
+
+The same file, before and after:
+
+```css
+@import "@waynestate/wayne-ui-css";
+
+a { color: rebeccapurple; }
+```
+
+| Element | 2.0.8 | 2.1.0 |
+| --- | --- | --- |
+| A plain link | Purple | Purple |
+| `<a class="wsu-btn wsu-btn--primary">` | White on green, 8.82:1 | Purple on green, 1.05:1 |
+
+Put rules for plain elements in WayneUI's lowest layer and both are right again:
+
+```css
+@import "@waynestate/wayne-ui-css";
+
+@layer wsu.base {
+  a { color: rebeccapurple; }
+}
+```
+
+What to do when you upgrade:
+
+1. Search your stylesheets for rules on bare elements (`a`, `button`, `h1`,
+   `table`) and move them into `@layer wsu.base`.
+2. If you use Tailwind, import it before WayneUI, as every guide here does.
+   In that order Tailwind and WayneUI treat each other as they did in 2.0.8. The
+   other way around, a Tailwind utility now beats a `wsu-` class, which it did
+   not before.
+3. Delete anything you wrote to hide the app bar's menu button or the sidebar's
+   close button on a wide screen. Both showed there through 2.0.8, and that was
+   the bug the layers fix.
 
 ## When you get stuck
 

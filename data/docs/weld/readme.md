@@ -28,7 +28,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 - PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-12): CREED 0.1.15, PROCTOR 1.1.0, Preflight 0.15.0, SESAME 0.11.2, HELMET 1.6.0, Squire 0.13.6, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.3, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-12): CREED 0.1.15, PROCTOR 1.1.0, Preflight 0.15.0, SESAME 0.11.2, HELMET 1.6.0, Squire 0.13.6, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.3, WayneUI 2.1.0. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
@@ -69,7 +69,7 @@ Five things stand between you and the first command. Three are one-time setup; t
 
 1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
 2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
-3. **The `enterprise-apps` group.** Ask Enterprise Applications to add you. Playbook (which `sourdough new` reads) and `images` (which `parity image get` reads) are private, so without it git answers "not found".
+3. **Access to the repos you need.** Every repo under `enterprise-apps` on git.wayne.edu is private, and access is per repo: open the repo's page, click **Request access**, and a maintainer approves it. You get access to the repos you asked for, and only those. A first day needs [Playbook](https://git.wayne.edu/enterprise-apps/playbook), which the app's `composer install` clones, and [images](https://git.wayne.edu/enterprise-apps/images), which `parity image get` pulls Citadel's image from; writing it up adds [PEREGRINE](https://git.wayne.edu/enterprise-apps/peregrine). Without access, git answers "not found".
 4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
 5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
 
